@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunknavalabs=self.webpackChunknavalabs||[]).push([[121],{8070:a=>{a.exports=JSON.parse('{"tags":[{"label":"Template","permalink":"/blog/tags/template","description":"Template tag description","count":1}]}')}}]);
