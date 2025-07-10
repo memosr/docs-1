@@ -5,7 +5,7 @@ This website is built using [Docusaurus](https://docusaurus.io/)
 
 build the site:
 ```
-cd my-website
+cd nava-docs
 npx docusaurus build
 ```
 
