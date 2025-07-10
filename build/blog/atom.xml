@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://navalabs.github.io/blog</id>
+    <title>Navalabs Docs Blog</title>
+    <updated>2025-06-01T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://navalabs.github.io/blog"/>
+    <subtitle>Navalabs Docs Blog</subtitle>
+    <icon>https://navalabs.github.io/img/navalabs-logo.png</icon>
+    <entry>
+        <title type="html"><![CDATA[Welcome to Navalabs Blog]]></title>
+        <id>https://navalabs.github.io/blog/template-blog-post</id>
+        <link href="https://navalabs.github.io/blog/template-blog-post"/>
+        <updated>2025-06-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[This is a template blog post for Navalabs. You can edit this file to create your first blog post about AI-powered decentralized finance agents.]]></summary>
+        <content type="html"><![CDATA[<p>This is a template blog post for Navalabs. You can edit this file to create your first blog post about AI-powered decentralized finance agents.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="getting-started">Getting Started<a href="https://navalabs.github.io/blog/template-blog-post#getting-started" class="hash-link" aria-label="Direct link to Getting Started" title="Direct link to Getting Started">​</a></h2>
+<p>When you're ready to write your first blog post, you can:</p>
+<ol>
+<li>Edit this file (<code>blog/2019-05-29-long-blog-post.md</code>)</li>
+<li>Change the date in the filename to today's date</li>
+<li>Update the title, content, and metadata</li>
+<li>Add your author information in <code>blog/authors.yml</code></li>
+</ol>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="about-navalabs">About Navalabs<a href="https://navalabs.github.io/blog/template-blog-post#about-navalabs" class="hash-link" aria-label="Direct link to About Navalabs" title="Direct link to About Navalabs">​</a></h2>
+<p>Write about your AI agents, DeFi innovations, or technical insights here.</p>]]></content>
+        <author>
+            <name>Template Author</name>
+            <uri>https://your-website.com</uri>
+        </author>
+        <category label="Template" term="Template"/>
+    </entry>
+</feed>

@@ -1,0 +1,27 @@
+{
+  "id": "execution-agent/escrow",
+  "title": "Execution Escrow Agent Documentation",
+  "description": "Executive Summary",
+  "source": "@site/docs/execution-agent/escrow.md",
+  "sourceDirName": "execution-agent",
+  "slug": "/execution-agent/escrow",
+  "permalink": "/docs/execution-agent/escrow",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/G0LDrP/Navalabs-Docs/docs/execution-agent/escrow.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1
+  },
+  "sidebar": "documentationSidebar",
+  "previous": {
+    "title": "Navalabs Documentation",
+    "permalink": "/docs/"
+  },
+  "next": {
+    "title": "Arbiter Agent Agent Documentation",
+    "permalink": "/docs/arbiter-agent/escrow"
+  }
+}

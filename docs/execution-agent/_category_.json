@@ -1,0 +1,8 @@
+{
+  "label": "Execution Agent",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "Documentation for the Execution Agent that interprets user requests and generates blockchain transactions."
+  }
+}

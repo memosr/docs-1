@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunknavalabs=self.webpackChunknavalabs||[]).push([[472],{5513:e=>{e.exports=JSON.parse('{"title":"Recent posts","items":[{"title":"Welcome to Navalabs Blog","permalink":"/blog/template-blog-post","unlisted":false,"date":"2025-06-01T00:00:00.000Z"}]}')}}]);

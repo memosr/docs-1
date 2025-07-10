@@ -1,0 +1,24 @@
+{
+  "id": "index",
+  "title": "Navalabs Documentation",
+  "description": "Welcome to the Navalabs documentation. This site contains comprehensive documentation for the Navalabs ecosystem, including our AI-powered agents for decentralized finance operations.",
+  "source": "@site/docs/index.md",
+  "sourceDirName": ".",
+  "slug": "/",
+  "permalink": "/docs/",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/G0LDrP/Navalabs-Docs/docs/index.md",
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1,
+    "slug": "/"
+  },
+  "sidebar": "documentationSidebar",
+  "next": {
+    "title": "Execution Escrow Agent Documentation",
+    "permalink": "/docs/execution-agent/escrow"
+  }
+}
