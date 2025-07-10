@@ -5,8 +5,7 @@ authors: Template
 tags: [Template]
 ---
 
-This is a template blog post for Navalabs. You can edit this file to create your first blog post about AI-powered decentralized finance agents.
-
+This is a template blog post for Navalabs. You can edit this file to create your first blog post.
 <!-- truncate -->
 
 ## Getting Started
