@@ -11,11 +11,11 @@ pnpm install
 build the site:
 ```
 cd nava-docs
-pnpm docusaurus build
+pnpm build
 ```
 
 
 Start the site:
 ```
-pnpm docusaurus start
+pnpm start
 ```
