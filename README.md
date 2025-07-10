@@ -3,14 +3,19 @@
 This website is built using [Docusaurus](https://docusaurus.io/)
 ## Installation
 
+Install pnpm
+```
+pnpm install
+```
+
 build the site:
 ```
 cd nava-docs
-npx docusaurus build
+pnpm docusaurus build
 ```
 
 
 Start the site:
 ```
-npx docusaurus start
+pnpm docusaurus start
 ```
