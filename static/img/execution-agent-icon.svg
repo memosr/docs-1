@@ -1,0 +1,95 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lightBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#93c5fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="terminalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer circle -->
+  <circle cx="50" cy="50" r="42" fill="none" stroke="url(#blueGradient)" stroke-width="3" opacity="0.8"/>
+  
+  <!-- Inner circle background -->
+  <circle cx="50" cy="50" r="35" fill="url(#terminalGlow)" stroke="url(#blueGradient)" stroke-width="2"/>
+  
+  <!-- Terminal window -->
+  <rect x="25" y="30" width="50" height="35" rx="3" fill="#1e293b" stroke="url(#lightBlue)" stroke-width="1"/>
+  
+  <!-- Terminal header -->
+  <rect x="25" y="30" width="50" height="6" rx="3" fill="url(#lightBlue)" opacity="0.8"/>
+  
+  <!-- Terminal control buttons -->
+  <circle cx="29" cy="33" r="1.5" fill="#ef4444"/>
+  <circle cx="33" cy="33" r="1.5" fill="#f59e0b"/>
+  <circle cx="37" cy="33" r="1.5" fill="#10b981"/>
+  
+  <!-- Terminal prompt -->
+  <text x="28" y="44" font-family="monospace" font-size="4" fill="url(#lightBlue)" opacity="0.9">$</text>
+  
+  <!-- Command line cursor -->
+  <rect x="32" y="40" width="1" height="4" fill="url(#lightBlue)">
+    <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  
+  <!-- Terminal code lines -->
+  <g fill="url(#lightBlue)" opacity="0.7" font-family="monospace" font-size="3">
+    <text x="28" y="50">execute --chain eth</text>
+    <text x="28" y="55">swap 100 USDC → ETH</text>
+    <text x="28" y="60">status: processing</text>
+  </g>
+  
+  <!-- Processing dots -->
+  <g fill="url(#lightBlue)" opacity="0.8">
+    <circle cx="65" cy="58" r="1">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="68" cy="58" r="1">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <circle cx="71" cy="58" r="1">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+  </g>
+  
+  <!-- Data flow indicators around circle -->
+  <g fill="url(#lightBlue)" opacity="0.6">
+    <circle cx="50" cy="15" r="2">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="85" cy="50" r="2">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="50" cy="85" r="2">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="15" cy="50" r="2">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Connection lines -->
+  <g stroke="url(#lightBlue)" stroke-width="1" opacity="0.4">
+    <line x1="50" y1="15" x2="50" y2="25"/>
+    <line x1="85" y1="50" x2="75" y2="50"/>
+    <line x1="50" y1="85" x2="50" y2="75"/>
+    <line x1="15" y1="50" x2="25" y2="50"/>
+  </g>
+  
+  <!-- Outer orbital ring -->
+  <circle cx="50" cy="50" r="48" fill="none" stroke="url(#blueGradient)" stroke-width="1" opacity="0.3" stroke-dasharray="2,4">
+    <animateTransform 
+      attributeName="transform" 
+      type="rotate" 
+      values="0 50 50;360 50 50" 
+      dur="10s" 
+      repeatCount="indefinite"/>
+  </circle>
+</svg>

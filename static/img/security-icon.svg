@@ -1,0 +1,89 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lightRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f87171;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Foundation base -->
+  <rect x="10" y="75" width="80" height="6" rx="2" fill="url(#redGradient)" filter="url(#shadow)"/>
+  
+  <!-- Main building structure -->
+  <rect x="20" y="45" width="60" height="30" rx="2" fill="url(#redGradient)" filter="url(#shadow)"/>
+  
+  <!-- Upper floors -->
+  <rect x="25" y="35" width="50" height="10" rx="1" fill="url(#lightRed)"/>
+  <rect x="30" y="25" width="40" height="10" rx="1" fill="url(#redGradient)"/>
+  <rect x="35" y="15" width="30" height="10" rx="1" fill="url(#lightRed)"/>
+  
+  <!-- Windows -->
+  <g fill="#ffffff" opacity="0.9">
+    <!-- Ground floor windows -->
+    <rect x="25" y="55" width="4" height="6" rx="1"/>
+    <rect x="32" y="55" width="4" height="6" rx="1"/>
+    <rect x="39" y="55" width="4" height="6" rx="1"/>
+    <rect x="46" y="55" width="4" height="6" rx="1"/>
+    <rect x="53" y="55" width="4" height="6" rx="1"/>
+    <rect x="60" y="55" width="4" height="6" rx="1"/>
+    <rect x="67" y="55" width="4" height="6" rx="1"/>
+    
+    <!-- Upper floor windows -->
+    <rect x="30" y="37" width="3" height="4" rx="1"/>
+    <rect x="36" y="37" width="3" height="4" rx="1"/>
+    <rect x="42" y="37" width="3" height="4" rx="1"/>
+    <rect x="48" y="37" width="3" height="4" rx="1"/>
+    <rect x="54" y="37" width="3" height="4" rx="1"/>
+    <rect x="60" y="37" width="3" height="4" rx="1"/>
+    
+    <!-- Top floor windows -->
+    <rect x="38" y="27" width="3" height="4" rx="1"/>
+    <rect x="44" y="27" width="3" height="4" rx="1"/>
+    <rect x="50" y="27" width="3" height="4" rx="1"/>
+    <rect x="56" y="27" width="3" height="4" rx="1"/>
+    
+    <!-- Penthouse windows -->
+    <rect x="40" y="17" width="3" height="4" rx="1"/>
+    <rect x="46" y="17" width="3" height="4" rx="1"/>
+    <rect x="52" y="17" width="3" height="4" rx="1"/>
+  </g>
+  
+  <!-- Security network nodes -->
+  <circle cx="15" cy="15" r="3" fill="url(#lightRed)" opacity="0.8">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="85" cy="15" r="3" fill="url(#lightRed)" opacity="0.8">
+    <animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="15" cy="85" r="3" fill="url(#lightRed)" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="85" cy="85" r="3" fill="url(#lightRed)" opacity="0.8">
+    <animate attributeName="opacity" values="1;0.8;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Network connections -->
+  <line x1="15" y1="15" x2="30" y2="25" stroke="url(#lightRed)" stroke-width="1" opacity="0.5"/>
+  <line x1="85" y1="15" x2="70" y2="25" stroke="url(#lightRed)" stroke-width="1" opacity="0.5"/>
+  <line x1="15" y1="85" x2="30" y2="75" stroke="url(#lightRed)" stroke-width="1" opacity="0.5"/>
+  <line x1="85" y1="85" x2="70" y2="75" stroke="url(#lightRed)" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Security perimeter -->
+  <rect x="5" y="10" width="90" height="80" rx="5" fill="none" stroke="url(#lightRed)" stroke-width="1" stroke-dasharray="5,3" opacity="0.4"/>
+  
+  <!-- Clean badge (no text) -->
+  <circle cx="50" cy="10" r="8" fill="url(#redGradient)" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="50" cy="10" r="4" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Status indicator (no text) -->
+  <circle cx="90" cy="50" r="3" fill="#10b981">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite"/>
+  </circle>
+</svg>

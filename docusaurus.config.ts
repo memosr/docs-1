@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Navalabs Docs',
-  tagline: 'Tagline?',
+  tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
   favicon: 'img/navalabs-logo.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -133,7 +133,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Navalabs. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
