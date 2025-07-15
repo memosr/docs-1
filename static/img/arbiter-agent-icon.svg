@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#arbiterGradient)" stroke="url(#arbiterBorder)" stroke-width="2"/>
+  
+  <!-- Shield outline -->
+  <path d="M100 30 L130 45 L135 75 L135 110 C135 135 120 150 100 165 C80 150 65 135 65 110 L65 75 L70 45 L100 30 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Inner shield design -->
+  <path d="M100 40 L120 50 L125 70 L125 100 C125 120 112 132 100 145 C88 132 75 120 75 100 L75 70 L80 50 L100 40 Z" fill="url(#shieldInner)" stroke="currentColor" stroke-width="2"/>
+  
+  <!-- Verification checkmark -->
+  <path d="M85 95 L95 105 L115 80" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Security elements -->
+  <g stroke="currentColor" stroke-width="2" opacity="0.7">
+    <!-- Lock elements -->
+    <rect x="92" y="115" width="16" height="12" rx="2" fill="none"/>
+    <path d="M96 115 L96 111 C96 108 98 106 100 106 C102 106 104 108 104 111 L104 115" fill="none" stroke-linecap="round"/>
+    
+    <!-- Key pattern -->
+    <circle cx="100" cy="121" r="2" fill="currentColor"/>
+    <line x1="100" y1="123" x2="100" y2="125" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Scanning lines -->
+  <g stroke="currentColor" stroke-width="1" opacity="0.5">
+    <line x1="75" y1="85" x2="125" y2="85" stroke-dasharray="3,3">
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="1.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="75" y1="95" x2="125" y2="95" stroke-dasharray="3,3">
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="75" y1="105" x2="125" y2="105" stroke-dasharray="3,3">
+      <animate attributeName="opacity" values="0.5;0.8;0.5" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  
+  <!-- Corner security indicators -->
+  <g stroke="currentColor" stroke-width="1.5" opacity="0.6" fill="none">
+    <!-- Top left -->
+    <path d="M45 55 L55 55 L55 65" stroke-linecap="round"/>
+    <circle cx="47" cy="57" r="1.5" fill="currentColor"/>
+    
+    <!-- Top right -->
+    <path d="M155 55 L145 55 L145 65" stroke-linecap="round"/>
+    <circle cx="153" cy="57" r="1.5" fill="currentColor"/>
+    
+    <!-- Bottom left -->
+    <path d="M45 145 L55 145 L55 135" stroke-linecap="round"/>
+    <circle cx="47" cy="143" r="1.5" fill="currentColor"/>
+    
+    <!-- Bottom right -->
+    <path d="M155 145 L145 145 L145 135" stroke-linecap="round"/>
+    <circle cx="153" cy="143" r="1.5" fill="currentColor"/>
+  </g>
+  
+  <!-- Pulse ring -->
+  <circle cx="100" cy="100" r="25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3">
+    <animate attributeName="r" values="25;40;25" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;0.1;0.3" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  
+  <defs>
+    <!-- Gradient for background -->
+    <linearGradient id="arbiterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d084;stop-opacity:0.1"/>
+      <stop offset="50%" style="stop-color:#0066cc;stop-opacity:0.1"/>
+      <stop offset="100%" style="stop-color:#6c5ce7;stop-opacity:0.1"/>
+    </linearGradient>
+    
+    <!-- Gradient for border -->
+    <linearGradient id="arbiterBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d084;stop-opacity:0.4"/>
+      <stop offset="50%" style="stop-color:#0066cc;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#6c5ce7;stop-opacity:0.4"/>
+    </linearGradient>
+    
+    <!-- Inner shield gradient -->
+    <linearGradient id="shieldInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d084;stop-opacity:0.05"/>
+      <stop offset="100%" style="stop-color:#0066cc;stop-opacity:0.05"/>
+    </linearGradient>
+  </defs>
+  
+  <style>
+    svg {
+      color: #00d084;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        color: #00d084;
+      }
+    }
+  </style>
+</svg> 

@@ -41,7 +41,7 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           items: [
             'execution-agent/overview',
-            'execution-agent/escrow',
+            'execution-agent/execution-escrow',
             'execution-agent/configuration',
             'execution-agent/usage',
           ],

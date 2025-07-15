@@ -1,7 +1,7 @@
 ---
-sidebar_position: 1
+sidebar_position: 3
 ---
 
-# Arbiter Agent Agent Documentation
+# Arbiter Agent Escrow
 
 

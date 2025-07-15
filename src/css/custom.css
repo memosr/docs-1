@@ -169,8 +169,9 @@
 
 /* Footer styling */
 .footer {
-  background: var(--ifm-background-surface-color);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--navalabs-hero-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
 .footer__links {
@@ -179,6 +180,29 @@
 
 .footer__col {
   text-align: center !important;
+}
+
+/* Footer text and link styling for blue background */
+.footer__title {
+  color: white !important;
+  font-weight: 600;
+}
+
+.footer__item {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.footer__link-item {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: color 0.2s ease;
+}
+
+.footer__link-item:hover {
+  color: white !important;
+}
+
+.footer__copyright {
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 /* Navigation enhancements */
@@ -194,6 +218,123 @@
 
 .navbar__item {
   font-weight: 500;
+}
+
+/* Move theme toggle to the left side of search bar */
+.navbar__items--right {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.navbar__items--right .navbar__search {
+  order: 1;
+  margin-right: 12px;
+}
+
+.navbar__items--right .toggle {
+  order: 2;
+  margin-right: 12px;
+  margin-left: 12px;
+}
+
+/* Ensure proper spacing */
+.navbar__items--right .navbar__item:not(.navbar__search):not(.toggle) {
+  order: 0;
+}
+
+/* Make search bar appear as just a magnifying glass icon, expandable on click */
+.navbar__search-input {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  max-width: 250px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  color: transparent !important;
+  text-indent: -9999px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  outline: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23525860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'/%3e%3cpath d='m21 21-4.35-4.35'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 20px 20px !important;
+}
+
+.navbar__search-input::before {
+  display: none;
+}
+
+.navbar__search-input::after {
+  display: none;
+}
+
+/* Dark mode magnifying glass - matches theme toggle */
+[data-theme='dark'] .navbar__search-input {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'/%3e%3cpath d='m21 21-4.35-4.35'/%3e%3c/svg%3e") !important;
+}
+
+/* Hover effect for the icon */
+.navbar__search-input:hover {
+  transform: scale(1.1) !important;
+  opacity: 0.8 !important;
+}
+
+/* Expand on focus/click */
+.navbar__search-input:focus {
+  width: 200px !important;
+  height: auto !important;
+  border-radius: 20px !important;
+  color: var(--ifm-font-color-base) !important;
+  text-indent: 0 !important;
+  padding: 8px 16px !important;
+  background: var(--ifm-background-surface-color) !important;
+  background-image: none !important;
+  border: 1px solid var(--ifm-color-emphasis-300) !important;
+  cursor: text !important;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+.navbar__search-input:focus::before,
+.navbar__search-input:focus::after {
+  display: none;
+}
+
+/* Responsive search bar sizing */
+@media screen and (max-width: 768px) {
+  .navbar__search-input {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    max-width: 180px !important;
+    background-size: 18px 18px !important;
+  }
+  
+  .navbar__search-input:focus {
+    width: 150px !important;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .navbar__search-input {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 140px !important;
+    background-size: 16px 16px !important;
+  }
+  
+  .navbar__search-input:focus {
+    width: 120px !important;
+  }
 }
 
 /* Table of contents */
