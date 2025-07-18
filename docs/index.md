@@ -3,61 +3,42 @@ sidebar_position: 1
 slug: /
 ---
 
-# Navalabs Documentation
+# Nava Documentation
 
-Welcome to the comprehensive documentation for Navalabs AI-powered DeFi agents. Our platform transforms natural language instructions into secure blockchain transactions through a sophisticated dual-agent system.
+Welcome to the comprehensive documentation for Nava - the AI verification platform that makes AI agents fully accountable in financial systems. Our platform transforms natural language instructions into secure blockchain transactions through real-time verification architecture.
 
-## What is Navalabs?
+## What is Nava?
 
-Navalabs provides **enterprise-grade AI agents** designed specifically for decentralized finance operations. Our system combines:
+Nava provides **the infrastructure layer** that makes AI agents fully accountable in financial systems. Our platform combines:
 
-- **Execution Agent**: Transforms natural language into optimized blockchain transactions
-- **Arbiter Agent**: Provides independent verification and security validation  
-- **Enterprise Security**: Institutional-grade cryptographic verification and compliance
+- **Verification Architecture**: Three-stage pipeline with Safe Reinforcement Imitation Learning
+- **Orion Navigator**: Personal AI verification agent tailored to your rules and compliance
+- **Execution Escrow**: Secure transaction processing with multi-signature integration
+- **Enterprise Security**: Real-time verification with comprehensive audit trails
 
 ## Quick Navigation
 
 ### **Getting Started**
-New to Navalabs? Start here to understand the fundamentals and get your first agent running.
+New to Nava? Start here to understand the platform and get your first transaction running.
 
-- [Introduction](./getting-started/introduction) - Core concepts and architecture overview
-- [Installation](./getting-started/installation) - Setup instructions and requirements
-- [Quick Start](./getting-started/quick-start) - Your first transaction in 5 minutes
-- [Configuration](./getting-started/configuration) - Customize your deployment
+- [Platform Overview](./getting-started/introduction) - Complete technical and commercial overview
+- [Quick Start](./quick-start) - Your first transaction in 5 minutes
 
-### **AI Agents**
-Deep dive into our intelligent agent system and learn how to leverage their capabilities.
+### **Nava Platform**
+Complete documentation for the AI verification platform and TypeScript library.
 
-- [Execution Agent](./execution-agent/overview) - Autonomous transaction execution
-- [Arbiter Agent](./arbiter-agent/overview) - Independent security verification
+- [Verification Architecture](./library/verification-architecture) - Three-stage pipeline and Safe RIL
+- [Orion Navigator](./library/orion-navigator) - Your personal AI verification agent
+- [Execution Escrow](./library/execution-escrow) - Secure transaction processing library
+- [Core Concepts](./library/concepts) - Understanding the execution escrow framework
 
-### **Integration**
-Connect Navalabs with your existing infrastructure and workflows.
+### **Framework Integrations**
+Ready-to-use integrations with popular AI frameworks.
 
-- [Web3 Frameworks](./integration/web3-frameworks) - Popular framework integrations
-- [Safe Integration](./integration/safe) - Multi-signature wallet compatibility
-- [Network Support](./integration/networks) - Supported blockchain networks
-
-### **Examples & Use Cases**
-Real-world implementations and step-by-step tutorials.
-
-- [Basic Transactions](./examples/basic-transactions) - Simple operations to get started
-- [DeFi Operations](./examples/defi-operations) - Advanced DeFi strategies
-- [Advanced Workflows](./examples/advanced-workflows) - Complex multi-step operations
-
-### **Security**
-Understanding our security model and best practices for production deployment.
-
-- [Security Overview](./security/overview) - Our approach to financial security
-- [Best Practices](./security/best-practices) - Production deployment guidelines
-- [Audit Reports](./security/audit) - Independent security assessments
-
-### **API Reference**
-Complete technical reference for developers building on Navalabs.
-
-- [API Overview](./api/overview) - RESTful API fundamentals
-- [SDK Documentation](./api/sdk/typescript) - Client libraries and tools
-- [Webhooks](./api/webhooks/setup) - Real-time event notifications
+- [OpenAI Integration](./examples/openai-integration) - Natural language transaction processing
+- [MaiarAI Integration](./examples/maiarai-integration) - Plugin-based architecture
+- [MCP Integration](./examples/mcp-client-example) - Claude Desktop setup
+- [MCP Setup Guide](./integration/mcp-setup) - Detailed Claude configuration
 
 ---
 
