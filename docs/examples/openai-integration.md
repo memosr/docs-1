@@ -5,7 +5,7 @@ This example demonstrates how to integrate the Execution Escrow library with Ope
 ## Prerequisites
 
 - OpenAI API key
-- Execution Escrow library installed
+- Execution Escrow OpenAI adapter installed (`npm install @navalabs/execution-escrow-openai`)
 - Environment variables configured
 
 ## Environment Setup
@@ -32,7 +32,8 @@ ARBITER_ADDRESS=0x...
 ```typescript
 import 'dotenv/config';
 import OpenAI from 'openai';
-import { OpenAIAdapter, ConfigFactory, OpenAIRequest } from '../src';
+import { OpenAIAdapter, OpenAIRequest } from '@navalabs/execution-escrow-openai';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
 
 console.log("🔧 OpenAI Example Script Loaded");
 
@@ -152,8 +153,8 @@ Proper resource cleanup in the finally block to ensure graceful shutdown.
 ## Usage
 
 1. Set up your environment variables
-2. Install dependencies: `npm install`
-3. Run the example: `node openai-example.js`
+2. Install dependencies: `pnpm install`
+3. Run the example: `pnpm example:openai`
 
 The example will:
 1. Validate environment configuration

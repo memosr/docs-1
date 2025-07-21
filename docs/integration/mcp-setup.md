@@ -12,14 +12,14 @@ Set up the Execution Escrow MCP server for Claude Desktop's Model Context Protoc
 
 1. **Install dependencies:**
 ```bash
-cd lib/execution-escrow
+cd execution-escrow
 pnpm install
-npm run build
+pnpm build
 ```
 
 2. **Configure environment variables:**
 
-Create `.env` in the `lib/execution-escrow` directory:
+Create `.env` in the `execution-escrow` directory:
 
 ```env
 # Ethereum Configuration
@@ -57,7 +57,7 @@ Add to your Claude Desktop `mcp.json` file:
   "mcpServers": {
     "execution-escrow": {
       "command": "node",
-      "args": ["/absolute/path/to/nava-client/lib/execution-escrow/dist/examples/mcp-server.js"],
+      "args": ["/absolute/path/to/execution-escrow/dist/examples/mcp-server.js"],
       "env": {
         "PRIVATE_KEY": "0x...",
         "SAFE_ADDRESS": "0x...",
@@ -77,8 +77,8 @@ Add to your Claude Desktop `mcp.json` file:
 
 1. **Build and test:**
 ```bash
-npm run build
-npm run test:mcp
+pnpm build
+pnpm test:mcp
 ```
 
 2. **Restart Claude Desktop**
@@ -137,14 +137,14 @@ Process requests with pre-structured transaction data in metadata.
 
 **Debug Mode:**
 ```bash
-cd lib/execution-escrow
-npm run build
+cd execution-escrow
+pnpm build
 node dist/examples/mcp-server.js
 ```
 
 **Local Testing:**
 ```bash
-npm run test:mcp  # Comprehensive test without Claude Desktop
+pnpm test:mcp  # Comprehensive test without Claude Desktop
 ```
 
 ## Examples
@@ -157,5 +157,5 @@ Claude: [Prepares transaction] → Safe approval → Execution
 
 **Programmatic Testing:**
 ```bash
-node dist/examples/mcp-example.js  # See MCP tool interface examples
+pnpm example:mcp  # See MCP tool interface examples
 ``` 

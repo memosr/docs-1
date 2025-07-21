@@ -1,6 +1,6 @@
-# Execution Escrow Library
+# Execution Escrow Framework
 
-A framework-agnostic TypeScript library for secure blockchain transaction processing through an execution escrow system. This library provides a unified interface for integrating secure transaction handling into AI agents and applications across different frameworks.
+An enterprise-grade TypeScript framework for secure AI agent blockchain transaction processing. Part of Nava's comprehensive security ecosystem, it provides multi-signature escrow, independent verification, and governance processes for autonomous blockchain operations.
 
 ## Features
 
@@ -112,41 +112,52 @@ graph TB
 
 ## Installation
 
-```bash
-# Install from GitHub (current)
-npm install git+https://github.com/navalabs-dev/execution-escrow.git
-
-# Future npm package (planned)
-# npm install @navalabs/execution-escrow
-```
-
-### Peer Dependencies
-
-Install the required peer dependencies based on your needs:
+### Framework-Specific Packages
 
 ```bash
-# Core dependencies (always required)
-npm install @safe-global/api-kit @safe-global/protocol-kit @safe-global/types-kit
-npm install pinata openpgp viem zod
+# Install specific adapter packages
+npm install @navalabs/execution-escrow-openai
+npm install @navalabs/execution-escrow-mcp
+npm install @navalabs/execution-escrow-maiarai
 
-# AI Framework dependencies (install as needed)
-npm install openai @anthropic-ai/sdk @maiar-ai/core
+# Or install all adapters
+npm install @navalabs/execution-escrow
+
+# Core packages (installed as dependencies)
+# @navalabs/execution-escrow-core
+# @navalabs/execution-escrow-shared
 ```
+
+### Package Architecture
+
+The system is organized as a pnpm workspace with independent, publishable packages:
+
+**Core Packages:**
+- `@navalabs/execution-escrow-shared` - Common types, utilities, and configuration
+- `@navalabs/execution-escrow-core` - Main ExecutionEscrowCore class and blockchain logic
+
+**Framework Adapters:**
+- `@navalabs/execution-escrow-openai` - OpenAI integration with structured output API
+- `@navalabs/execution-escrow-mcp` - Model Context Protocol server for Claude Desktop
+- `@navalabs/execution-escrow-maiarai` - MaiarAI runtime plugin interface
+
+**Meta Package:**
+- `@navalabs/execution-escrow` - Installs all adapters for backward compatibility
 
 ## Quick Start
 
 ### Core Usage
 
 ```typescript
-import { 
-    ExecutionEscrowCore, 
-    ExecutionEscrowConfig,
-    TransactionRequest,
-    AgentContext 
-} from '@nava/execution-escrow';
+import { ExecutionEscrowCore } from '@navalabs/execution-escrow-core';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
+import type { TransactionRequest, AgentContext } from '@navalabs/execution-escrow-shared';
 
-// Configure the escrow system
-const config: ExecutionEscrowConfig = {
+// Configure the escrow system using ConfigFactory
+const config = ConfigFactory.forTesting(); // or ConfigFactory.forOpenAI(), etc.
+
+// Or manual configuration
+const config = {
     rpcUrl: "https://ethereum-sepolia-rpc.publicnode.com",
     privateKey: process.env.PRIVATE_KEY!,
     escrowAddress: process.env.SAFE_ADDRESS!,
@@ -189,9 +200,11 @@ console.log(result);
 
 ```typescript
 import OpenAI from 'openai';
-import { OpenAIAdapter, ExecutionEscrowConfig } from '@nava/execution-escrow';
+import { OpenAIAdapter } from '@navalabs/execution-escrow-openai';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
+const config = ConfigFactory.forOpenAI();
 const adapter = new OpenAIAdapter(config, openai);
 
 await adapter.init();
@@ -208,9 +221,11 @@ console.log(response.content);
 ### MCP (Model Context Protocol) Integration
 
 ```typescript
-import { MCPAdapter, ExecutionEscrowConfig } from '@nava/execution-escrow';
+import { MCPAdapter } from '@navalabs/execution-escrow-mcp';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
 
-const adapter = new MCPAdapter(config, aiClient);
+const config = ConfigFactory.forMCP();
+const adapter = new MCPAdapter(config);
 await adapter.init();
 
 // Get MCP tools for registration
@@ -226,10 +241,12 @@ const response = await adapter.proposeTransaction({
 ### MaiarAI Plugin Integration
 
 ```typescript
-import { MaiarAIAdapter, ExecutionEscrowConfig } from '@nava/execution-escrow';
+import { MaiarAIAdapter } from '@navalabs/execution-escrow-maiarai';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
 
 class ExecutionEscrowPlugin extends MaiarAIAdapter {
-    constructor(config: ExecutionEscrowConfig) {
+    constructor() {
+        const config = ConfigFactory.forMaiarAI();
         super(config);
     }
 }
@@ -405,12 +422,53 @@ interface ExecutionResult {
 ```bash
 git clone https://github.com/navalabs-dev/execution-escrow.git
 cd execution-escrow
-npm install
-npm run build
+pnpm install
+pnpm build
 ```
 
-### Testing MCP Server
+### Development Commands
 
 ```bash
-npm run test:mcp
+# Build all packages
+pnpm build
+
+# Build with TypeScript project references
+npx tsc --build
+
+# Development with watch mode
+pnpm dev
+
+# Run tests
+pnpm test
+
+# Lint all packages
+pnpm lint
+
+# Clean build outputs
+pnpm clean
+```
+
+### Testing Examples
+
+```bash
+# Test MCP adapter
+pnpm example:mcp
+
+# Test OpenAI adapter
+pnpm example:openai
+
+# Test MaiarAI adapter
+pnpm example:maiarai
+```
+
+### Package Publishing
+
+```bash
+# Publish all packages
+pnpm publish:all
+
+# Version bump
+pnpm version:patch
+pnpm version:minor
+pnpm version:major
 ``` 

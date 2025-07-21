@@ -10,7 +10,7 @@ This example demonstrates how to interact with the Execution Escrow MCP tools pr
 ## Prerequisites
 
 - Node.js 18+
-- Execution Escrow library installed
+- Execution Escrow MCP adapter installed (`npm install @navalabs/execution-escrow-mcp`)
 - Environment variables configured
 
 ## Complete Example
@@ -30,7 +30,8 @@ import 'dotenv/config';
  * 4. Handle responses and errors
  */
 
-import { MCPServerAdapter, ConfigFactory } from '../src/index';
+import { MCPServerAdapter } from '@navalabs/execution-escrow-mcp';
+import { ConfigFactory } from '@navalabs/execution-escrow-shared';
 
 // Configuration from environment variables with validation
 const config = ConfigFactory.forMCP();
@@ -301,7 +302,7 @@ const result = await adapter.proposeTransaction({
 ## Running the Example
 
 1. Set up environment variables
-2. Install dependencies: `npm install`
-3. Run: `node mcp-example.js`
+2. Install dependencies: `pnpm install`
+3. Run: `pnpm example:mcp`
 
 The example will execute all demonstration functions and show the complete MCP workflow. 

@@ -5,14 +5,15 @@ This example demonstrates how to integrate the Execution Escrow library with Mai
 ## Prerequisites
 
 - MaiarAI runtime environment
-- Execution Escrow library installed
+- Execution Escrow MaiarAI adapter installed (`npm install @navalabs/execution-escrow-maiarai`)
 - Environment variables configured
 
 ## Plugin Implementation
 
 ```typescript
 import 'dotenv/config';
-import { MaiarAIAdapter, ConfigFactory, ExecutionEscrowConfig } from '../src';
+import { MaiarAIAdapter } from '@navalabs/execution-escrow-maiarai';
+import { ConfigFactory, ExecutionEscrowConfig } from '@navalabs/execution-escrow-shared';
 
 // Configuration from environment variables with validation
 const config = ConfigFactory.forMaiarAI();

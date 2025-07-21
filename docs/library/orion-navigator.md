@@ -1,120 +1,203 @@
-# Orion: Your Personal Navigator
+# Orion Verification Service
 
-Every user gets their own Orion — a personal Navigator Agent tailored to your rules, preferences, and compliance requirements. Orion ensures your agents do exactly what you intended, nothing more, nothing less.
+Orion is Nava's automated verification service that provides independent transaction validation and approval within the execution escrow ecosystem. It serves as the critical arbitration layer that ensures transaction integrity and enforces security protocols.
 
 ## What is Orion?
 
-Orion is Nava's personal AI navigator that serves as your dedicated verification layer. Unlike generic AI agents that might interpret your instructions creatively, Orion is trained specifically to understand and enforce your exact specifications.
+Orion is an autonomous verification service that monitors blockchain events, validates transaction manifests, and provides independent approval or rejection of proposed transactions. It operates as the arbiter component in Nava's multi-signature escrow system.
 
-### Key Capabilities
+### Core Functions
 
-- **Personal Rule Enforcement**: Orion learns your specific financial rules and risk preferences
-- **Real-time Verification**: Every proposed action is checked against your parameters before execution
-- **Compliance Monitoring**: Ensures all actions meet regulatory and personal compliance requirements
-- **Safe Defaults**: Returns safe alternatives when proposed actions fail verification
+- **Event Monitoring**: Continuously polls blockchain contracts for transaction requests
+- **Manifest Verification**: Fetches and validates encrypted transaction manifests from IPFS
+- **Hash Integrity**: Verifies the cryptographic integrity of transaction data
+- **Automated Approval**: Signs valid transactions for Safe multisig execution
+- **Security Enforcement**: Rejects transactions that fail verification criteria
 
-## How Orion Works
+## Architecture Overview
 
-### 1. Rule Configuration
+### Verification Workflow
 
-You define exactly what your AI agent can and cannot do:
+```mermaid
+flowchart TD
+    A["📥 Transaction Request<br/>Posted to Nava Blockchain"] --> B["👁️ Orion Event Monitor<br/>Detects RequestCreated Event"]
+    B --> C["📁 Fetch Encrypted Manifest<br/>from IPFS via CID"]
+    C --> D["🔐 Decrypt Manifest<br/>using Arbiter PGP Key"]
+    D --> E["✅ Verify Hash Integrity<br/>Compare computed vs stored hash"]
+    E --> F{"🤔 Validation<br/>Successful?"}
+    F -->|Yes| G["✍️ Generate Approval Signature<br/>for Safe Multisig"]
+    F -->|No| H["❌ Reject Transaction<br/>Log Security Violation"]
+    G --> I["📤 Submit to Safe<br/>for Execution"]
+    H --> J["🚫 Transaction Blocked"]
+    
+    style A fill:#e1f5fe
+    style B fill:#f3e5f5
+    style C fill:#fff3e0
+    style D fill:#fce4ec
+    style E fill:#f1f8e9
+    style F fill:#fff9c4
+    style G fill:#e8f5e8
+    style H fill:#ffebee
+    style I fill:#e8f5e8
+    style J fill:#ffebee
+```
 
-- **Risk thresholds**: Maximum loss limits, exposure constraints
-- **Asset restrictions**: Which tokens, markets, or strategies are allowed
-- **Timing constraints**: When trades can execute, timeout limits
-- **Compliance rules**: Regulatory requirements, reporting needs
+### System Components
 
-### 2. Continuous Monitoring
+1. **Event Polling System**: Monitors Nava blockchain for `RequestCreated` events
+2. **IPFS Integration**: Fetches encrypted transaction manifests using Pinata gateway
+3. **PGP Decryption**: Decrypts manifests using arbiter's private key
+4. **Hash Verification**: Validates transaction integrity using cryptographic hashes
+5. **Safe Integration**: Signs approved transactions for multisig execution
 
-Orion operates as a persistent verification layer:
+## Technical Implementation
 
-- **Intercepts all AI outputs** before they reach execution systems
-- **Applies learned verification criteria** from your configuration
-- **Monitors system constraints** like gas limits and trading windows
-- **Tracks performance** against your defined success metrics
+### Event Detection
 
-### 3. Decision Making
+Orion continuously polls the Nava blockchain inbox contract for new transaction requests:
 
-For every proposed action, Orion:
+```typescript
+// Simplified event polling logic
+async pollForEvents() {
+    const events = await this.contract.getPastEvents('RequestCreated', {
+        fromBlock: this.lastProcessedBlock + 1,
+        toBlock: 'latest'
+    });
+    
+    for (const event of events) {
+        await this.processRequestCreatedEvent(event);
+    }
+}
+```
 
-- **Evaluates against your rules** - Does this meet all specified criteria?
-- **Checks technical feasibility** - Can this execute within system constraints?
-- **Assesses risk levels** - Does this stay within acceptable risk bounds?
-- **Proposes signature or rejection** - Multi-sig execution or safe default
+### Manifest Verification Process
 
-## The NavigatorLLM
+1. **Fetch from IPFS**: Retrieve encrypted manifest using CID from event
+2. **PGP Decryption**: Decrypt using arbiter's private key and passphrase
+3. **Parse Content**: Extract transaction details and metadata
+4. **Hash Validation**: Compute hash and compare with stored manifest hash
+5. **Integrity Check**: Verify all transaction parameters match expectations
 
-Orion is powered by a specialized NavigatorLLM trained using Safe Reinforcement Imitation Learning (Safe RIL). This training approach focuses on:
+### Security Validation
 
-### Supervised Learning from Examples
+Orion performs multiple security checks:
 
-The NavigatorLLM learns from supervised examples of acceptable versus unacceptable financial decisions, building an understanding of what constitutes safe and compliant behavior in various financial contexts.
+- **Cryptographic Integrity**: Hash verification ensures data hasn't been tampered with
+- **PGP Authentication**: Verifies transaction manifest was signed by authorized executor
+- **Parameter Validation**: Ensures transaction parameters are within acceptable bounds
+- **Temporal Constraints**: Validates transaction timing and expiration
 
-### Dual Constraint Enforcement
+## Configuration Requirements
 
-1. **Temporal bounds**: Responses must occur within specified time limits
-2. **Safety verification**: Outputs must satisfy predefined risk thresholds and compliance rules
+### Environment Variables
 
-### Reward Function Optimization
+```env
+# Blockchain Configuration
+RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
+PRIVATE_KEY=0x...                    # Orion's signing key
+ESCROW_ADDRESS=0x...                 # Safe multisig address
+CHAIN_ID=11155111                    # Network chain ID
 
-The training process uses reward functions that prioritize both speed and safety, ensuring Orion can make rapid decisions without compromising on safety or compliance.
+# Nava Blockchain
+NAVA_RPC=https://rpc.nava.network
+INBOX_ADDRESS=0x...                  # Nava inbox contract
 
-## Personalization Features
+# IPFS Configuration
+PINATA_JWT=your-pinata-jwt-token
+PINATA_GATEWAY_KEY=your-gateway-key
+NEXT_PUBLIC_GATEWAY_URL=https://gateway.pinata.cloud
 
-### User-Specific Training
+# PGP Verification Keys
+PGP_ARBITER_PRIVATE_KEY="-----BEGIN PGP PRIVATE KEY BLOCK-----..."
+PGP_ARBITER_PASSPHRASE=secure-passphrase
+```
 
-Each Orion instance adapts to your specific:
+### Service Configuration
 
-- **Trading patterns** and preferred strategies
-- **Risk tolerance** and loss thresholds  
-- **Compliance requirements** based on jurisdiction and regulations
-- **Asset preferences** and portfolio constraints
+```typescript
+interface ServiceConfig {
+    rpcUrl: string;
+    privateKey: string;
+    escrowAddress: string;
+    chainId: number;
+    pinataJWT: string;
+    pinataGateway: string;
+    pinataGatewayKey: string;
+    inboxAddress: string;
+    navaRpc: string;
+    pgpArbiterPrivateKey: string;
+    pgpArbiterPassphrase: string;
+}
+```
 
-### Continuous Learning
+## Deployment and Operations
 
-Orion improves over time by:
+### Service Startup
 
-- **Learning from your decisions** when you approve or reject recommendations
-- **Adapting to market conditions** and how they affect your strategy
-- **Updating compliance rules** as regulations evolve
-- **Refining risk models** based on portfolio performance
+```bash
+# Install dependencies
+pnpm install
 
-## Security and Privacy
+# Build the service
+pnpm build
 
-### Data Isolation
+# Start verification service
+pnpm start
+```
 
-- **Personal Orion instances** are isolated from other users' data
-- **Rule configurations** remain private and user-controlled
-- **Transaction history** is encrypted and user-owned
-- **Model updates** can be applied while maintaining data privacy
+### Monitoring and Status
 
-### Multi-Signature Integration
+The service provides real-time status information:
 
-Orion integrates with multi-signature wallet systems:
+- **Current Block**: Latest processed block number
+- **Service Status**: Running/stopped state
+- **Event Processing**: Number of events processed
+- **Error Tracking**: Failed verification attempts
 
-- **Proposes signatures** for approved transactions
-- **Blocks unauthorized actions** automatically
-- **Maintains audit trails** for all decisions
-- **Enables revocation** of pending transactions
+### Graceful Shutdown
 
-## Use Cases
+Orion handles shutdown signals gracefully:
 
-### Individual Investors
+```typescript
+process.on('SIGINT', async () => {
+    console.log('Shutting down gracefully...');
+    await service.stop();
+    process.exit(0);
+});
+```
 
-- **Side-hustle portfolio management** with automated rebalancing
-- **Personal trading strategies** with built-in risk limits
-- **Compliance monitoring** for tax reporting and regulations
+## Security Features
 
-### Professional Traders
+### Multi-Layer Verification
 
-- **Strategy execution** with real-time risk management
-- **Multi-market operations** with unified compliance
-- **Performance tracking** against professional benchmarks
+1. **Cryptographic Integrity**: Hash-based verification of all transaction data
+2. **PGP Authentication**: Digital signature verification from authorized sources
+3. **Blockchain Immutability**: Event logs provide immutable audit trail
+4. **Safe Integration**: Multi-signature requirement for final execution
 
-### Institutional Applications
+### Error Handling
 
-- **Enterprise-grade compliance** across multiple jurisdictions
-- **Audit trail generation** for regulatory reporting
-- **Risk management** at portfolio and entity levels
+- **Network Failures**: Automatic retry with exponential backoff
+- **IPFS Timeouts**: 15-second timeout with graceful failure handling
+- **Decryption Errors**: Secure key management with detailed error logging
+- **Validation Failures**: Clear rejection reasons for audit purposes
 
-Orion represents a fundamental shift from generic AI assistants to personalized, accountable AI navigators that understand and enforce your specific financial requirements. 
+### Audit Trail
+
+All verification decisions are logged with:
+
+- **Transaction Details**: Complete transaction parameters
+- **Verification Results**: Pass/fail status with reasons
+- **Timing Information**: Processing timestamps
+- **Error Context**: Detailed failure information for debugging
+
+## Integration with Execution Escrow
+
+Orion operates as the verification component within the broader execution escrow ecosystem:
+
+- **Receives requests** from AI agents via execution escrow framework
+- **Validates transactions** according to security protocols
+- **Provides approvals** for Safe multisig execution
+- **Maintains independence** from transaction proposers
+
+This ensures that all AI-proposed transactions undergo independent verification before execution, providing a critical security layer for autonomous blockchain operations. 
