@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Navalabs Docs',
   tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
-  favicon: 'img/navalabs-logo.png',
+  favicon: 'img/navalabs-logo-new.svg', // Updated favicon to use new logo
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -87,17 +87,17 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: 'img/navalabs-logo.png',
+    image: 'img/navalabs-logo-new.svg', // Updated social card image
     colorMode: {
-      defaultMode: 'dark',
+      defaultMode: 'light', // Changed from 'dark' to 'light'
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: 'Navalabs',
+      title: '', // Removed title to hide "Navalabs" text
       logo: {
         alt: 'Navalabs Logo',
-        src: 'img/navalabs-logo.png',
+        src: 'img/navalabs-logo-new.svg', // Updated to use new SVG logo
       },
       items: [
         {
@@ -107,7 +107,7 @@ const config: Config = {
           label: 'Documentation',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
-        {to: '/about', label: 'About', position: 'left'},
+        // Removed About tab
       ],
     },
     footer: {
@@ -128,6 +128,7 @@ const config: Config = {
             {
               label: 'X',
               href: 'https://x.com/navalabs/template',
+              target: '_self', // Remove target _blank to prevent external link styling
             },
           ],
         },
@@ -141,6 +142,7 @@ const config: Config = {
             {
               label: 'GitHub',
               href: 'https://github.com/navalabs/template',
+              target: '_self', // Remove target _blank to prevent external link styling
             },
           ],
         },

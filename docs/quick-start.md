@@ -91,6 +91,6 @@ sendTransaction();
 
 ## Next Steps
 
-- **Explore Integrations**: Try [MaiarAI](./examples/maiarai-integration) or [MCP](./examples/mcp-client-example) integrations
-- **Learn the Library**: Read the complete [Execution Escrow documentation](./library/execution-escrow)
-- **Setup MCP**: Follow the [Claude Desktop setup guide](./integration/mcp-setup) 
+- **Explore Integrations**: Try [MaiarAI](./integrations/maiarai-integration) or [MCP](./integrations/mcp-client-example) integrations
+- **Learn the Library**: Read the complete [Execution Escrow documentation](./components/execution-escrow)
+- **Setup MCP**: Follow the [Claude Desktop setup guide](./integrations/mcp-setup)

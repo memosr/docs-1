@@ -21,24 +21,24 @@ Nava provides **the infrastructure layer** that makes AI agents fully accountabl
 ### **Getting Started**
 New to Nava? Start here to understand the platform and get your first transaction running.
 
-- [Platform Overview](./getting-started/introduction) - Complete technical and commercial overview
+- [Platform Overview](./architecture/quick-explanation) - Complete technical and commercial overview
 - [Quick Start](./quick-start) - Your first transaction in 5 minutes
 
 ### **Nava Platform**
 Complete documentation for the AI verification platform and TypeScript library.
 
-- [Verification Architecture](./library/verification-architecture) - Three-stage pipeline and Safe RIL
-- [Orion Navigator](./library/orion-navigator) - Your personal AI verification agent
-- [Execution Escrow](./library/execution-escrow) - Secure transaction processing library
-- [Core Concepts](./library/concepts) - Understanding the execution escrow framework
+- [Verification Architecture](./components/verification-architecture) - Three-stage pipeline and Safe RIL
+- [Orion Navigator](./components/orion-navigator) - Your personal AI verification agent
+- [Execution Escrow](./components/execution-escrow) - Secure transaction processing library
+- [Core Concepts](./components/concepts) - Understanding the execution escrow framework
 
 ### **Framework Integrations**
 Ready-to-use integrations with popular AI frameworks.
 
-- [OpenAI Integration](./examples/openai-integration) - Natural language transaction processing
-- [MaiarAI Integration](./examples/maiarai-integration) - Plugin-based architecture
-- [MCP Integration](./examples/mcp-client-example) - Claude Desktop setup
-- [MCP Setup Guide](./integration/mcp-setup) - Detailed Claude configuration
+- [OpenAI Integration](./integrations/openai-integration) - Natural language transaction processing
+- [MaiarAI Integration](./integrations/maiarai-integration) - Plugin-based architecture
+- [MCP Integration](./integrations/mcp-client-example) - Claude Desktop setup
+- [MCP Setup Guide](./integrations/mcp-setup) - Detailed Claude configuration
 
 ---
 
@@ -49,4 +49,4 @@ Ready-to-use integrations with popular AI frameworks.
 - **Report Issues**: Found a bug? Let us know
 - **Enterprise Support**: Contact our team for dedicated assistance
 
-Ready to transform your DeFi operations? Let's get started! 
+Ready to transform your DeFi operations? Let's get started!

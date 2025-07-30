@@ -1,7 +1,5 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
 /**
  * Creating a sidebar enables you to:
  - create an ordered group of docs
@@ -15,35 +13,50 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 const sidebars: SidebarsConfig = {
   // Nava Platform documentation sidebar
   documentationSidebar: [
+    // Intro (Glossy/Landing Page)
     'index',
-    'getting-started/introduction',
-    'quick-start',
-          {
-        type: 'category',
-        label: 'Nava Platform',
-        collapsible: true,
-        collapsed: false,
-        items: [
-        'library/verification-architecture',
-        'library/orion-navigator',
-        'library/execution-escrow',
-        'library/concepts',
-      ],
-    },
+    
+    // Direct link to Architecture page
+    'architecture/quick-explanation',
+    
+    // Nava Protocol Components
     {
       type: 'category',
-      label: 'Framework Integrations',
+      label: 'Nava Protocol Components',
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       items: [
-        'examples/openai-integration',
-        'examples/maiarai-integration',
-        'examples/mcp-client-example',
-        'integration/mcp-setup',
+        'components/execution-escrow',
+        'components/orion-navigator', 
+        'components/verification-architecture',
+        'components/concepts',
       ],
     },
     
-
+    // Quick Start
+    'quick-start',
+    
+    // Integrations
+    {
+      type: 'category',
+      label: 'Integrations',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        {
+          type: 'category',
+          label: 'Clients',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'integrations/openai-integration',
+            'integrations/maiarai-integration', 
+            'integrations/mcp-client-example',
+            'integrations/mcp-setup',
+          ],
+        },
+      ],
+    },
   ],
 };
 

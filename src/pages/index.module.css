@@ -1,12 +1,13 @@
 /**
  * Professional Homepage Styles
- * Modern, clean design for enterprise-grade DeFi platform
+ * Clean white/black design with pink accent buttons
+ * Updated to use Cambon font for visual appeal
  */
 
 /* Hero Section */
 .heroBanner {
-  background: var(--navalabs-hero-bg);
-  color: white;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
   padding: 8rem 0;
   position: relative;
   overflow: hidden;
@@ -22,10 +23,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
-    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  background: transparent;
   z-index: 1;
 }
 
@@ -49,45 +47,55 @@
 .heroTitle {
   margin-bottom: 1.5rem;
   line-height: 1.1;
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .titleMain {
   display: block;
   font-size: 4.5rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.02em;
+  font-weight: 400; /* Reduced weight for better balance */
+  margin-bottom: 0.25rem;
+  color: var(--ifm-font-color-base);
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
 }
 
 .titleSub {
   display: block;
-  font-size: 1.75rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 4.5rem;
+  font-weight: 400; /* Same weight as main title */
+  color: var(--ifm-font-color-base); /* Same color as main title */
   margin-bottom: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
 }
 
 .heroSubtitle {
-  font-size: 1.375rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 1.5rem;
-  line-height: 1.4;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--ifm-font-color-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  margin-top: 1.5rem;
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .heroDescription {
   margin-bottom: 2.5rem;
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .heroDescription p {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ifm-font-color-secondary);
   margin: 0;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
 }
 
 .heroButtons {
@@ -101,13 +109,14 @@
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.025em;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: var(--navalabs-gradient-primary);
   border: none;
   color: white;
   position: relative;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+  box-shadow: 0 4px 14px 0 rgba(236, 72, 153, 0.39);
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .ctaButton::before {
@@ -127,7 +136,8 @@
 
 .ctaButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.5);
+  box-shadow: 0 6px 20px 0 rgba(236, 72, 153, 0.5);
+  color: white;
 }
 
 .secondaryButton {
@@ -135,18 +145,18 @@
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.025em;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  backdrop-filter: blur(10px);
+  background: transparent;
+  border: 2px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-font-color-base);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .secondaryButton:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-primary);
   transform: translateY(-2px);
-  color: white;
+  color: var(--ifm-font-color-base);
 }
 
 /* Hero Visual */
@@ -157,12 +167,11 @@
 }
 
 .heroCard {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 12px;
-  backdrop-filter: blur(20px);
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--navalabs-shadow-lg);
   width: 100%;
   max-width: 480px;
   animation: float 6s ease-in-out infinite;
@@ -178,8 +187,8 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
 }
 
 .cardDots {
@@ -191,7 +200,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--ifm-color-emphasis-400);
 }
 
 .cardDots span:first-child {
@@ -209,7 +218,8 @@
 .cardTitle {
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--ifm-font-color-secondary);
+  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
 }
 
 .cardContent {
@@ -220,23 +230,98 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  font-family: var(--ifm-font-family-monospace);
+  font-family: 'Cambon', monospace; /* Already using Cambon - keeping it */
   font-size: 0.875rem;
 }
 
 .comment {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--ifm-font-color-secondary);
   font-style: italic;
 }
 
 .code {
-  color: #93c5fd;
+  color: var(--ifm-color-primary);
   font-weight: 500;
 }
 
 .success {
-  color: #34d399;
+  color: #10b981;
   font-weight: 500;
+}
+
+/* Dark mode specific styles */
+[data-theme='dark'] .heroBanner {
+  background: var(--ifm-background-color);
+}
+
+[data-theme='dark'] .titleMain {
+  color: var(--ifm-font-color-base);
+}
+
+[data-theme='dark'] .heroCard {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .cardHeader {
+  background: var(--ifm-background-surface-color);
+  border-bottom-color: var(--ifm-color-emphasis-300);
+}
+
+/* Light mode specific styles */
+[data-theme='light'] .heroBanner {
+  background: #ffffff;
+}
+
+[data-theme='light'] .titleMain {
+  color: #000000;
+  font-weight: 400; /* Consistent weight */
+}
+
+[data-theme='light'] .titleSub {
+  color: #000000; /* Same color as main title */
+}
+
+[data-theme='light'] .heroSubtitle {
+  color: #6b7280;
+}
+
+[data-theme='light'] .heroDescription p {
+  color: #6b7280;
+}
+
+[data-theme='light'] .heroCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='light'] .cardHeader {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+[data-theme='light'] .cardTitle {
+  color: #6b7280;
+}
+
+[data-theme='light'] .comment {
+  color: #6b7280;
+}
+
+[data-theme='light'] .code {
+  color: #ec4899;
+}
+
+[data-theme='light'] .secondaryButton {
+  border-color: #e2e8f0;
+  color: #000000;
+}
+
+[data-theme='light'] .secondaryButton:hover {
+  background: #f8fafc;
+  border-color: #ec4899;
+  color: #000000;
 }
 
 /* Responsive Design */
@@ -257,7 +342,7 @@
   }
   
   .titleSub {
-    font-size: 1.5rem;
+    font-size: 3.5rem;
   }
   
   .heroSubtitle {
@@ -283,7 +368,7 @@
   }
   
   .titleSub {
-    font-size: 1.25rem;
+    font-size: 2.75rem;
   }
   
   .heroSubtitle {
@@ -330,56 +415,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Light mode enhancements */
-[data-theme='light'] .heroBanner {
-  background: linear-gradient(135deg, #1e40af 0%, #1e293b 100%);
-}
-
-[data-theme='light'] .titleMain {
-  background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='light'] .titleSub {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-[data-theme='light'] .heroSubtitle {
-  color: rgba(255, 255, 255, 0.95);
-}
-
-[data-theme='light'] .heroDescription p {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-[data-theme='light'] .heroCard {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(20px);
-}
-
-[data-theme='light'] .ctaButton {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.4);
-}
-
-[data-theme='light'] .ctaButton:hover {
-  box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.6);
-}
-
-/* Dark mode adjustments */
-[data-theme='dark'] .titleMain {
-  background: linear-gradient(135deg, #f9fafb 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='dark'] .heroCard {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08);
 }

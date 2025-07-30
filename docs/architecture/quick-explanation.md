@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Nava Platform Overview
+# Nava Platform Architecture
 
 ## Executive Summary
 

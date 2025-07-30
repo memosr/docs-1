@@ -1,26 +1,13 @@
 /**
- * Professional Features Section Styles
- * Clean, enterprise-grade design with sophisticated interactions
+ * Clean Features Section Styles
+ * Minimal white/black design with subtle interactions
  */
 
-.features {
+ .features {
   padding: 6rem 0;
   background: var(--ifm-background-color);
   position: relative;
   overflow: hidden;
-}
-
-.features::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
-  z-index: 1;
 }
 
 .features .container {
@@ -38,14 +25,16 @@
 }
 
 .sectionTitle {
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: 3.75rem;
+  font-weight: 400;
   margin-bottom: 1.5rem;
-  line-height: 1.2;
+  line-height: 1.1;
+  color: var(--ifm-font-color-base);
+  letter-spacing: -0.04em;
 }
 
 .sectionSubtitle {
-  font-size: 1.375rem;
+  font-size: 1.125rem;
   color: var(--ifm-font-color-secondary);
   line-height: 1.6;
   font-weight: 400;
@@ -71,7 +60,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--ifm-color-primary);
-  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
 }
 
 /* Features Grid */
@@ -115,7 +104,7 @@
 .featureCard:hover {
   transform: translateY(-8px);
   box-shadow: var(--navalabs-shadow-xl);
-  border-color: var(--ifm-color-primary-light);
+  border-color: var(--ifm-color-primary);
 }
 
 /* Feature Icon */
@@ -161,22 +150,6 @@
   transform: translate(-50%, -50%) scale(1.1);
 }
 
-/* Feature Badge */
-.featureBadge {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: var(--feature-color);
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  z-index: 3;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
 /* Feature Content */
 .featureContent {
   text-align: center;
@@ -186,19 +159,21 @@
 }
 
 .featureTitle {
-  font-size: 1.625rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
   color: var(--ifm-font-color-base);
   line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .featureDescription {
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--ifm-font-color-secondary);
   margin-bottom: 1.5rem;
   flex: 1;
+  font-weight: 400;
 }
 
 .featureDescription strong {
@@ -206,23 +181,63 @@
   font-weight: 600;
 }
 
-.featureFooter {
-  padding-top: 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-  margin-top: auto;
+/* Light mode styling */
+[data-theme='light'] .features {
+  background: #ffffff;
 }
 
-.learnMore {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  cursor: pointer;
+[data-theme='light'] .sectionTitle {
+  color: #000000;
+  font-weight: 700;
 }
 
-.learnMore:hover {
-  color: var(--ifm-color-primary-dark);
+[data-theme='light'] .sectionSubtitle {
+  color: #6b7280;
+}
+
+[data-theme='light'] .featureCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='light'] .featureCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: #ec4899;
+}
+
+[data-theme='light'] .featureTitle {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .featureDescription {
+  color: #6b7280;
+}
+
+[data-theme='light'] .featureDescription strong {
+  color: #000000;
+}
+
+[data-theme='light'] .dividerDot {
+  background: #ec4899;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .featureCard {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .featureCard:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .dividerDot {
+  background: var(--ifm-color-primary);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
 }
 
 /* Responsive Design */
@@ -324,76 +339,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Dark mode adjustments */
-[data-theme='dark'] .featureCard {
-  background: var(--ifm-background-surface-color);
-  border-color: var(--ifm-color-emphasis-300);
-}
-
-[data-theme='dark'] .featureCard:hover {
-  border-color: var(--ifm-color-primary);
-}
-
-[data-theme='dark'] .featureFooter {
-  border-color: var(--ifm-color-emphasis-300);
-}
-
-[data-theme='dark'] .dividerLine {
-  background: linear-gradient(90deg, transparent, var(--ifm-color-primary), transparent);
-}
-
-[data-theme='dark'] .dividerDot {
-  background: var(--ifm-color-primary);
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.1);
-}
-
-/* Light mode enhancements for features */
-[data-theme='light'] .features {
-  background: #ffffff;
-}
-
-[data-theme='light'] .features::before {
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.02) 0%, transparent 50%),
-    radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.02) 0%, transparent 50%);
-}
-
-[data-theme='light'] .sectionTitle {
-  color: #1e293b;
-  font-weight: 700;
-}
-
-[data-theme='light'] .sectionSubtitle {
-  color: #64748b;
-}
-
-[data-theme='light'] .featureCard {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-}
-
-[data-theme='light'] .featureCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border-color: #3b82f6;
-}
-
-[data-theme='light'] .featureCard::before {
-  display: none;
-}
-
-[data-theme='light'] .featureTitle {
-  color: #1e293b;
-  font-weight: 700;
-}
-
-[data-theme='light'] .featureDescription {
-  color: #64748b;
-}
-
-[data-theme='light'] .featureDescription strong {
-  color: #1e293b;
 }

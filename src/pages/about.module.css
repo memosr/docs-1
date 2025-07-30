@@ -1,28 +1,15 @@
 /**
- * About Page Styles
- * Professional, clean design matching site aesthetic
+ * About Page Styles - Clean White/Black Theme
+ * Minimal, professional design matching the new aesthetic
  */
 
 /* About Hero Section */
 .aboutHero {
-  background: var(--navalabs-hero-bg);
-  color: white;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
   padding: 6rem 0;
   position: relative;
   overflow: hidden;
-}
-
-.aboutHero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 70%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 70% 30%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
-  z-index: 1;
 }
 
 .aboutHero .container {
@@ -37,20 +24,18 @@
 }
 
 .aboutTitle {
-  font-size: 3.5rem;
-  font-weight: 700;
+  font-size: 4rem;
+  font-weight: 400;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.02em;
+  color: var(--ifm-font-color-base);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .aboutSubtitle {
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ifm-font-color-secondary);
   line-height: 1.6;
   margin: 0;
 }
@@ -62,19 +47,6 @@
   position: relative;
 }
 
-.companySection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(30, 58, 138, 0.02) 0%, transparent 50%),
-    radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.02) 0%, transparent 50%);
-  z-index: 1;
-}
-
 .sectionContent {
   max-width: 900px;
   margin: 0 auto;
@@ -84,10 +56,12 @@
 }
 
 .sectionTitle {
-  font-size: 2.5rem;
-  font-weight: 600;
+  font-size: 2.75rem;
+  font-weight: 400;
   margin-bottom: 2rem;
   color: var(--ifm-font-color-base);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .missionText {
@@ -98,15 +72,15 @@
   text-align: left;
   padding: 2rem;
   border-radius: var(--navalabs-border-radius-lg);
-  background: rgba(30, 58, 138, 0.02);
-  border: 1px solid rgba(30, 58, 138, 0.08);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
   position: relative;
 }
 
 /* Team Section */
 .teamSection {
   padding: 6rem 0;
-  background: linear-gradient(180deg, var(--ifm-background-surface-color) 0%, var(--ifm-background-color) 100%);
+  background: var(--ifm-background-surface-color);
   position: relative;
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
@@ -141,20 +115,14 @@
   text-align: center;
   border: 1px solid var(--ifm-color-emphasis-200);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-    0 2px 4px -1px rgba(0, 0, 0, 0.06),
-    0 0 0 1px rgba(30, 58, 138, 0.05);
+  box-shadow: var(--navalabs-shadow-md);
   position: relative;
   overflow: hidden;
 }
 
 .teamCard:hover {
   transform: translateY(-6px);
-  box-shadow: 
-    0 20px 25px -5px rgba(0, 0, 0, 0.1), 
-    0 10px 10px -5px rgba(0, 0, 0, 0.04),
-    0 0 0 1px rgba(30, 58, 138, 0.1);
+  box-shadow: var(--navalabs-shadow-lg);
   border-color: var(--ifm-color-primary);
 }
 
@@ -169,7 +137,7 @@
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid var(--ifm-color-primary-lightest);
+  border: 4px solid var(--ifm-color-emphasis-200);
   transition: all 0.3s ease;
 }
 
@@ -206,29 +174,16 @@
 /* Contact Section */
 .contactSection {
   padding: 6rem 0;
-  background: var(--navalabs-hero-bg);
-  color: white;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
   position: relative;
   overflow: hidden;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .contactSection .sectionTitle {
-  color: white !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  color: var(--ifm-font-color-base) !important;
   font-weight: 700;
-}
-
-.contactSection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
-  z-index: 1;
 }
 
 .contactContent {
@@ -242,9 +197,8 @@
 .contactText {
   font-size: 1.25rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--ifm-font-color-secondary);
   margin-bottom: 2.5rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .contactButtons {
@@ -267,6 +221,121 @@
 .contactButton:hover {
   transform: translateY(-2px);
   text-decoration: none;
+}
+
+/* Light mode specific styling */
+[data-theme='light'] .aboutHero {
+  background: #ffffff;
+}
+
+[data-theme='light'] .aboutTitle {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .aboutSubtitle {
+  color: #6b7280;
+}
+
+[data-theme='light'] .companySection {
+  background: #ffffff;
+}
+
+[data-theme='light'] .sectionTitle {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .missionText {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #6b7280;
+}
+
+[data-theme='light'] .teamSection {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+[data-theme='light'] .teamCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='light'] .teamCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: #ec4899;
+}
+
+[data-theme='light'] .memberName {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .memberRole {
+  color: #ec4899;
+  font-weight: 600;
+}
+
+[data-theme='light'] .memberBio {
+  color: #6b7280;
+}
+
+[data-theme='light'] .memberImage {
+  border: 3px solid #e2e8f0;
+}
+
+[data-theme='light'] .teamCard:hover .memberImage {
+  border-color: #ec4899;
+}
+
+[data-theme='light'] .contactSection {
+  background: #ffffff;
+  color: #000000;
+  border-top: 1px solid #e2e8f0;
+}
+
+[data-theme='light'] .contactSection .sectionTitle {
+  color: #000000 !important;
+  font-weight: 700;
+}
+
+[data-theme='light'] .contactText {
+  color: #6b7280;
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .memberImage {
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .teamCard:hover .memberImage {
+  border-color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .missionText {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .teamSection {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .teamCard {
+  background: var(--ifm-background-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .teamCard:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .contactSection {
+  border-top-color: var(--ifm-color-emphasis-300);
 }
 
 /* Responsive Design */
@@ -349,171 +418,3 @@
     transform: translateY(0);
   }
 }
-
-/* Clean light mode styling */
-[data-theme='light'] .companySection {
-  background: #ffffff;
-}
-
-[data-theme='light'] .companySection::before {
-  display: none;
-}
-
-[data-theme='light'] .sectionTitle {
-  color: #1e293b;
-  font-weight: 700;
-}
-
-[data-theme='light'] .missionText {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-}
-
-[data-theme='light'] .teamSection {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-}
-
-[data-theme='light'] .teamCard {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-}
-
-[data-theme='light'] .teamCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border-color: #3b82f6;
-}
-
-[data-theme='light'] .memberName {
-  color: #1e293b;
-  font-weight: 700;
-}
-
-[data-theme='light'] .memberRole {
-  color: #3b82f6;
-  font-weight: 600;
-}
-
-[data-theme='light'] .memberBio {
-  color: #64748b;
-}
-
-[data-theme='light'] .memberImage {
-  border: 3px solid #e2e8f0;
-}
-
-[data-theme='light'] .teamCard:hover .memberImage {
-  border-color: #3b82f6;
-}
-
-[data-theme='light'] .contactSection {
-  background: linear-gradient(135deg, #1e40af 0%, #1e293b 100%);
-  border-top: none;
-}
-
-[data-theme='light'] .contactSection .sectionTitle {
-  color: white !important;
-  font-weight: 700;
-  text-shadow: none;
-}
-
-/* Dark mode adjustments */
-[data-theme='dark'] .aboutTitle {
-  background: linear-gradient(135deg, #f9fafb 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='dark'] .memberImage {
-  border-color: var(--ifm-color-primary-light);
-}
-
-[data-theme='dark'] .teamCard:hover .memberImage {
-  border-color: var(--ifm-color-primary);
-}
-
-[data-theme='dark'] .missionText {
-  background: rgba(96, 165, 250, 0.05);
-  border-color: rgba(96, 165, 250, 0.1);
-}
-
-[data-theme='dark'] .teamSection {
-  background: linear-gradient(180deg, var(--ifm-background-surface-color) 0%, var(--ifm-background-color) 100%);
-  border-color: var(--ifm-color-emphasis-300);
-}
-
-/* Enhanced dark mode professional styling */
-[data-theme='dark'] .contactSection .sectionTitle {
-  background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none;
-  font-weight: 700;
-}
-
-[data-theme='dark'] .teamCard {
-  background: var(--ifm-background-surface-color);
-  border-color: var(--ifm-color-emphasis-300);
-  box-shadow: 
-    0 4px 6px -1px rgba(0, 0, 0, 0.3), 
-    0 2px 4px -1px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(96, 165, 250, 0.1);
-}
-
-[data-theme='dark'] .teamCard:hover {
-  box-shadow: 
-    0 20px 25px -5px rgba(0, 0, 0, 0.4), 
-    0 10px 10px -5px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(96, 165, 250, 0.2);
-  border-color: var(--ifm-color-primary);
-}
-
-[data-theme='dark'] .teamCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-light) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-[data-theme='dark'] .teamCard:hover::before {
-  opacity: 1;
-}
-
-[data-theme='dark'] .sectionTitle {
-  background: linear-gradient(135deg, #f9fafb 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme='dark'] .memberName {
-  color: #f9fafb;
-  font-weight: 600;
-}
-
-[data-theme='dark'] .memberRole {
-  color: var(--ifm-color-primary-light);
-  font-weight: 600;
-}
-
-[data-theme='dark'] .companySection::before {
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(96, 165, 250, 0.03) 0%, transparent 50%),
-    radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.03) 0%, transparent 50%);
-}
-
-[data-theme='dark'] .contactSection::before {
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(96, 165, 250, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
-} 
