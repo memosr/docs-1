@@ -368,15 +368,15 @@ h1, h2, h3, h4, h5, h6,
   line-height: 1.2;
 }
 
-/* Code elements using Cambon font */
+/* Code elements - Use standard monospace for readability */
 code,
 pre,
 .prism-code,
 .markdown code,
 .codeBlock {
-  font-family: 'Cambon', monospace !important;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0; /* Reset letter spacing for better code readability */
 }
 .hero {
   background: var(--navalabs-hero-bg);
@@ -423,6 +423,7 @@ pre,
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--navalabs-shadow-md);
   border: none;
+  padding: 0.5rem 1rem; /* Reduced padding for tighter fit */
 }
 
 .button:hover {
@@ -438,19 +439,26 @@ pre,
 
 .button--primary:hover {
   background: var(--navalabs-gradient-secondary);
-  color: white;
+  color: white !important;
 }
 
 .button--secondary {
-  background: transparent;
-  color: var(--ifm-font-color-base);
-  border: 2px solid var(--ifm-color-emphasis-300);
+  background: var(--navalabs-gradient-primary);
+  color: white !important;
+  border: none;
 }
 
 .button--secondary:hover {
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  border-color: var(--ifm-color-primary);
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 50%, #db2777 100%);
+  color: white !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+/* Specific styling for large buttons to be more compact */
+.button--lg {
+  padding: 0.6rem 1.25rem; /* Tighter padding for large buttons */
+  font-size: 1rem; /* Slightly smaller font size */
 }
 
 /* Enhanced cards and containers */
@@ -511,13 +519,46 @@ pre,
   color: var(--ifm-font-color-secondary) !important;
 }
 
-/* Enhanced hero section - Clean white/black backgrounds */
 /* Navigation enhancements */
 .navbar {
   box-shadow: var(--navalabs-shadow-sm);
   backdrop-filter: blur(10px);
   background: var(--ifm-background-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  padding: 0; /* Remove padding to control height precisely */
+  min-height: 70px; /* Reduced from 80px to 70px */
+  display: flex;
+  align-items: center; /* Center all content vertically */
+}
+
+.navbar .navbar__inner {
+  min-height: 70px; /* Match navbar height - reduced from 80px */
+  align-items: center;
+  display: flex;
+  position: relative; /* For absolute positioning of center items */
+  width: 100%;
+  padding: 0 1rem; /* Add horizontal padding */
+}
+
+/* Position navigation items in absolute center */
+.navbar__items--left {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* Perfect center alignment */
+  display: flex;
+  align-items: center;
+  margin: 0;
+  z-index: 10; /* Ensure they appear above other elements */
+  height: 70px; /* Match navbar height - reduced from 80px */
+}
+
+.navbar__items--right {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-right: 20px; /* Move entire right section 20px to the left */
+  margin-left: auto; /* Push to the right */
+  align-items: center;
+  height: 70px; /* Match navbar height - reduced from 80px */
 }
 
 .navbar__brand {
@@ -526,6 +567,10 @@ pre,
   color: var(--ifm-font-color-base);
   letter-spacing: -0.02em;
   font-family: 'Apercu Pro', sans-serif;
+  display: flex;
+  align-items: center;
+  height: 70px; /* Match navbar height - reduced from 80px */
+  margin-left: 20px; /* Move logo from the edge */
 }
 
 .navbar__title {
@@ -545,12 +590,33 @@ pre,
   font-weight: 400;
   letter-spacing: -0.01em;
   font-family: 'Apercu Pro', sans-serif;
+  display: flex;
+  align-items: center;
+  height: 70px; /* Match navbar height - reduced from 80px */
 }
 
 .navbar__link {
   color: var(--ifm-font-color-base);
   font-weight: 400;
   font-family: 'Apercu Pro', sans-serif;
+  padding: 0.75rem 1rem; /* Increased padding for larger click area */
+  display: flex;
+  align-items: center;
+  height: 100%; /* Take full height of parent */
+}
+
+/* Adjust spacing for centered nav items */
+.navbar__items--left .navbar__item {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+/* Search and theme toggle vertical alignment */
+.navbar__items--right .navbar__search,
+.navbar__items--right .toggle {
+  display: flex;
+  align-items: center;
+  height: 70px; /* Match navbar height - reduced from 80px */
 }
 
 .navbar__link:hover {
@@ -561,11 +627,12 @@ pre,
 .navbar__items--right {
   display: flex;
   flex-direction: row-reverse;
+  margin-right: 20px; /* Move entire right section 20px to the left */
 }
 
 .navbar__items--right .navbar__search {
   order: 1;
-  margin-right: 12px;
+  margin-right: 32px; /* Increased from 12px to 32px for 20px more separation */
 }
 
 .navbar__items--right .toggle {
@@ -597,7 +664,7 @@ pre,
   align-items: center !important;
   justify-content: center !important;
   outline: none !important;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23525860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'/%3e%3cpath d='m21 21-4.35-4.35'/%3e%3c/svg%3e") !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'/%3e%3cpath d='m21 21-4.35-4.35'/%3e%3c/svg%3e") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 20px 20px !important;
@@ -605,6 +672,15 @@ pre,
 
 [data-theme='dark'] .navbar__search-input {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'/%3e%3cpath d='m21 21-4.35-4.35'/%3e%3c/svg%3e") !important;
+}
+
+/* Theme toggle button styling - black in light mode */
+[data-theme='light'] .navbar__items--right .toggle {
+  filter: brightness(0); /* Makes the icon black */
+}
+
+[data-theme='dark'] .navbar__items--right .toggle {
+  filter: none; /* Reset filter for dark mode */
 }
 
 .navbar__search-input:hover {
@@ -737,7 +813,7 @@ pre,
   margin: 2rem 0;
 }
 
-/* Enhanced code styling with Cambon font */
+/* Enhanced code styling with standard monospace font */
 .markdown code {
   background: var(--ifm-background-surface-color);
   border: 0.25px solid var(--ifm-color-emphasis-200) !important;
@@ -746,8 +822,8 @@ pre,
   font-size: 0.9rem;
   color: var(--ifm-color-primary-dark);
   font-weight: 400;
-  font-family: 'Cambon', monospace !important;
-  letter-spacing: -0.01em;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+  letter-spacing: 0; /* Reset letter spacing for better readability */
 }
 
 pre[class*="language-"],
@@ -870,22 +946,76 @@ pre[class*="language-"],
 .menu__link {
   border-radius: var(--ifm-border-radius);
   transition: all 0.2s ease;
+  color: var(--ifm-font-color-base) !important; /* Make all sidebar links the same color */
 }
 
 .menu__link:hover {
   background: var(--ifm-menu-color-background-hover);
   transform: translateX(4px);
+  color: var(--ifm-font-color-base) !important; /* Keep same color on hover */
 }
 
 .menu__link--active {
-  background: var(--ifm-color-primary);
-  color: white;
+  background: var(--ifm-color-primary) !important;
+  color: white !important; /* Active links are white */
   font-weight: 600;
 }
 
 .menu__link--active:hover {
-  background: var(--ifm-color-primary-dark);
-  color: white;
+  background: var(--ifm-color-primary-dark) !important;
+  color: white !important;
+}
+
+/* Fix for disappearing category titles */
+.menu__list-item--collapsed .menu__link,
+.menu__list-item .menu__link {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--ifm-font-color-base) !important; /* Consistent color for all titles */
+}
+
+/* Ensure category titles remain visible when expanded */
+.menu__list-item.menu__list-item--collapsed .menu__link--sublist,
+.menu__list-item .menu__link--sublist {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--ifm-font-color-base) !important; /* Same color as other titles */
+  font-weight: 600 !important;
+}
+
+/* Fix for active category state */
+.menu__list-item .menu__link--sublist:hover,
+.menu__list-item .menu__link--sublist:focus {
+  background: var(--ifm-menu-color-background-hover) !important;
+  color: var(--ifm-font-color-base) !important; /* Keep consistent color on hover */
+}
+
+/* Ensure nested items don't interfere with parent visibility */
+.menu__list-item .menu__list .menu__list-item .menu__link--active {
+  background: var(--ifm-color-primary) !important;
+  color: white !important; /* Active nested items are white */
+}
+
+/* Category arrow styling */
+.menu__link--sublist-caret:after {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Force all sidebar text to be consistent */
+.theme-doc-sidebar-container .menu__link,
+.theme-doc-sidebar-container .menu__list-item-collapsible .menu__link {
+  color: var(--ifm-font-color-base) !important;
+}
+
+/* Override any conflicting active states */
+.theme-doc-sidebar-container .menu__link--active,
+.menu__list-item .menu__link--active {
+  background: var(--ifm-color-primary) !important;
+  color: white !important;
+  font-weight: 600 !important;
 }
 
 /* Responsive design improvements */
@@ -934,28 +1064,12 @@ button:focus {
   border-radius: var(--ifm-border-radius);
 }
 
-/* Logo sizing - Make the logo smaller and remove text */
-.navbar__logo img {
-  height: 24px !important; /* Reduced from default 32px */
-  width: auto;
-  max-width: 120px; /* Constrain maximum width */
-  margin-right: 0; /* Remove margin since no title text */
-}
-
-/* Ensure navbar brand doesn't have extra spacing */
+/* Logo positioning - Move 20px to the right from original position */
 .navbar__brand {
-  margin-right: 1rem; /* Maintain some spacing from nav items */
+  margin-left: 20px; /* Move logo 20px to the right */
+  margin-right: 0.5rem; /* Reduced from default spacing */
 }
 
-/* Optional: Adjust logo on mobile if needed */
-@media screen and (max-width: 768px) {
-  .navbar__logo img {
-    height: 20px !important;
-    max-width: 100px;
-  }
-}
-
-/* Logo sizing - Make the logo smaller and remove text */
 .navbar__logo img {
   height: 24px !important; /* Reduced from default 32px */
   width: auto;
@@ -1207,15 +1321,13 @@ button:focus {
 
 /* External link icons styling */
 .footer__link-item[href*="://"]::after {
-  content: "↗";
-  font-size: 0.75rem;
-  opacity: 0.6;
-  margin-left: 0.25rem;
-  transition: opacity 0.2s ease;
+  content: "";
+  display: none;
 }
 
 .footer__link-item[href*="://"]:hover::after {
-  opacity: 1;
+  content: "";
+  display: none;
 }
 
 /* Mobile responsive */

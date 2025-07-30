@@ -16,8 +16,8 @@ function HomepageHeader() {
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
             <Heading as="h1" className={styles.heroTitle}>
-              <span className={styles.titleMain}>Navalabs</span>
-              <span className={styles.titleSub}>AI-Powered DeFi Agents</span>
+              <span className={styles.titleMain}>Nava's Universal</span>
+              <span className={styles.titleSub}>AI Control Layer</span>
             </Heading>
             <p className={styles.heroSubtitle}>
               Transform natural language into secure blockchain transactions with our dual-agent AI system
