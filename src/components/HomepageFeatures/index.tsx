@@ -14,7 +14,7 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Execution Agent',
     imageSrc: '/img/execution-agent-icon.svg',
-    color: '#1e40af',
+    color: '#ffffff',
     description: (
       <>
         <strong>Autonomous Transaction Execution</strong> - Our execution agent transforms natural language 
@@ -26,7 +26,7 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Orion Agent',
     imageSrc: '/img/arbiter-icon.svg',
-    color: '#059669',
+    color: '#ffffff',
     description: (
       <>
         <strong>Independent Transaction Verification</strong> - The Orion Agent provides comprehensive autonomous 
@@ -38,7 +38,7 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Security Infrastructure',
     imageSrc: '/img/security-icon.svg',
-    color: '#dc2626',
+    color: '#ffffff',
     description: (
       <>
         <strong>Enterprise-Grade Security Framework</strong> - Our infrastructure is built with multi-signature 

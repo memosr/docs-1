@@ -109,14 +109,15 @@
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.025em;
-  background: var(--navalabs-gradient-primary);
-  border: none;
-  color: white;
+  background: #f35bdb !important; /* Your exact pink color */
+  border: none !important;
+  color: black !important; /* Black text for light mode */
   position: relative;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px 0 rgba(236, 72, 153, 0.39);
-  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
+  box-shadow: 0 4px 14px 0 rgba(243, 91, 219, 0.39); /* Updated shadow color */
+  font-family: 'Apercu Pro', sans-serif !important; /* Apercu Pro font */
+  background-image: none !important; /* Remove any gradients */
 }
 
 .ctaButton::before {
@@ -136,8 +137,31 @@
 
 .ctaButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px 0 rgba(236, 72, 153, 0.5);
-  color: white;
+  box-shadow: 0 6px 20px 0 rgba(243, 91, 219, 0.5); /* Updated hover shadow */
+  background: #e844c7 !important; /* Darker pink on hover */
+  color: black !important; /* Keep black text on hover */
+}
+
+/* Dark mode button styling */
+[data-theme='dark'] .ctaButton {
+  background: #f35bdb !important;
+  color: white !important; /* White text for dark mode */
+}
+
+[data-theme='dark'] .ctaButton:hover {
+  background: #e844c7 !important;
+  color: white !important; /* Keep white text on hover in dark mode */
+}
+
+/* Light mode button styling */
+[data-theme='light'] .ctaButton {
+  background: #f35bdb !important;
+  color: black !important; /* Black text for light mode */
+}
+
+[data-theme='light'] .ctaButton:hover {
+  background: #e844c7 !important;
+  color: black !important; /* Keep black text on hover in light mode */
 }
 
 .secondaryButton {

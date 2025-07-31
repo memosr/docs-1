@@ -26,35 +26,37 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
+        'components/concepts',
         'components/execution-escrow',
         'components/orion-navigator', 
         'components/verification-architecture',
-        'components/concepts',
       ],
     },
     
     // Quick Start
     'quick-start',
     
-    // Integrations
+    // Integrations (independent category)
     {
       type: 'category',
       label: 'Integrations',
       collapsible: true,
       collapsed: true,
       items: [
-        {
-          type: 'category',
-          label: 'Clients',
-          collapsible: true,
-          collapsed: true,
-          items: [
-            'integrations/openai-integration',
-            'integrations/maiarai-integration', 
-            'integrations/mcp-client-example',
-            'integrations/mcp-setup',
-          ],
-        },
+        'integrations/integrations/maiarai-integration',
+        'integrations/integrations/openai-integration',
+      ],
+    },
+    
+    // Clients (separate independent category)
+    {
+      type: 'category',
+      label: 'Clients',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'integrations/clints/mcp-client-example',
+        'integrations/clints/mcp-setup',
       ],
     },
   ],

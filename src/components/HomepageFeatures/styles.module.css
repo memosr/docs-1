@@ -225,7 +225,7 @@
 
 [data-theme='light'] .sectionTitle {
   color: #000000;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [data-theme='light'] .sectionSubtitle {
@@ -376,4 +376,9 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Make SVGs white in dark mode */
+[data-theme='dark'] .featureSvg {
+  filter: invert(1) brightness(1);
 }
