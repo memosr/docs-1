@@ -154,8 +154,8 @@
 }
 
 .featureSvg {
-  width: 80px;
-  height: 80px;
+  width: 48px;
+  height: 48px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
   z-index: 2;
@@ -167,14 +167,19 @@
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.15));
 }
 
+/* Dark mode - ensure SVGs stay white on hover */
+[data-theme='dark'] .featureCard:hover .featureSvg {
+  filter: invert(1) brightness(1) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.15));
+}
+
 .featureIconContainer::after {
   content: '';
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 120px;
-  height: 120px;
+  width: 80px;
+  height: 80px;
   background: radial-gradient(circle, var(--feature-color) 0%, transparent 70%);
   opacity: 0.08;
   border-radius: 50%;
@@ -305,13 +310,13 @@
   }
   
   .featureSvg {
-    width: 70px;
-    height: 70px;
+    width: 40px;
+    height: 40px;
   }
   
   .featureIconContainer::after {
-    width: 100px;
-    height: 100px;
+    width: 64px;
+    height: 64px;
   }
 }
 
@@ -333,8 +338,8 @@
   }
   
   .featureSvg {
-    width: 60px;
-    height: 60px;
+    width: 36px;
+    height: 36px;
   }
   
   .featureTitle {

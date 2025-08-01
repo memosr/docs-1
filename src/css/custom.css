@@ -489,6 +489,7 @@ pre,
   margin-left: auto;
   align-items: center;
   height: 70px;
+  gap: 32px !important;
 }
 
 .navbar__brand {
@@ -582,13 +583,22 @@ pre,
   display: block !important;
 }
 
-/* Theme toggle button styling */
+/* Theme toggle button styling - Extra spacing override */
 [data-theme='light'] .navbar__items--right .toggle {
   filter: brightness(0);
 }
 
 [data-theme='dark'] .navbar__items--right .toggle {
   filter: none;
+}
+
+/* Force spacing between navbar items */
+.navbar__items--right > * {
+  margin-left: 32px !important;
+}
+
+.navbar__items--right > *:first-child {
+  margin-left: 0 !important;
 }
 
 /* Sidebar enhancements with f35bdb accent */
@@ -676,7 +686,12 @@ pre,
   font-size: 0.8rem;
   font-weight: 400;
   text-align: center;
-  border-top: 1px solid var(-/* Code blocks */
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 1.5rem;
+  margin-top: 0;
+}
+
+/* Code blocks */
 .prism-code {
   border-radius: 4px;
   box-shadow: var(--navalabs-shadow-md);
@@ -694,33 +709,43 @@ pre,
   font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
 }
 
-/* Pagination Navigation - Modern Sleek Design */
+/* Pagination Navigation - Target the exact classes from dev tools */
 .pagination-nav {
   margin: 2rem 0 !important;
   display: flex !important;
   gap: 1rem !important;
+  width: 100% !important;
 }
 
-.pagination-nav .pagination-nav__item {
-  flex: 1 !important;
-  border-radius: 8px !important;
-  border: 1px solid var(--ifm-color-emphasis-200) !important;
+/* Target the exact pagination nav item classes */
+a.pagination-nav__link.pagination-nav__link--prev,
+a.pagination-nav__link.pagination-nav__link--next,
+.pagination-nav__link {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
   background: var(--ifm-background-color) !important;
   transition: all 0.2s ease !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
-  overflow: hidden !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  padding: 12px 16px !important;
+  display: block !important;
+  text-decoration: none !important;
+  color: var(--ifm-font-color-base) !important;
   position: relative !important;
-  height: auto !important;
+  width: 100% !important;
 }
 
-.pagination-nav .pagination-nav__item:hover {
-  border-color: var(--ifm-color-primary) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+a.pagination-nav__link.pagination-nav__link--prev:hover,
+a.pagination-nav__link.pagination-nav__link--next:hover,
+.pagination-nav__link:hover {
+  border-color: #f35bdb !important;
+  box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
   transform: translateY(-1px) !important;
+  text-decoration: none !important;
+  color: var(--ifm-font-color-base) !important;
 }
 
 .pagination-nav .pagination-nav__link {
-  padding: 12px 16px !important;
+  padding: 24px 28px !important;
   border: none !important;
   background: transparent !important;
   text-decoration: none !important;
@@ -728,6 +753,7 @@ pre,
   height: auto !important;
   color: var(--ifm-font-color-base) !important;
   position: relative !important;
+  width: 100% !important;
 }
 
 .pagination-nav .pagination-nav__link:hover {
@@ -741,14 +767,14 @@ pre,
   color: var(--ifm-font-color-secondary) !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
-  margin-bottom: 4px !important;
+  margin-bottom: 5px !important;
   line-height: 1 !important;
   display: block !important;
 }
 
 .pagination-nav .pagination-nav__label {
-  font-size: 14px !important;
-  font-weight: 600 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
   color: var(--ifm-color-primary) !important;
   margin: 0 !important;
   line-height: 1.3 !important;
@@ -765,16 +791,20 @@ pre,
   text-align: right !important;
 }
 
-/* Dark mode */
-[data-theme='dark'] .pagination-nav .pagination-nav__item {
+/* Dark mode - Target exact classes */
+[data-theme='dark'] a.pagination-nav__link.pagination-nav__link--prev,
+[data-theme='dark'] a.pagination-nav__link.pagination-nav__link--next,
+[data-theme='dark'] .pagination-nav__link {
   background: var(--ifm-background-surface-color) !important;
-  border-color: var(--ifm-color-emphasis-300) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid #374151 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
 }
 
-[data-theme='dark'] .pagination-nav .pagination-nav__item:hover {
-  border-color: var(--ifm-color-primary) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+[data-theme='dark'] a.pagination-nav__link.pagination-nav__link--prev:hover,
+[data-theme='dark'] a.pagination-nav__link.pagination-nav__link--next:hover,
+[data-theme='dark'] .pagination-nav__link:hover {
+  border-color: #f35bdb !important;
+  box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
 }
 
 /* Responsive design */
@@ -809,67 +839,14 @@ pre,
   }
   
   .pagination-nav .pagination-nav__link {
-    padding: 0.75rem 1rem !important;
+    padding: 10px 14px !important;
   }
   
   .pagination-nav .pagination-nav__label {
-    font-size: 0.75rem !important;
+    font-size: 14px !important;
   }
   
   .pagination-nav .pagination-nav__sublabel {
-    font-size: 0.65rem !important;
-  }
-}--ifm-color-emphasis-200);
-  padding-top: 1.5rem;
-  margin-top: 0;
-}
-
-/* Code blocks */
-.prism-code {
-  border-radius: 4px;
-  box-shadow: var(--navalabs-shadow-md);
-  border: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.markdown code {
-  background: var(--ifm-background-surface-color);
-  border: 0.25px solid var(--ifm-color-emphasis-200) !important;
-  border-radius: 2px;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.9rem;
-  color: #e844c7;
-  font-weight: 400;
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
-}
-
-/* Responsive design */
-@media screen and (max-width: 996px) {
-  .hero__title {
-    font-size: 2.5rem;
-  }
-  
-  .hero__subtitle {
-    font-size: 1.25rem;
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .navbar__logo img {
-    height: 20px !important;
-    max-width: 100px;
-  }
-  
-  .navbar__brand {
-    margin-right: 0.25rem;
-  }
-  
-  .footer {
-    padding: 2rem 0 1.5rem 0;
-  }
-  
-  .footer__links {
-    flex-direction: column;
-    gap: 2rem;
-    text-align: center;
+    font-size: 10px !important;
   }
 }
