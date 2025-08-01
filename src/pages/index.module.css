@@ -481,3 +481,115 @@
     transform: translateY(0);
   }
 }
+
+/* Add this to your index.module.css file to fix button clickability */
+
+/* Force button clickability */
+.ctaButton {
+  padding: 1rem 1.5rem 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  background: #f35bdb !important;
+  border: none !important;
+  color: black !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px 0 rgba(243, 91, 219, 0.39);
+  font-family: 'Apercu Pro', sans-serif !important;
+  background-image: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  
+  /* Force clickability */
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 9999 !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  
+  /* Ensure it's not disabled */
+  opacity: 1 !important;
+  visibility: visible !important;
+  
+  /* Remove any conflicting styles */
+  text-decoration: none !important;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(243, 91, 219, 0.5);
+  background: #e844c7 !important;
+  color: black !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.ctaButton:active {
+  transform: translateY(0px);
+  transition: transform 0.1s;
+}
+
+/* Ensure button container doesn't interfere */
+.heroButtons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Ensure no parent elements block pointer events */
+.heroText,
+.heroContent,
+.heroBanner {
+  pointer-events: auto !important;
+}
+
+/* Make sure the button arrow doesn't interfere */
+.buttonArrow {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  pointer-events: none; /* Arrow shouldn't capture clicks */
+}
+
+.ctaButton:hover .buttonArrow {
+  transform: translateX(4px);
+}
+
+/* Dark mode overrides */
+[data-theme='dark'] .ctaButton {
+  background: #f35bdb !important;
+  color: white !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+[data-theme='dark'] .ctaButton:hover {
+  background: #f35bdb !important;
+  color: white !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Light mode overrides */
+[data-theme='light'] .ctaButton {
+  background: #f35bdb !important;
+  color: black !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+[data-theme='light'] .ctaButton:hover {
+  background: #f35bdb !important;
+  color: black !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
