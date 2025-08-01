@@ -24,7 +24,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Nava Protocol Components',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       items: [
         'components/concepts',
         'components/execution-escrow',
@@ -36,27 +36,38 @@ const sidebars: SidebarsConfig = {
     // Quick Start
     'quick-start',
     
-    // Integrations (independent category)
+    // Integrations (main category)
     {
       type: 'category',
       label: 'Integrations',
       collapsible: true,
       collapsed: true,
       items: [
-        'integrations/integrations/maiarai-integration',
-        'integrations/integrations/openai-integration',
-      ],
-    },
-    
-    // Clients (separate independent category)
-    {
-      type: 'category',
-      label: 'Clients',
-      collapsible: true,
-      collapsed: true,
-      items: [
-        'integrations/clints/mcp-client-example',
-        'integrations/clints/mcp-setup',
+        // Clients subcategory (all files are in integrations/clints/)
+        {
+          type: 'category',
+          label: 'Clients',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'integrations/clints/maiarai-integration',
+            'integrations/clints/mcp-client-example',
+            'integrations/clints/mcp-setup',
+            'integrations/clints/openai-integration',
+          ],
+        },
+        // Escrow Accounts subcategory (new files in integrations/escrow-accounts/)
+        {
+          type: 'category',
+          label: 'Escrow Accounts',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            'integrations/escrow-accounts/fireblocks-integration',
+            'integrations/escrow-accounts/privy-integration',
+            'integrations/escrow-accounts/safe-integration',
+          ],
+        },
       ],
     },
   ],

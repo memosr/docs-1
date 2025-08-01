@@ -34,6 +34,9 @@ function HomepageHeader() {
                 className={clsx("button button--secondary button--lg", styles.ctaButton)}
                 to="/docs/">
                 View Documentation
+                <svg className={styles.buttonArrow} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
               </Link>
             </div>
           </div>
@@ -45,14 +48,14 @@ function HomepageHeader() {
                   <span></span>
                   <span></span>
                 </div>
-                <span className={styles.cardTitle}>AI Agent Console</span>
+                <span className={styles.cardTitle}>Terminal</span>
               </div>
               <div className={styles.cardContent}>
                 <div className={styles.codeBlock}>
-                  <span className={styles.comment}>// Natural language to DeFi</span>
-                  <span className={styles.code}>agent.execute("Swap 1000 USDC for ETH")</span>
-                  <span className={styles.success}>✓ Verified by Arbiter Agent</span>
-                  <span className={styles.success}>✓ Transaction executed safely</span>
+                  <span className={styles.prompt}>$ npm install @navalabs/execution-escrow</span>
+                  <span className={styles.installing}>Installing Execution Escrow...</span>
+                  <span className={styles.success}>✓ Installation complete</span>
+                  <span className={styles.success}>✓ Ready to deploy agents</span>
                 </div>
               </div>
             </div>

@@ -141,7 +141,7 @@
 .featureCard:hover {
   transform: translateY(-8px);
   box-shadow: var(--navalabs-shadow-xl);
-  border-color: var(--ifm-color-primary);
+  border-color: #f35bdb;
 }
 
 /* Feature Icon */
@@ -241,7 +241,7 @@
 [data-theme='light'] .featureCard:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border-color: #ec4899;
+  border-color: #f35bdb;
 }
 
 [data-theme='light'] .featureTitle {
@@ -258,8 +258,8 @@
 }
 
 [data-theme='light'] .dividerDot {
-  background: #ec4899;
-  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+  background: #f35bdb;
+  box-shadow: 0 0 0 4px rgba(243, 91, 219, 0.1);
 }
 
 /* Dark mode adjustments */
@@ -269,7 +269,7 @@
 }
 
 [data-theme='dark'] .featureCard:hover {
-  border-color: var(--ifm-color-primary);
+  border-color: #f35bdb;
 }
 
 [data-theme='dark'] .dividerDot {

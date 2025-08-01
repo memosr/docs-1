@@ -118,6 +118,20 @@
   box-shadow: 0 4px 14px 0 rgba(243, 91, 219, 0.39); /* Updated shadow color */
   font-family: 'Apercu Pro', sans-serif !important; /* Apercu Pro font */
   background-image: none !important; /* Remove any gradients */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.buttonArrow {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.ctaButton:hover .buttonArrow {
+  transform: translateX(4px);
 }
 
 .ctaButton::before {
@@ -254,8 +268,35 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  font-family: 'Cambon', monospace; /* Already using Cambon - keeping it */
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
   font-size: 0.875rem;
+}
+
+.prompt {
+  color: var(--ifm-font-color-base);
+  font-weight: 500;
+}
+
+.prompt::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.installing {
+  color: var(--ifm-font-color-secondary);
+  font-style: italic;
+  padding-left: 1rem;
 }
 
 .comment {

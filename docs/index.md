@@ -35,8 +35,8 @@ Complete documentation for the AI verification platform and TypeScript library.
 ### **Framework Integrations**
 Ready-to-use integrations with popular AI frameworks.
 
-- [OpenAI Integration](./integrations/integrations/openai-integration) - Natural language transaction processing
-- [MaiarAI Integration](./integrations/integrations/maiarai-integration) - Plugin-based architecture
+- [OpenAI Integration](./integrations/clints/openai-integration) - Natural language transaction processing
+- [MaiarAI Integration](./integrations/clints/maiarai-integration) - Plugin-based architecture
 - [MCP Integration](./integrations/clints/mcp-client-example) - Claude Desktop setup
 - [MCP Setup Guide](./integrations/clints/mcp-setup) - Detailed Claude configuration
 

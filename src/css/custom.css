@@ -216,7 +216,7 @@
 
 /* Modern minimalist color palette */
 :root {
-  /* Primary colors - Updated with your exact hex color */
+  /* Primary colors - Light mode with f35bdb */
   --ifm-color-primary: #f35bdb;
   --ifm-color-primary-dark: #e844c7;
   --ifm-color-primary-darker: #dc2db3;
@@ -225,7 +225,7 @@
   --ifm-color-primary-lighter: #f782e5;
   --ifm-color-primary-lightest: #fcebf8;
 
-  /* Pink accent colors - Light mode with your exact hex */
+  /* Pink accent colors - Light mode with f35bdb */
   --navalabs-accent-pink: #f35bdb;
   --navalabs-accent-pink-dark: #e844c7;
   --navalabs-accent-pink-light: #f56ee0;
@@ -301,7 +301,7 @@
   --navalabs-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
 }
 
-/* Light mode specific styling */
+/* Light mode specific styling - Ensure f35bdb is used consistently */
 [data-theme='light'] {
   --ifm-color-primary: #f35bdb;
   --ifm-color-primary-dark: #e844c7;
@@ -383,7 +383,7 @@ pre,
   color: var(--ifm-font-color-secondary);
 }
 
-/* Button styling - Consolidated and updated */
+/* Button styling - Consolidated and updated with f35bdb */
 .button {
   border-radius: var(--navalabs-border-radius-lg);
   font-weight: 600;
@@ -400,7 +400,7 @@ pre,
   box-shadow: var(--navalabs-shadow-lg);
 }
 
-/* Primary and secondary buttons - Light mode */
+/* Primary and secondary buttons - Light mode with f35bdb */
 .button--primary,
 .button--secondary {
   background: #f35bdb !important;
@@ -591,7 +591,7 @@ pre,
   filter: none;
 }
 
-/* Sidebar enhancements */
+/* Sidebar enhancements with f35bdb accent */
 .menu__link {
   border-radius: var(--ifm-border-radius);
   transition: all 0.2s ease;
@@ -606,13 +606,13 @@ pre,
 }
 
 .menu__link--active:not(.menu__link--sublist) {
-  background: var(--ifm-color-primary) !important;
+  background: #f35bdb !important;
   color: white !important;
   font-weight: 600 !important;
 }
 
 .menu__link--active:hover:not(.menu__link--sublist) {
-  background: var(--ifm-color-primary-dark) !important;
+  background: #e844c7 !important;
   color: white !important;
 }
 
@@ -630,29 +630,7 @@ pre,
   color: var(--ifm-font-color-base) !important;
 }
 
-/* SVG icon styling - Remove backgrounds */
-.featureSvg_GfXr {
-  width: 48px !important;
-  height: 45px !important;
-  max-width: 48px !important;
-  max-height: 45px !important;
-}
-
-.featureIconContainer_WF6i {
-  background: none !important;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
-.featureCard_QAQr .featureIconContainer_WF6i {
-  background: none !important;
-  background-color: transparent !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-}
-
-/* Footer styling */
+/* Footer styling with f35bdb accent */
 .footer {
   background: var(--ifm-background-color);
   border-top: 1px solid var(--ifm-color-emphasis-200);
@@ -689,7 +667,7 @@ pre,
 }
 
 .footer__link-item:hover {
-  color: var(--ifm-color-primary) !important;
+  color: #f35bdb !important;
   transform: translateY(-1px);
 }
 
@@ -698,7 +676,150 @@ pre,
   font-size: 0.8rem;
   font-weight: 400;
   text-align: center;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid var(-/* Code blocks */
+.prism-code {
+  border-radius: 4px;
+  box-shadow: var(--navalabs-shadow-md);
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.markdown code {
+  background: var(--ifm-background-surface-color);
+  border: 0.25px solid var(--ifm-color-emphasis-200) !important;
+  border-radius: 2px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  color: #e844c7;
+  font-weight: 400;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+}
+
+/* Pagination Navigation - Modern Sleek Design */
+.pagination-nav {
+  margin: 2rem 0 !important;
+  display: flex !important;
+  gap: 1rem !important;
+}
+
+.pagination-nav .pagination-nav__item {
+  flex: 1 !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--ifm-color-emphasis-200) !important;
+  background: var(--ifm-background-color) !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  height: auto !important;
+}
+
+.pagination-nav .pagination-nav__item:hover {
+  border-color: var(--ifm-color-primary) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+.pagination-nav .pagination-nav__link {
+  padding: 12px 16px !important;
+  border: none !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  display: block !important;
+  height: auto !important;
+  color: var(--ifm-font-color-base) !important;
+  position: relative !important;
+}
+
+.pagination-nav .pagination-nav__link:hover {
+  text-decoration: none !important;
+  color: var(--ifm-font-color-base) !important;
+}
+
+.pagination-nav .pagination-nav__sublabel {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--ifm-font-color-secondary) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-bottom: 4px !important;
+  line-height: 1 !important;
+  display: block !important;
+}
+
+.pagination-nav .pagination-nav__label {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--ifm-color-primary) !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  display: block !important;
+}
+
+/* Previous button alignment */
+.pagination-nav .pagination-nav__item--prev .pagination-nav__link {
+  text-align: left !important;
+}
+
+/* Next button alignment */
+.pagination-nav .pagination-nav__item--next .pagination-nav__link {
+  text-align: right !important;
+}
+
+/* Dark mode */
+[data-theme='dark'] .pagination-nav .pagination-nav__item {
+  background: var(--ifm-background-surface-color) !important;
+  border-color: var(--ifm-color-emphasis-300) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .pagination-nav .pagination-nav__item:hover {
+  border-color: var(--ifm-color-primary) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Responsive design */
+@media screen and (max-width: 996px) {
+  .hero__title {
+    font-size: 2.5rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar__logo img {
+    height: 20px !important;
+    max-width: 100px;
+  }
+  
+  .navbar__brand {
+    margin-right: 0.25rem;
+  }
+  
+  .footer {
+    padding: 2rem 0 1.5rem 0;
+  }
+  
+  .footer__links {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .pagination-nav .pagination-nav__link {
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .pagination-nav .pagination-nav__label {
+    font-size: 0.75rem !important;
+  }
+  
+  .pagination-nav .pagination-nav__sublabel {
+    font-size: 0.65rem !important;
+  }
+}--ifm-color-emphasis-200);
   padding-top: 1.5rem;
   margin-top: 0;
 }
@@ -716,7 +837,7 @@ pre,
   border-radius: 2px;
   padding: 0.4rem 0.6rem;
   font-size: 0.9rem;
-  color: var(--ifm-color-primary-dark);
+  color: #e844c7;
   font-weight: 400;
   font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
 }
