@@ -839,3 +839,132 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
     font-size: 10px !important;
   }
 }
+
+/* Clickable Logo Styling - Add this to your custom.css */
+
+/* Make the navbar brand/logo clickable with color change */
+.navbar__brand {
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--ifm-font-color-base);
+  letter-spacing: -0.02em;
+  font-family: 'Apercu Pro', sans-serif;
+  display: flex;
+  align-items: center;
+  height: 70px;
+  margin-left: 20px;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  
+  /* Ensure it stays in place */
+  transform: translateX(0) translateY(0);
+}
+
+.navbar__brand:hover {
+  text-decoration: none;
+  /* Keep position stable - no movement */
+  transform: translateX(0) translateY(0);
+}
+
+/* Alternative approach using background-color for exact color match */
+.navbar__logo {
+  position: relative;
+  display: inline-block;
+}
+
+.navbar__logo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f35bdb;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  
+  /* Use the logo as a mask */
+  mask: url('/img/navalabs-logo-new.svg') no-repeat center center;
+  mask-size: contain;
+  -webkit-mask: url('/img/navalabs-logo-new.svg') no-repeat center center;
+  -webkit-mask-size: contain;
+}
+
+.navbar__brand:hover .navbar__logo::after {
+  opacity: 1;
+}
+
+.navbar__brand:hover .navbar__logo img {
+  opacity: 0;
+  transform: translateX(0) translateY(0); /* Ensure no movement */
+}
+
+/* Logo image styling with hover effect */
+.navbar__logo img {
+  height: 24px !important;
+  width: auto;
+  max-width: 120px;
+  margin-right: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  
+  /* Ensure no movement on hover */
+  transform: translateX(0) translateY(0);
+}
+
+/* Light mode - Logo is black by default */
+[data-theme='light'] .navbar__logo img {
+  filter: brightness(0); /* Make it black by default */
+}
+
+/* Dark mode - Logo is white by default */
+[data-theme='dark'] .navbar__logo img {
+  filter: invert(1) brightness(1); /* Keep it white by default */
+}
+
+/* Ensure the logo link is properly clickable */
+.navbar__brand {
+  pointer-events: auto !important;
+  z-index: 1000;
+}
+
+/* Remove any conflicting hover effects */
+.navbar__brand:hover,
+.navbar__brand:focus,
+.navbar__brand:active {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  outline: none;
+  
+  /* Absolutely no movement */
+  transform: translateX(0) translateY(0) !important;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+/* Ensure smooth transitions but no movement */
+.navbar__brand * {
+  transition: filter 0.3s ease, color 0.3s ease;
+}
+
+/* Alternative approach using CSS variables for the exact color */
+:root {
+  --logo-hover-filter: invert(37%) sepia(92%) saturate(1234%) hue-rotate(295deg) brightness(96%) contrast(96%);
+}
+
+/* If you want to make the entire navbar brand area more obviously clickable */
+.navbar__brand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
