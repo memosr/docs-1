@@ -31,14 +31,9 @@ function HomepageHeader() {
             </Heading>
             <p className={styles.heroSubtitle}>
               Transform natural language into secure blockchain transactions with our dual-agent AI system
+              Built for enterprise DeFi operations with cryptographic verification, multisig security, and
+              intelligent transaction routing.
             </p>
-            <div className={styles.heroDescription}>
-              <p>
-                Built for enterprise DeFi operations with cryptographic verification, 
-                multisig security, and intelligent transaction routing. Deploy AI agents 
-                that understand your intent and execute with precision.
-              </p>
-            </div>
             <div className={styles.heroButtons}>
               {/* Try multiple approaches to ensure the button works */}
               
