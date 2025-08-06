@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'components/execution-escrow',
         'components/orion-navigator', 
         'components/verification-architecture',
+        'components/nava-chain',
       ],
     },
     
@@ -50,10 +51,8 @@ const sidebars: SidebarsConfig = {
           collapsible: true,
           collapsed: true,
           items: [
-            'integrations/clints/maiarai-integration',
             'integrations/clints/mcp-client-example',
             'integrations/clints/mcp-setup',
-            'integrations/clints/openai-integration',
           ],
         },
         // Escrow Accounts subcategory (new files in integrations/escrow-accounts/)
@@ -63,6 +62,8 @@ const sidebars: SidebarsConfig = {
           collapsible: true,
           collapsed: true,
           items: [
+            'integrations/escrow-accounts/openai-integration',
+            'integrations/escrow-accounts/maiarai-integration',
             'integrations/escrow-accounts/fireblocks-integration',
             'integrations/escrow-accounts/privy-integration',
             'integrations/escrow-accounts/safe-integration',
