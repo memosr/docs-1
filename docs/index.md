@@ -3,6 +3,10 @@ sidebar_position: 1
 slug: /
 ---
 
+## Nava Service
+
+Nava Service is a NestJS TypeScript API implementing a two-part approval system (user approvals + API key approvals) for secure transaction management backed by PostgreSQL. See the new section under `Backend Services` for full setup, configuration, authentication, and API details.
+
 # Nava Documentation
 
 Welcome to the comprehensive documentation for **Nava** - the AI verification platform that makes AI agents fully accountable in financial systems. Our platform transforms natural language instructions into secure blockchain transactions through real-time verification architecture.

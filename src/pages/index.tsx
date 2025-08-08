@@ -95,10 +95,29 @@ function HomepageHeader() {
               </div>
               <div className={styles.cardContent}>
                 <div className={styles.codeBlock}>
-                  <span className={styles.prompt}>$ npm install @navalabs/execution-escrow</span>
-                  <span className={styles.installing}>Installing Execution Escrow...</span>
-                  <span className={styles.success}>✓ Installation complete</span>
-                  <span className={styles.success}>✓ Ready to deploy agents</span>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.prompt}>$</span>
+                    <span className={styles.command}> npm install @navalabs/execution-escrow</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.output}>npm WARN deprecated package@1.0.0: This package is deprecated</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.output}>added 127 packages, and audited 128 packages in 2.3s</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.output}>found 0 vulnerabilities</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.success}>✓ Installation complete</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.success}>✓ Ready to deploy agents</span>
+                  </div>
+                  <div className={styles.terminalLine}>
+                    <span className={styles.prompt}>$</span>
+                    <span className={styles.cursor}>_</span>
+                  </div>
                 </div>
               </div>
             </div>

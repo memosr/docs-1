@@ -71,6 +71,25 @@ const sidebars: SidebarsConfig = {
         },
       ],
     },
+
+    // Backend Services
+    {
+      type: 'category',
+      label: 'Backend Services',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'services/nava-service/overview',
+        'services/nava-service/setup',
+        'services/nava-service/configuration',
+        'services/nava-service/authentication',
+        'services/nava-service/api',
+        'services/nava-service/v2-user-management',
+        'services/nava-service/api-examples',
+        'services/nava-service/api-keys',
+        'services/nava-service/troubleshooting',
+      ],
+    },
   ],
 };
 
