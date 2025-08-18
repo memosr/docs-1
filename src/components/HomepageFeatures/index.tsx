@@ -71,7 +71,7 @@ export default function HomepageFeatures(): ReactNode {
       <div className="container">
         <div className={styles.sectionHeader}>
           <Heading as="h2" className={styles.sectionTitle}>
-            <span className="gradient-text">Navalabs Architecture</span>
+            Navalabs Architecture
           </Heading>
           <p className={styles.sectionSubtitle}>
             Enterprise-grade infrastructure powering next-generation financial operations

@@ -216,7 +216,7 @@
 
 /* Modern minimalist color palette */
 :root {
-  /* Primary colors - Light mode with f35bdb */
+  /* Primary accent scale (uniform across light/dark) */
   --ifm-color-primary: #f35bdb;
   --ifm-color-primary-dark: #e844c7;
   --ifm-color-primary-darker: #dc2db3;
@@ -225,12 +225,12 @@
   --ifm-color-primary-lighter: #f782e5;
   --ifm-color-primary-lightest: #fcebf8;
 
-  /* Pink accent colors - Light mode with f35bdb */
-  --navalabs-accent-pink: #f35bdb;
-  --navalabs-accent-pink-dark: #e844c7;
-  --navalabs-accent-pink-light: #f56ee0;
-  --navalabs-gradient-primary: linear-gradient(135deg, #f35bdb 0%, #e844c7 100%);
-  --navalabs-gradient-secondary: linear-gradient(135deg, #f56ee0 0%, #f35bdb 100%);
+  /* Navalabs accent aliases */
+  --navalabs-accent: var(--ifm-color-primary);
+  --navalabs-accent-hover: var(--ifm-color-primary-dark);
+  --navalabs-accent-strong: var(--ifm-color-primary-darker);
+  --navalabs-gradient-primary: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
+  --navalabs-gradient-secondary: linear-gradient(135deg, var(--ifm-color-primary-light) 0%, var(--ifm-color-primary) 100%);
 
   /* Light mode - Clean white background */
   --ifm-background-color: #ffffff;
@@ -267,22 +267,21 @@
   --navalabs-border-radius-xl: 16px;
 }
 
-/* Dark mode - Pure black background with darker pink */
+  /* Dark mode - keep same accent scale for consistency */
 [data-theme='dark'] {
-  --ifm-color-primary: #c026d3;
-  --ifm-color-primary-dark: #a21caf;
-  --ifm-color-primary-darker: #86198f;
-  --ifm-color-primary-darkest: #701a75;
-  --ifm-color-primary-light: #d946ef;
-  --ifm-color-primary-lighter: #e879f9;
-  --ifm-color-primary-lightest: #f0abfc;
-  
-  /* Pink accent colors - Dark mode */
-  --navalabs-accent-pink: #c026d3;
-  --navalabs-accent-pink-dark: #a21caf;
-  --navalabs-accent-pink-light: #d946ef;
-  --navalabs-gradient-primary: linear-gradient(135deg, #c026d3 0%, #a21caf 100%);
-  --navalabs-gradient-secondary: linear-gradient(135deg, #d946ef 0%, #c026d3 100%);
+  --ifm-color-primary: #f35bdb;
+  --ifm-color-primary-dark: #e844c7;
+  --ifm-color-primary-darker: #dc2db3;
+  --ifm-color-primary-darkest: #b8239f;
+  --ifm-color-primary-light: #f56ee0;
+  --ifm-color-primary-lighter: #f782e5;
+  --ifm-color-primary-lightest: #fcebf8;
+
+  --navalabs-accent: var(--ifm-color-primary);
+  --navalabs-accent-hover: var(--ifm-color-primary-dark);
+  --navalabs-accent-strong: var(--ifm-color-primary-darker);
+  --navalabs-gradient-primary: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
+  --navalabs-gradient-secondary: linear-gradient(135deg, var(--ifm-color-primary-light) 0%, var(--ifm-color-primary) 100%);
   
   --ifm-background-color: #000000;
   --ifm-background-surface-color: #111111;
@@ -292,7 +291,7 @@
   --ifm-font-color-base: #ffffff !important;
   --ifm-font-color-secondary: #ffffff !important;
   
-  --docusaurus-highlighted-code-line-bg: rgba(192, 38, 211, 0.2);
+  --docusaurus-highlighted-code-line-bg: rgba(243, 91, 219, 0.2);
   
   /* Dark mode shadows */
   --navalabs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
@@ -403,7 +402,7 @@ pre,
 /* Primary and secondary buttons - Light mode with f35bdb */
 .button--primary,
 .button--secondary {
-  background: #f35bdb !important;
+  background: var(--navalabs-accent) !important;
   color: black !important;
   border: none !important;
   background-image: none !important;
@@ -411,7 +410,7 @@ pre,
 
 .button--primary:hover,
 .button--secondary:hover {
-  background: #e844c7 !important;
+  background: var(--navalabs-accent-hover) !important;
   color: black !important;
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(243, 91, 219, 0.4);
@@ -420,21 +419,19 @@ pre,
 /* Dark mode button colors */
 [data-theme='dark'] .button--primary,
 [data-theme='dark'] .button--secondary {
-  background: #f35bdb !important;
+  background: var(--navalabs-accent) !important;
   color: black !important;
 }
 
 [data-theme='dark'] .button--primary:hover,
 [data-theme='dark'] .button--secondary:hover {
-  background: #e844c7 !important;
+  background: var(--navalabs-accent-hover) !important;
   color: black !important;
   box-shadow: 0 8px 25px rgba(243, 91, 219, 0.4);
 }
 
-.button--lg {
-  padding: 0.6rem 1.25rem;
-  font-size: 1rem;
-}
+/* Leave generic button sizing neutral; CTA is styled locally */
+.button--lg { padding: 0.6rem 1.2rem; font-size: 1rem; }
 
 /* Enhanced cards and containers */
 .card {
@@ -456,7 +453,7 @@ pre,
   backdrop-filter: blur(10px);
   background: var(--ifm-background-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  padding: 0;
+  padding: 0 4px;
   min-height: 70px;
   display: flex;
   align-items: center;
@@ -485,11 +482,11 @@ pre,
 .navbar__items--right {
   display: flex;
   flex-direction: row-reverse;
-  margin-right: 20px;
+  margin-right: 12px;
   margin-left: auto;
   align-items: center;
   height: 70px;
-  gap: 32px !important;
+  gap: 24px !important;
 }
 
 .navbar__brand {
@@ -535,7 +532,37 @@ pre,
 }
 
 .navbar__link:hover {
-  color: var(--ifm-color-primary);
+  color: var(--navalabs-accent);
+  text-decoration: none;
+}
+
+.navbar__link {
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 14px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.6);
+  transform-origin: center;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after {
+  opacity: 0.8;
+  transform: scaleX(1);
+}
+
+.navbar__link:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
 }
 
 /* Search bar styling */
@@ -645,7 +672,7 @@ pre,
   background: var(--ifm-background-color);
   border-top: 1px solid var(--ifm-color-emphasis-200);
   color: var(--ifm-font-color-base);
-  padding: 3rem 0 2rem 0;
+  padding: 3rem 0 2.25rem 0;
 }
 
 .footer__links {
@@ -677,7 +704,7 @@ pre,
 }
 
 .footer__link-item:hover {
-  color: #f35bdb !important;
+  color: var(--navalabs-accent) !important;
   transform: translateY(-1px);
 }
 
@@ -758,7 +785,7 @@ a.pagination-nav__link.pagination-nav__link--next,
 a.pagination-nav__link.pagination-nav__link--prev:hover,
 a.pagination-nav__link.pagination-nav__link--next:hover,
 .pagination-nav__link:hover {
-  border-color: #f35bdb !important;
+  border-color: var(--navalabs-accent) !important;
   box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
   transform: translateY(-1px) !important;
   text-decoration: none !important;
@@ -805,7 +832,7 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
 [data-theme='dark'] a.pagination-nav__link.pagination-nav__link--prev:hover,
 [data-theme='dark'] a.pagination-nav__link.pagination-nav__link--next:hover,
 [data-theme='dark'] .pagination-nav__link:hover {
-  border-color: #f35bdb !important;
+  border-color: var(--navalabs-accent) !important;
   box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
 }
 
@@ -967,4 +994,52 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
   background: transparent;
   cursor: pointer;
   z-index: 1;
+}
+
+/* Blog polish */
+.blog-list-page, .blog-post-page {
+  --blog-title-color: var(--ifm-font-color-base);
+  --blog-meta-color: var(--ifm-font-color-secondary);
+}
+
+.blog-list-page .hero, .blog-post-page .hero {
+  background: var(--ifm-background-color);
+}
+
+.blog-list-page .pagination-nav {
+  margin-top: 3rem !important;
+}
+
+.blog-post-page .markdown h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+.blog-post-page .markdown h2 {
+  font-size: 1.5rem;
+}
+
+.blog-post-page .markdown p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.blog-list-page .blog-list-page__header, .blog-list-page .blog-list-page__main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.blog-list-page article .markdown a,
+.blog-post-page article .markdown a {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.blog-list-page article .markdown a:hover,
+.blog-post-page article .markdown a:hover {
+  text-decoration: underline;
+}
+
+.blog-post-page .pagination-nav {
+  margin-top: 2.5rem !important;
 }
