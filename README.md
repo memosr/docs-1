@@ -8,14 +8,17 @@ Install pnpm
 pnpm install
 ```
 
-build the site:
+To build the website run:
 ```
-cd nava-docs
 pnpm build
 ```
 
-
-Start the site:
+To Start the website run:
 ```
 pnpm start
+```
+
+To test the website locally run
+```
+pnpm run serve
 ```
