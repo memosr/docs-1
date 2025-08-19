@@ -14,7 +14,7 @@ const sidebars: SidebarsConfig = {
   // Nava Platform documentation sidebar
   documentationSidebar: [
     // Intro (Glossy/Landing Page)
-    'index',
+    'glossary',
     
     // Direct link to Architecture page
     'architecture/quick-explanation',
