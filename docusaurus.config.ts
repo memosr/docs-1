@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Navalabs Docs',
   tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
-  favicon: 'img/navalabs-logo-new.svg', // Updated favicon to use new logo
+  favicon: 'img/navalabs-logo.png', // Using the uploaded PNG logo as favicon
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
