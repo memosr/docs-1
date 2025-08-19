@@ -21,9 +21,8 @@ function HomepageHeader() {
               <span className={styles.titleSub}>AI Control Layer</span>
             </Heading>
             <p className={styles.heroSubtitle}>
-              Transform natural language into secure blockchain transactions with our dual-agent AI system
-              Built for enterprise DeFi operations with cryptographic verification, multisig security, and
-              intelligent transaction routing.
+              Transform natural language into secure blockchain transactions with our dual-agent AI system.
+              Built for enterprise DeFi operations with cryptographic verification, multisig security, and intelligent transaction routing.
             </p>
             <div className={styles.heroButtons}>
               <Link className={clsx(styles.ctaButton)} to="/docs">

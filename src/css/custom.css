@@ -1000,6 +1000,13 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
 .blog-list-page, .blog-post-page {
   --blog-title-color: var(--ifm-font-color-base);
   --blog-meta-color: var(--ifm-font-color-secondary);
+  --ifm-color-primary: #000000;
+  --ifm-color-primary-dark: #000000;
+  --ifm-color-primary-darker: #000000;
+  --ifm-color-primary-darkest: #000000;
+  --ifm-color-primary-light: #000000;
+  --ifm-color-primary-lighter: #000000;
+  --ifm-color-primary-lightest: #000000;
 }
 
 .blog-list-page .hero, .blog-post-page .hero {
@@ -1010,9 +1017,28 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
   margin-top: 3rem !important;
 }
 
+/* Force blog titles to be black */
+.blog-list-page h1,
+.blog-list-page .blog-list-page__title,
+.blog-post-page h1,
+.blog-post-page .blog-post-page__title,
+.blog-list-page .hero__title,
+.blog-post-page .hero__title,
+.blog-list-page .hero h1,
+.blog-post-page .hero h1,
+.blog-list-page .blog-list-page__header h1,
+.blog-post-page .blog-post-page__header h1,
+.blog-list-page .markdown h1,
+.blog-post-page .markdown h1,
+.blog-list-page article h1,
+.blog-post-page article h1 {
+  color: #000000 !important;
+}
+
 .blog-post-page .markdown h1 {
   font-size: 2.25rem;
   letter-spacing: -0.02em;
+  color: #000000 !important;
 }
 
 .blog-post-page .markdown h2 {
@@ -1042,4 +1068,27 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
 
 .blog-post-page .pagination-nav {
   margin-top: 2.5rem !important;
+}
+
+/* Additional aggressive blog title color override */
+.blog-list-page *,
+.blog-post-page * {
+  color: inherit;
+}
+
+.blog-list-page h1,
+.blog-post-page h1,
+.blog-list-page .hero__title,
+.blog-post-page .hero__title {
+  color: #000000 !important;
+}
+
+/* Override any primary color usage in blog titles */
+.blog-list-page [style*="color: #f35bdb"],
+.blog-post-page [style*="color: #f35bdb"],
+.blog-list-page [style*="color: rgb(243, 91, 219)"],
+.blog-post-page [style*="color: rgb(243, 91, 219)"],
+.blog-list-page [style*="color: var(--ifm-color-primary)"],
+.blog-post-page [style*="color: var(--ifm-color-primary)"] {
+  color: #000000 !important;
 }

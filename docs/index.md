@@ -46,12 +46,12 @@ Complete documentation for the AI verification platform and TypeScript library.
 Ready-to-use integrations with popular AI frameworks and platforms.
 
 #### AI Framework Integrations
-- [MCP Integration](./integrations/clints/mcp-client-example) - Claude Desktop setup
-- [MCP Setup Guide](./integrations/clints/mcp-setup) - Detailed Claude configuration
+- [MCP Integration](./integrations/clients/mcp-client-example) - Claude Desktop setup
+- [MCP Setup Guide](./integrations/clients/mcp-setup) - Detailed Claude configuration
 
 #### Escrow Account Integrations
-- [OpenAI Integration](./integrations/escrow-accounts/openai-integration) - Natural language transaction processing
-- [MaiarAI Integration](./integrations/escrow-accounts/maiarai-integration) - Plugin-based architecture
+- [OpenAI Integration](./integrations/clients/openai-integration) - Natural language transaction processing
+- [MaiarAI Integration](./integrations/clients/maiarai-integration) - Plugin-based architecture
 - [Safe Integration](./integrations/escrow-accounts/safe-integration) - Multi-signature wallet integration *(Coming Soon)*
 - [Fireblocks Integration](./integrations/escrow-accounts/fireblocks-integration) - Enterprise custody solution *(Coming Soon)*
 - [Privy Integration](./integrations/escrow-accounts/privy-integration) - Web3 authentication and wallet management *(Coming Soon)*

@@ -17,9 +17,10 @@ const FeatureList: FeatureItem[] = [
     color: '#ffffff',
     description: (
       <>
-        <strong>Autonomous Transaction Execution</strong> - Our execution agent transforms natural language 
-        instructions into optimized blockchain transactions. The system handles complex multi-step operations 
-        with intelligent gas management and seamless cross-protocol routing capabilities.
+        <strong>Autonomous Transaction Execution</strong> - An agent whose purpose is to act over resources that 
+        its user wants financially secured in escrow. The execution agent transforms natural language instructions 
+        into optimized blockchain transactions, providing supplementary data such as execution traces and internal 
+        logs that detail the construction of proposed actions from user intent.
       </>
     ),
   },
@@ -29,21 +30,23 @@ const FeatureList: FeatureItem[] = [
     color: '#ffffff',
     description: (
       <>
-        <strong>Independent Transaction Verification</strong> - The Orion Agent provides comprehensive autonomous 
-        oversight and validation before transaction execution. It performs rigorous security analysis, intent 
-        verification, and compliance checks to ensure complete transaction safety and regulatory adherence.
+        <strong>Independent Transaction Verification</strong> - Orion is Nava's automated verification service 
+        that provides independent transaction validation and approval within the execution escrow ecosystem. It 
+        monitors blockchain events, validates transaction manifests, and provides autonomous oversight with 
+        rigorous security analysis, intent verification, and compliance checks.
       </>
     ),
   },
   {
-    title: 'Security Infrastructure',
-    imageSrc: '/img/security-icon.svg',
+    title: 'Nava Chain',
+    imageSrc: '/img/nava-chain-icon.svg',
     color: '#ffffff',
     description: (
       <>
-        <strong>Enterprise-Grade Security Framework</strong> - Our infrastructure is built with multi-signature 
-        custody protocols, end-to-end encryption, and comprehensive audit trails. The system features hardware 
-        security modules and institutional-grade key management for maximum asset protection.
+        <strong>Purpose-Built Blockchain Network</strong> - A specialized blockchain designed to support the 
+        Execution Escrow framework and provide infrastructure for AI verification services. The Nava Chain 
+        enables secure, privacy-preserving communication between execution agents, verification services, and 
+        escrow contracts with immutable ledger capabilities and crypto-economic security.
       </>
     ),
   },

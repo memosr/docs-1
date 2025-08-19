@@ -44,15 +44,17 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: true,
       items: [
-        // Clients subcategory (all files are in integrations/clints/)
+        // Clients subcategory (all files are in integrations/clients/)
         {
           type: 'category',
           label: 'Clients',
           collapsible: true,
           collapsed: true,
           items: [
-            'integrations/clints/mcp-client-example',
-            'integrations/clints/mcp-setup',
+            'integrations/clients/mcp-client-example',
+            'integrations/clients/mcp-setup',
+            'integrations/clients/openai-integration',
+            'integrations/clients/maiarai-integration',
           ],
         },
         // Escrow Accounts subcategory (new files in integrations/escrow-accounts/)
@@ -62,8 +64,6 @@ const sidebars: SidebarsConfig = {
           collapsible: true,
           collapsed: true,
           items: [
-            'integrations/escrow-accounts/openai-integration',
-            'integrations/escrow-accounts/maiarai-integration',
             'integrations/escrow-accounts/fireblocks-integration',
             'integrations/escrow-accounts/privy-integration',
             'integrations/escrow-accounts/safe-integration',
