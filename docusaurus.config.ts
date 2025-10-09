@@ -120,34 +120,29 @@ const config: Config = {
               label: 'Documentation',
               to: '/docs/',
             },
+            {
+              label: 'Blog',
+              to: '/blog',
+            },
           ],
         },
         {
-          title: 'Community',
+          title: 'External',
           items: [
             {
               label: 'X',
               href: 'https://x.com/navalabs/template',
               target: '_self', // Remove target _blank to prevent external link styling
             },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
             {
               label: 'GitHub',
               href: 'https://github.com/navalabs/template',
               target: '_self', // Remove target _blank to prevent external link styling
-            },
+            }
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Navalabs. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Navalabs`,
     },
     prism: {
       theme: prismThemes.github,

@@ -11,7 +11,7 @@
   padding: 8rem 0;
   position: relative;
   overflow: hidden;
-  min-height: 85vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -551,7 +551,7 @@
   /* Force clickability */
   pointer-events: auto !important;
   cursor: pointer !important;
-  z-index: 9999 !important;
+  z-index: 1 !important;
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -586,7 +586,7 @@
   gap: 1rem;
   align-items: center;
   position: relative;
-  z-index: 1000;
+  z-index: 1;
 }
 
 /* Ensure no parent elements block pointer events */
