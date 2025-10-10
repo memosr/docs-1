@@ -1,4 +1,4 @@
-# Orion Verification Service
+# Orion Service Overview
 
 Orion is Nava's automated verification service that provides independent transaction validation and approval within the execution escrow ecosystem. It serves as the critical arbitration layer that ensures transaction integrity and enforces security protocols.
 

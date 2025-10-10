@@ -1,4 +1,4 @@
-# OpenAI Integration Example
+# OpenAI
 
 This example demonstrates how to integrate the Execution Escrow library with OpenAI's API to process transaction requests through natural language.
 

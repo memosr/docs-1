@@ -1,10 +1,8 @@
 ---
 sidebar_position: 1
-title: White Paper
-sidebar_label: White Paper
+title: Whitepaper
+sidebar_label: Whitepaper
 ---
-
-# White Paper
 
 ## Enabling Verifiable AI Agent Outcomes in Decentralized Financial Systems
 

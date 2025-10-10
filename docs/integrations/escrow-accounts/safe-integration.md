@@ -1,1 +1,0 @@
-# Safe Integration Example

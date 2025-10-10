@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Nava Chain
+# Nava Chain Overview
 
 ## Overview
 

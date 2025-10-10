@@ -1,1 +1,0 @@
-# Fire Blocks Integration Example

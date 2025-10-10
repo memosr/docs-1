@@ -1,4 +1,4 @@
-# MCP Client Example
+# MCP
 
 This example demonstrates how to interact with the Execution Escrow MCP tools programmatically. It shows how to:
 

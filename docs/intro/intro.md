@@ -3,7 +3,7 @@ sidebar_position: 1
 slug: /
 ---
 
-# Nava Documentation
+# Introduction
 
 Welcome to the comprehensive documentation for **Nava** - the AI verification platform that makes AI agents fully accountable in financial systems. Our platform transforms natural language instructions into secure blockchain transactions through real-time verification architecture.
 

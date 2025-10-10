@@ -14,63 +14,62 @@ const sidebars: SidebarsConfig = {
   // Nava Platform documentation sidebar
   documentationSidebar: [
     // Intro (Glossy/Landing Page)
-    'glossary',
-    
-    // Direct link to Architecture page
-    'architecture/quick-explanation',
-    
-    // Nava Protocol Components
+    'intro/intro',
+
+        // API
+        'api',
+
+    // Execution Escrow
     {
       type: 'category',
-      label: 'Nava Protocol Components',
+      label: 'Execution Escrow',
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       items: [
-        'components/concepts',
-        'components/execution-escrow',
-        'components/orion-navigator', 
-        'components/verification-architecture',
-        'components/nava-chain',
-      ],
-    },
-    
-    // Quick Start
-    'quick-start',
-    
-    // Integrations (main category)
-    {
-      type: 'category',
-      label: 'Integrations',
-      collapsible: true,
-      collapsed: true,
-      items: [
+        'execution-escrow/overview',
+        'execution-escrow/execution-escrow',
         // Clients subcategory (all files are in integrations/clients/)
         {
           type: 'category',
-          label: 'Clients',
+          label: 'Integration Examples',
           collapsible: true,
-          collapsed: true,
+          collapsed: false,
           items: [
-            'integrations/clients/mcp-client-example',
-            'integrations/clients/mcp-setup',
-            'integrations/clients/openai-integration',
-            'integrations/clients/maiarai-integration',
-          ],
-        },
-        // Escrow Accounts subcategory (new files in integrations/escrow-accounts/)
-        {
-          type: 'category',
-          label: 'Escrow Accounts',
-          collapsible: true,
-          collapsed: true,
-          items: [
-            'integrations/escrow-accounts/fireblocks-integration',
-            'integrations/escrow-accounts/privy-integration',
-            'integrations/escrow-accounts/safe-integration',
+            'execution-escrow/integrations/mcp-client-example',
+            'execution-escrow/integrations/openai-integration',
+            'execution-escrow/integrations/maiarai-integration',
           ],
         },
       ],
     },
+
+    // Orion
+    {
+      type: 'category',
+      label: 'Orion',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'orion/orion-navigator',
+        'orion/llm',
+      ],
+    },
+
+    // Nava Chain
+    {
+      type: 'category',
+      label: 'Nava Chain',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'nava-chain/nava-chain',
+        'nava-chain/contracts',
+      ],
+    },
+
+        // Whitepaper
+        'intro/whitepaper',
+    
   ],
 };
 

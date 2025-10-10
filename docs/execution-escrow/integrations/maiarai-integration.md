@@ -1,4 +1,4 @@
-# MaiarAI Integration Example
+# Maiar 
 
 This example demonstrates how to integrate the Execution Escrow library with MaiarAI as a plugin for secure transaction processing.
 
