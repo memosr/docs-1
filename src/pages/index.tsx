@@ -17,12 +17,12 @@ function HomepageHeader() {
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
             <Heading as="h1" className={styles.heroTitle}>
-              <span className={styles.titleMain}>Nava's Universal</span>
-              <span className={styles.titleSub}>AI Control Layer</span>
+              <span className={styles.titleMain}>Nava's Controls for</span>
+              <span className={styles.titleSub}>The AI Economy</span>
             </Heading>
             <p className={styles.heroSubtitle}>
-              Transform natural language into secure blockchain transactions with our dual-agent AI system.
-              Built for enterprise DeFi operations with cryptographic verification, multisig security, and intelligent transaction routing.
+              Transform natural language into verified actions with our execution escrow protocol.
+              Our architecture lets you secure transactions across enterprise and consumer use cases alike.
             </p>
             <div className={styles.heroButtons}>
               <Link className={clsx(styles.ctaButton)} to="/docs">
@@ -41,22 +41,19 @@ function HomepageHeader() {
                   <span></span>
                   <span></span>
                 </div>
-                <span className={styles.cardTitle}>Terminal</span>
+                <span className={styles.cardTitle}> </span>
               </div>
               <div className={styles.cardContent}>
                 <div className={styles.codeBlock}>
                   <div className={styles.terminalLine}>
-                    <span className={styles.prompt}>$</span>
-                    <span className={styles.command}> npm install @navalabs/execution-escrow</span>
+                    <span className={styles.prompt}>{'>'}</span>
+                    <span className={styles.command}>npm install @navalabs/execution-escrow</span>
                   </div>
                   <div className={styles.terminalLine}>
-                    <span className={styles.success}>✓ Installation complete</span>
+                    <span className={styles.success}>✅ Installed! Happy Building {':)'}</span>
                   </div>
                   <div className={styles.terminalLine}>
-                    <span className={styles.success}>✓ Ready to deploy agents</span>
-                  </div>
-                  <div className={styles.terminalLine}>
-                    <span className={styles.prompt}>$</span>
+                    <span className={styles.prompt}>{'>'}</span>
                     <span className={styles.cursor}>_</span>
                   </div>
                 </div>
