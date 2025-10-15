@@ -1,129 +1,74 @@
-# Maiar 
+# Maiar
 
-This example demonstrates how to integrate the Execution Escrow library with MaiarAI as a plugin for secure transaction processing.
+A [MaiarAI](https://maiar.dev/) plugin that provides secure blockchain transaction processing through a multi-signature escrow system with independent arbiter verification.
 
-## Prerequisites
+## Installation
 
-- MaiarAI runtime environment
-- Execution Escrow MaiarAI adapter installed (`npm install @navalabs/execution-escrow-maiarai`)
-- Environment variables configured
+```bash
+npm install @navalabs/execution-escrow-maiarai
+# or
+pnpm add @navalabs/execution-escrow-maiarai
+```
 
-## Plugin Implementation
+## Configuration
+
+The plugin requires several environment variables to be set:
+
+Create a `.env` file with required configuration. See `env.example` in the project root for all variables:
+
+```bash
+# Core configuration - see env.example for complete list
+PRIVATE_KEY=your_ethereum_private_key
+PINATA_JWT=your_pinata_jwt_token
+PGP_EXECUTOR_PRIVATE_KEY=-----BEGIN PGP PRIVATE KEY BLOCK-----...
+PGP_EXECUTOR_PASSPHRASE=your_pgp_passphrase
+```
+
+## Example
 
 ```typescript
-import 'dotenv/config';
 import { MaiarAIAdapter } from '@navalabs/execution-escrow-maiarai';
-import { ConfigFactory, ExecutionEscrowConfig } from '@navalabs/execution-escrow-shared';
+import { ConfigurationService } from '@navalabs/execution-escrow-core';
 
-// Configuration from environment variables with validation
-const config = ConfigFactory.forMaiarAI();
-
-// Create and configure the adapter
 class ExecutionEscrowPlugin extends MaiarAIAdapter {
-    constructor(config: ExecutionEscrowConfig) {
-        super(config);
-    }
-    
-    // Override to set runtime when plugin is loaded
-    public async setMaiarRuntime(runtime: any): Promise<void> {
-        this.setRuntime(runtime);
-        await this.init();
-    }
-    
-    // Get executors for MaiarAI registration
-    public getPluginExecutors() {
-        return this.getExecutors();
-    }
+  constructor() {
+    const config = ConfigurationService.createExecutionEscrowConfig();
+    const configService = new ConfigurationService(config);
+    configService.validate();
+    super(config);
+  }
 }
 
-// Usage in MaiarAI runtime
-export async function createExecutionEscrowPlugin(runtime: any): Promise<ExecutionEscrowPlugin> {
-    const plugin = new ExecutionEscrowPlugin(config);
-    await plugin.setMaiarRuntime(runtime);
-    return plugin;
-}
-
-// Example task handler
-export async function handleTransactionTask(plugin: ExecutionEscrowPlugin, task: any) {
-    try {
-        const result = await plugin.proposeTransaction(task);
-        
-        if (result.success) {
-            console.log("✅ Transaction proposed successfully!");
-            console.log("Next steps:", result.data.nextSteps);
-            console.log("Tracking info:", result.data.trackingInfo);
-        } else {
-            console.error("❌ Transaction failed:", result.data.error);
-        }
-        
-        return result;
-    } catch (error) {
-        console.error("Error handling transaction:", error);
-        throw error;
-    }
-}
+// Register with MaiarAI runtime
+const plugin = new ExecutionEscrowPlugin(config);
+plugin.setRuntime(runtime);
+await plugin.init();
 ```
 
-## Key Features
+### Plugin Executors
 
-### Plugin Architecture
-- Extends `MaiarAIAdapter` for seamless integration
-- Provides runtime registration interface
-- Exposes executors for MaiarAI task handling
+The plugin provides the following executors that can be called by MaiarAI:
 
-### Runtime Integration
-- Automatic initialization when plugin is loaded
-- Runtime-aware configuration
-- Task-based transaction processing
+#### `proposeTransaction`
 
-### Error Handling
-- Comprehensive error handling for transaction failures
-- Structured response format for MaiarAI compatibility
+Processes user transaction requests through the Execution Escrow system.
 
-## Usage
+**Parameters:**
 
-### 1. Plugin Registration
+- `userAddress`: The user's Nava address
+- `ethereumAddress`: The user's Ethereum address
+- `request`: Natural language description of the transaction request
+- Additional task metadata
+
+**Returns:**
 
 ```typescript
-// In your MaiarAI application
-import { createExecutionEscrowPlugin } from './execution-escrow-plugin';
-
-// Register the plugin with MaiarAI runtime
-const escrowPlugin = await createExecutionEscrowPlugin(runtime);
+{
+  success: boolean,
+  data: {
+    transactionRequest: TransactionRequest,
+    transaction: NavaTransaction,
+    user: NavaUser
+  } | { error: string }
+}
 ```
-
-### 2. Task Processing
-
-```typescript
-// Handle transaction tasks
-const result = await handleTransactionTask(escrowPlugin, {
-    userMessage: "Send 0.1 ETH to my friend",
-    metadata: {
-        recipientAddress: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-        amount: "0.1"
-    }
-});
-```
-
-### 3. Plugin Configuration
-
-Ensure your environment variables are properly configured for MaiarAI integration:
-
-```env
-# Execution Escrow Configuration
-RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
-PRIVATE_KEY=0x...
-SAFE_ADDRESS=0x...
-SIGNER_ADDRESS=0x...
-PINATA_JWT=your-pinata-jwt-token
-PINATA_GATEWAY=your-pinata-gateway-url
-NAVA_INBOX=0x...
-ARBITER_ADDRESS=0x...
-```
-
-## Benefits
-
-- **Seamless Integration**: Plugin-based architecture works natively with MaiarAI
-- **Secure Processing**: All transactions go through the execution escrow workflow
-- **Runtime Aware**: Adapts to MaiarAI's execution environment
-- **Type Safe**: Full TypeScript support for development 

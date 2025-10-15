@@ -16,8 +16,8 @@ const sidebars: SidebarsConfig = {
     // Intro (Glossy/Landing Page)
     'intro/intro',
 
-        // API
-        'api',
+     // Whitepaper
+     'intro/whitepaper',
 
     // Execution Escrow
     {
@@ -51,7 +51,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'orion/orion-navigator',
-        'orion/llm',
+        //'orion/llm',
       ],
     },
 
@@ -63,12 +63,12 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'nava-chain/nava-chain',
-        'nava-chain/contracts',
+        //'nava-chain/contracts',
       ],
     },
 
-        // Whitepaper
-        'intro/whitepaper',
+            // API
+            'api',
     
   ],
 };
