@@ -10,9 +10,9 @@ This adapter exposes the `requestVerification` method from ExecutionEscrowCore a
 ## Installation
 
 ```bash
-npm install @navalabs/execution-escrow-openai
+npm install @navalabs/execution-escrow-mcp
 # or
-pnpm add @navalabs/execution-escrow-openai
+pnpm add @navalabs/execution-escrow-mcp
 ```
 
 ## Quick Setup
