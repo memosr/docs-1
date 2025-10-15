@@ -62,7 +62,7 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
-        'nava-chain/nava-chain',
+        'nava-chain/chain-overview',
         //'nava-chain/contracts',
       ],
     },

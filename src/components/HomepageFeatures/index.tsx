@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 type FeatureItem = {
@@ -8,6 +9,7 @@ type FeatureItem = {
   imageSrc: string;
   description: ReactNode;
   color: string;
+  linkTo: string;
 };
 
 const FeatureList: FeatureItem[] = [
@@ -15,6 +17,7 @@ const FeatureList: FeatureItem[] = [
     title: 'Execution Escrow',
     imageSrc: '/img/execution-agent-icon.svg',
     color: '#ffffff',
+    linkTo: '/docs/execution-escrow/overview',
     description: (
       <>
         <strong>Our framework for securing financial transactions made by AI. </strong> 
@@ -26,6 +29,7 @@ const FeatureList: FeatureItem[] = [
     title: 'Orion Agents',
     imageSrc: '/img/arbiter-icon.svg',
     color: '#ffffff',
+    linkTo: '/docs/orion/orion-navigator',
     description: (
       <>
         <strong>Our service for verifying the actions of AI agents in execution escrow. </strong> 
@@ -37,6 +41,7 @@ const FeatureList: FeatureItem[] = [
     title: 'Nava Chain',
     imageSrc: '/img/nava-chain-icon.svg',
     color: '#ffffff',
+    linkTo: '/docs/nava-chain/chain-overview',
     description: (
       <>
         <strong>Our network purpose built for secure agent communication. </strong> 
@@ -46,9 +51,9 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({title, imageSrc, description, color}: FeatureItem) {
+function Feature({title, imageSrc, description, color, linkTo}: FeatureItem) {
   return (
-    <div className={styles.featureCard}>
+    <Link to={linkTo} className={styles.featureCard}>
       <div className="text--center">
         <div className={styles.featureIconContainer} style={{'--feature-color': color} as React.CSSProperties}>
           <img src={imageSrc} className={styles.featureSvg} role="img" alt={title} />
@@ -58,7 +63,7 @@ function Feature({title, imageSrc, description, color}: FeatureItem) {
           <p className={styles.featureDescription}>{description}</p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
