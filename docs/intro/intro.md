@@ -15,7 +15,7 @@ Nava provides **the infrastructure layer** that makes AI agents fully accountabl
 ### Core Components
 - **[Execution Escrow Overview](/docs/execution-escrow/overview)** - Learn about our core verification framework
 - **[Orion Overview](/docs/orion/orion-navigator)** - Automated verification service for transaction validation
-- **[Nava Chain Overview](/docs/nava-chain/nava-chain)** - Purpose built blockchain for AI verification
+- **[Nava Chain Overview](/docs/nava-chain/chain-overview)** - Purpose built blockchain for AI verification
 
 ### Technical Details
 - **[SDK](/docs/execution-escrow/execution-escrow)** - Core framework documentation

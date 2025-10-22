@@ -1,3 +1,8 @@
+---
+sidebar_position: 2
+slug: execution-escrow
+---
+
 # SDK
 
 Find the Execution Escrow SDK on [GitHub](https://github.com/navalabs-dev/execution-escrow/blob/main/packages/mcp-adapter/README.md)
