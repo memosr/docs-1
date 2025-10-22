@@ -1,3 +1,0 @@
-[submodule "nava-service"]
-	path = external/nava-service
-	url = https://github.com/navalabs-dev/nava-service
