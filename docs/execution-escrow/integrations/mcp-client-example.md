@@ -177,6 +177,142 @@ The generated `mcp-config.json` file includes:
 - **Wallet-specific environment variables** (no cross-contamination)
 - **Placeholder values** clearly marked for replacement
 
+### Execution Type Examples
+
+The MCP adapter supports three execution types through the `EXECUTION_TYPE` environment variable. Each type requires different configuration fields.
+
+#### Type 0: DIRECT_USER
+
+Minimal configuration for direct user execution with no arbiter review. The user signs all transactions themselves.
+
+**Configuration:**
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "node",
+      "args": ["/path/to/mcp-adapter/dist/index.js"],
+      "env": {
+        "MODE": "external",
+        "EXECUTION_TYPE": "0",
+        "ESCROW_ADDRESS": "0x...",
+        "CHAIN_ID": "11155111",
+        "NAVA_API_KEY": "nava_live_..."
+      }
+    }
+  }
+}
+```
+
+**Note:** Type 0 does not require PGP keys, RPC URL, or wallet credentials since the user executes through their own wallet.
+
+#### Type 1: USER_EXECUTED
+
+User-executed with arbiter review. The arbiter verifies the transaction, but the user executes it through their own wallet.
+
+**Configuration:**
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "node",
+      "args": ["/path/to/mcp-adapter/dist/index.js"],
+      "env": {
+        "MODE": "external",
+        "EXECUTION_TYPE": "1",
+        "ESCROW_ADDRESS": "0x...",
+        "CHAIN_ID": "11155111",
+        "NAVA_API_KEY": "nava_live_...",
+        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\n...",
+        "PGP_EXECUTOR_PASSPHRASE": "your_passphrase"
+      }
+    }
+  }
+}
+```
+
+**Note:** Type 1 requires PGP keys for encryption but does not require RPC URL or wallet credentials since the user provides execution via their wallet.
+
+#### Type 2: AGENT_EXECUTED (Default)
+
+Agent-executed with arbiter review. The arbiter verifies the transaction and the agent automatically executes approved transactions.
+
+**Configuration (Privy):**
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "node",
+      "args": ["/path/to/mcp-adapter/dist/index.js"],
+      "env": {
+        "MODE": "external",
+        "EXECUTION_TYPE": "2",
+        "ESCROW_ADDRESS": "0x...",
+        "CHAIN_ID": "11155111",
+        "NAVA_API_KEY": "nava_live_...",
+        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\n...",
+        "PGP_EXECUTOR_PASSPHRASE": "your_passphrase",
+        "RPC_URL": "https://eth-sepolia.g.alchemy.com/v2/...",
+        "PRIVY_WALLET_ID": "did:privy:...",
+        "PRIVY_EXECUTION_PRIVATE_KEY": "MIGHAgEAMBMG..."
+      }
+    }
+  }
+}
+```
+
+**Configuration (Fireblocks):**
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "node",
+      "args": ["/path/to/mcp-adapter/dist/index.js"],
+      "env": {
+        "MODE": "external",
+        "EXECUTION_TYPE": "2",
+        "ESCROW_ADDRESS": "0x...",
+        "CHAIN_ID": "11155111",
+        "NAVA_API_KEY": "nava_live_...",
+        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\n...",
+        "PGP_EXECUTOR_PASSPHRASE": "your_passphrase",
+        "RPC_URL": "https://eth-sepolia.g.alchemy.com/v2/...",
+        "WALLET_PROVIDER": "fireblocks",
+        "FIREBLOCKS_VAULT_ACCOUNT_ID": "0",
+        "FIREBLOCKS_API_KEY": "...",
+        "FIREBLOCKS_SECRET_KEY": "-----BEGIN PRIVATE KEY-----\n..."
+      }
+    }
+  }
+}
+```
+
+**Note:** Type 2 requires full configuration including RPC URL and wallet credentials for autonomous execution.
+
+#### Optional Fields (SDK Defaults)
+
+The following fields have SDK-provided defaults and can be omitted unless you need to override them:
+
+- `NAVA_BASE_URL` - Defaults to `https://api.nava.dev`
+- `NAVA_INBOX_ADDRESS` - Defaults to official Nava Inbox contract address
+- `PGP_ARBITER_PUBLIC_KEY` - Defaults to official arbiter public key
+- `WALLET_PROVIDER` - Defaults to `privy` (only needed for Fireblocks)
+- `PRIVY_APP_ID` - Defaults to Nava Privy application ID
+
+**Example with optional overrides:**
+```json
+{
+  "env": {
+    // ... required fields above ...
+    "NAVA_BASE_URL": "http://localhost:3001",
+    "NAVA_INBOX_ADDRESS": "0xcustom...",
+    "PGP_ARBITER_PUBLIC_KEY": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n..."
+  }
+}
+```
+
+For more details on execution types, see the [SDK documentation](../execution-escrow.md#execution-types).
+
 ### Execution Modes
 
 This adapter supports two execution modes:

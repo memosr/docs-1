@@ -141,6 +141,165 @@ NAVA_API_KEY=your-nava-api-key
 MCP_LOG_LEVEL=2
 ```
 
+## Execution Types
+
+The Execution Escrow SDK supports three distinct execution types through a discriminated union configuration pattern. The `executionType` field determines which workflow is used and which configuration fields are required.
+
+### Type 0: DIRECT_USER
+
+User signs and executes transactions directly through their own wallet. No arbiter review or verification process.
+
+**Use Case:** Minimal overhead for trusted environments where users want direct control without oversight.
+
+**Required Configuration:**
+- `executionType: 0`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+
+**Example:**
+```typescript
+const config = {
+  executionType: 0,
+  escrowAddress: '0x...',
+  chainId: '11155111',
+  navaApiKey: 'nava_live_...',
+  // No PGP keys required
+  // No RPC URL required
+  // No wallet credentials required
+};
+```
+
+### Type 1: USER_EXECUTED
+
+Arbiter reviews and verifies transactions, but the user executes them through their own wallet after approval.
+
+**Use Case:** Balance between user control and oversight. Arbiter can block malicious transactions while user maintains execution control.
+
+**Required Configuration:**
+- `executionType: 1`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+- `pgpExecutorPrivateKey` - For encrypting transaction manifests
+- `pgpExecutorPassphrase` - For PGP key decryption
+
+**Example:**
+```typescript
+const config = {
+  executionType: 1,
+  escrowAddress: '0x...',
+  chainId: '11155111',
+  navaApiKey: 'nava_live_...',
+  pgpExecutorPrivateKey: '-----BEGIN PGP PRIVATE KEY BLOCK-----\n...',
+  pgpExecutorPassphrase: 'your_passphrase',
+  // No RPC URL required (user provides via wallet)
+  // No wallet credentials required (user signs via wallet)
+};
+```
+
+### Type 2: AGENT_EXECUTED (Default)
+
+Arbiter reviews and verifies transactions, and the agent automatically executes approved transactions.
+
+**Use Case:** Fully automated agents that can operate autonomously after arbiter approval.
+
+**Required Configuration:**
+- `executionType: 2`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+- `pgpExecutorPrivateKey` - For encrypting transaction manifests
+- `pgpExecutorPassphrase` - For PGP key decryption
+- `rpcUrl` - For blockchain interaction
+- **Wallet credentials** (choose one):
+  - Privy: `privyWalletId` + `privyExecutionPrivateKey`
+  - Fireblocks: `fireblocksVaultAccountId` + `fireblocksApiKey` + `fireblocksSecretKey`
+
+**Example (Privy):**
+```typescript
+const config = {
+  executionType: 2,
+  escrowAddress: '0x...',
+  chainId: '11155111',
+  navaApiKey: 'nava_live_...',
+  pgpExecutorPrivateKey: '-----BEGIN PGP PRIVATE KEY BLOCK-----\n...',
+  pgpExecutorPassphrase: 'your_passphrase',
+  rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/...',
+  walletProvider: 'privy',
+  privyWalletId: 'did:privy:...',
+  privyExecutionPrivateKey: 'MIGHAgEAMBMG...',
+};
+```
+
+**Example (Fireblocks):**
+```typescript
+const config = {
+  executionType: 2,
+  escrowAddress: '0x...',
+  chainId: '11155111',
+  navaApiKey: 'nava_live_...',
+  pgpExecutorPrivateKey: '-----BEGIN PGP PRIVATE KEY BLOCK-----\n...',
+  pgpExecutorPassphrase: 'your_passphrase',
+  rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/...',
+  walletProvider: 'fireblocks',
+  fireblocksVaultAccountId: '0',
+  fireblocksApiKey: '...',
+  fireblocksSecretKey: '-----BEGIN PRIVATE KEY-----\n...',
+};
+```
+
+### Configuration Requirements Table
+
+| Field | Type 0 | Type 1 | Type 2 |
+|-------|--------|--------|--------|
+| `executionType` | ✓ | ✓ | ✓ |
+| `escrowAddress` | ✓ | ✓ | ✓ |
+| `chainId` | ✓ | ✓ | ✓ |
+| `navaApiKey` | ✓ | ✓ | ✓ |
+| `pgpExecutorPrivateKey` | | ✓ | ✓ |
+| `pgpExecutorPassphrase` | | ✓ | ✓ |
+| `rpcUrl` | | | ✓ |
+| Wallet credentials | | | ✓ |
+
+### SDK Defaults (Optional Fields)
+
+The following fields have SDK-provided defaults and can be omitted unless you need to override them:
+
+- `navaBaseUrl` - Defaults to `https://api.nava.dev`
+- `navaInboxAddress` - Defaults to official Nava Inbox contract address
+- `pgpArbiterPublicKey` - Defaults to official arbiter public key
+- `walletProvider` - Defaults to `'privy'`
+- `privyAppId` - Defaults to Nava Privy application ID
+
+### Type Validation with ExecutionConfigSchema
+
+The SDK uses Zod validation to automatically validate and narrow configuration types at runtime:
+
+```typescript
+import { ExecutionConfigSchema } from '@navalabs/execution-escrow-core';
+
+// Raw configuration from environment variables
+const configRaw = {
+  executionType: parseInt(process.env.EXECUTION_TYPE ?? '2'),
+  escrowAddress: process.env.ESCROW_ADDRESS,
+  chainId: process.env.CHAIN_ID,
+  // ... other fields
+};
+
+// Validate and narrow to correct discriminated union type
+const config = ExecutionConfigSchema.parse(configRaw);
+// TypeScript now knows which fields are present based on executionType
+
+const escrow = new ExecutionEscrowCore(config);
+```
+
+The schema automatically:
+- Validates required fields for the specified execution type
+- Narrows the TypeScript type to the correct variant
+- Provides clear error messages for missing or invalid fields
+- Prevents invalid combinations (e.g., Type 0 with wallet credentials)
+
 ## API Reference
 
 ### Core Classes
