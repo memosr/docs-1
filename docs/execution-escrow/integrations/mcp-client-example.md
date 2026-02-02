@@ -2,6 +2,8 @@
 
 A simplified MCP ([Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)) adapter for the Execution Escrow system that provides a single tool for requesting transaction verification, plus utilities for key generation.
 
+> **Looking for a complete example?** See the [Claude Agent Quickstart](https://github.com/navalabs-dev/cookbook/tree/main/claude-agent) for a fully functional agent using this MCP adapter with blockchain tools.
+
 ## Overview
 
 This adapter exposes the `requestVerification` method from ExecutionEscrowCore as an MCP tool, allowing AI models to request verification for blockchain transactions through the Execution Escrow system. It also includes a command-line tool for generating the required PGP and P-256 cryptographic keys.
@@ -10,9 +12,9 @@ This adapter exposes the `requestVerification` method from ExecutionEscrowCore a
 ## Installation
 
 ```bash
-npm install @navalabs/execution-escrow-mcp
+npm install @navalabs/execution-escrow-adapter
 # or
-pnpm add @navalabs/execution-escrow-mcp
+pnpm add @navalabs/execution-escrow-adapter
 ```
 
 ## Quick Setup
@@ -22,16 +24,12 @@ pnpm add @navalabs/execution-escrow-mcp
 First, generate your cryptographic keys and MCP configuration file:
 
 ```bash
-# For Privy wallet integration
-npx @navalabs/execution-escrow-mcp generate-escrow-keys privy mypassphrase
-
-# For Fireblocks wallet integration
-npx @navalabs/execution-escrow-mcp generate-escrow-keys fireblocks mypassphrase
+pnpm generate-escrow-keys privy mypassphrase
 ```
 
-**Note:** If you're developing locally, you can also use:
+**Note:** If you're using npm, you can run:
 ```bash
-pnpm exec tsx bin/generate-keys.ts privy mypassphrase
+npx generate-escrow-keys privy mypassphrase
 ```
 
 This command will:
@@ -40,48 +38,41 @@ This command will:
 - Create a complete `mcp-config.json` file with your generated keys
 - Show wallet-specific configuration instructions
 
+> **Fireblocks Integration**: We support Fireblocks wallet integration. Please [contact us](mailto:support@navalabs.dev) to set up Fireblocks for your deployment.
+
 ### Step 2: Complete Configuration
 
 After running the key generation command, you'll have a `mcp-config.json` file with placeholder values that need to be replaced. Open the RegisterAgentModal in your browser and follow these steps:
 
 1. **Determine Desired Execution Type**
-  - `EXECUTION_TYPE = 1` Your agents purposes a transaction, The orion agent verifies it, and then your agent executes it
-  - `EXECUTION_TYPE = 2` Your agent purposes and signs/initiates the transactions and the orion agent executes
+   - `EXECUTION_TYPE = 1` **(Recommended)** - Arbiter verifies your transaction, then you sign and execute it
+   - `EXECUTION_TYPE = 2` - Arbiter verifies and executes the transaction on your behalf
+   - `EXECUTION_TYPE = 0` - Direct execution, no arbiter review
 
 2. **Get API Key (Step 1)**: Copy the `NAVA_API_KEY` value and replace `"your-nava-api-key-from-register-agent-modal"` in your config
-
-**For Fireblocks Wallets - Orion Executed Workflow - Configure Fireblocks API User**
-  This will create an API Key user within your fireblocks account that will be able to purpose transactions, This API Key User should have `editor` access. This step will allow our Orion Agent to pupose transactions after it validates the given parameters. This will be used by the Orion agent if you set `EXECUTION_TYPE = 2` which enables orion to execute/create transactions on your behalf. Ultimately whether the transaction is executed depends on the policy that you grant to the API Key.
-
-  You can skip this step if you just want approval from the Orion agent and plan to perform exectuion.
-
-  Instructions:
-  - Follow API User registration instructions
-  - Once finished, ensure fireblocks connection is active using `Test Connection` button within Agent Registration Modal
-
 
 3. **Register PGP Key (Step 2)**:
    - Copy your generated PGP public key from the terminal output
    - Paste it into the RegisterAgentModal PGP registration step
    - Copy the `PGP_ARBITER_PUBLIC_KEY` and replace `"pgp-arbiter-key-from-register-agent-modal"` in your config
 
-4. **Wallet Setup (Step 3)**:
-   - **For Privy**: Copy `PRIVY_APP_ID` and `PRIVY_WALLET_ID` values
-   - **For Fireblocks**: Populate `FIREBLOCKS_API_KEY`, `FIREBLOCKS_VAULT_ACCOUNT_ID`, and `FIREBLOCKS_BASE_PATH` with an API Key User for your agent. For `FIREBLOCKS_SECRET_KEY` we generated a key for your use but this can be retrieved from the fireblocks console. 
+4. **Wallet Setup (Step 3)**: Copy `PRIVY_APP_ID` and `PRIVY_WALLET_ID` values
 
 5. **Final Configuration**: Copy the `ESCROW_ADDRESS` (your wallet address) from the final step
 
 ### Key Types Generated
 
-**PGP Keys**: Used for encrypting transaction manifests and securing communication between components. Always generated with passphrase protection.
+**PGP Keys** (Required for Type 1 and Type 2): Used for encrypting transaction manifests and securing communication between components. Always generated with passphrase protection.
 
-**P-256 Keys**: ECDSA keys used for wallet integration:
-- **Privy**: Uses Base64 format for `PRIVY_EXECUTION_PRIVATE_KEY`
-- **Fireblocks**: Uses PEM format for `FIREBLOCKS_SECRET_KEY`
+**P-256 Keys** (Required for Type 2 only): ECDSA keys used for agent transaction signing via Privy. Uses Base64 format for `PRIVY_EXECUTION_PRIVATE_KEY`. Not needed for Type 1 where you sign transactions yourself.
+
+> **Full Working Example**: The [Claude Agent Quickstart](https://github.com/navalabs-dev/cookbook/tree/main/claude-agent) demonstrates a complete Type 2 (AGENT_EXECUTED) setup with step-by-step instructions for key generation, Nava registration, and Privy wallet configuration.
 
 ## Configuration
 
-This adapter supports two wallet providers: **Privy** and **Fireblocks**. The easiest way to get started is to use the key generation tool which creates a complete `mcp-config.json` file for you.
+This adapter uses **Privy** for wallet integration. The easiest way to get started is to use the key generation tool which creates a complete `mcp-config.json` file for you.
+
+> **Fireblocks Integration**: We support Fireblocks wallet integration. Please [contact us](mailto:support@navalabs.dev) to set up Fireblocks for your deployment.
 
 ### Environment Variables Reference
 
@@ -93,21 +84,15 @@ This adapter supports two wallet providers: **Privy** and **Fireblocks**. The ea
 - `RPC_URL`: Blockchain RPC endpoint (e.g., Alchemy, Infura)
 - `NAVA_INBOX_ADDRESS`: Nava inbox contract address
 - `ESCROW_ADDRESS`: Your escrow contract address from RegisterAgentModal Step 4
-- `EXECUTION_TYPE`: `"1"` (user-executed) or `"2"` (agent-executed)
+- `EXECUTION_TYPE`: `"1"` (user-executed, recommended) or `"2"` (agent-executed) or `"0"` (direct)
 - `PGP_ARBITER_PUBLIC_KEY`: Arbiter's public PGP key from RegisterAgentModal Step 2
 - `PGP_EXECUTOR_PRIVATE_KEY`: Your PGP private key (generated by key tool)
 - `PGP_EXECUTOR_PASSPHRASE`: Passphrase for your PGP key
 
-#### Privy-Specific (when using Privy wallet)
-- `PRIVY_APP_ID`: Application ID from RegisterAgentModal Step 3 (**required**)
-- `PRIVY_WALLET_ID`: Wallet ID from RegisterAgentModal Step 3 (**required**)
-- `PRIVY_EXECUTION_PRIVATE_KEY`: P-256 private key for signing in Base64 format (**required**, generated by key tool)
-
-#### Fireblocks-Specific (when using Fireblocks wallet)
-- `FIREBLOCKS_API_KEY`: API key from Fireblocks workspace (**required**)
-- `FIREBLOCKS_VAULT_ACCOUNT_ID`: Vault account ID (**required**)
-- `FIREBLOCKS_BASE_PATH`: `"Sandbox"`, `"US"`, `"EU"`, or `"EU2"` (**required**)
-- `FIREBLOCKS_SECRET_KEY`: PEM-formatted private key for authentication (**required**, generated by key tool or from Fireblocks console)
+#### Privy-Specific (Required for Type 2)
+- `PRIVY_APP_ID`: Application ID from RegisterAgentModal Step 3
+- `PRIVY_WALLET_ID`: Wallet ID from RegisterAgentModal Step 3
+- `PRIVY_EXECUTION_PRIVATE_KEY`: P-256 private key for signing in Base64 format (generated by key tool)
 
 #### Self-Custodial Mode (additional requirements)
 - `PINATA_JWT`: Pinata JWT token for IPFS storage
@@ -121,9 +106,7 @@ Use the key generation tool to create a complete configuration:
 
 ```bash
 # This creates mcp-config.json with all your keys pre-configured
-npx @navalabs/execution-escrow-mcp generate-escrow-keys privy mypassphrase
-# or
-npx @navalabs/execution-escrow-mcp generate-escrow-keys fireblocks mypassphrase
+pnpm generate-escrow-keys privy mypassphrase
 ```
 
 After generation, you only need to replace the placeholder values marked with `"your-*"` using values from the RegisterAgentModal.
@@ -147,15 +130,10 @@ After running the key generation command, you'll have a `mcp-config.json` file w
 - Copy the `PGP_ARBITER_PUBLIC_KEY` value that appears
 - Replace `"pgp-arbiter-key-from-register-agent-modal"` in your config
 
-#### Step 3: Wallet-Specific Setup
-**For Privy:**
+#### Step 3: Privy Wallet Setup
 - Complete the Privy quorum setup in **Step 3** of the RegisterAgentModal
 - Copy the `PRIVY_APP_ID` and `PRIVY_WALLET_ID` values
 - Replace the corresponding placeholders in your config
-
-**For Fireblocks:**
-- Get your Fireblocks API credentials from your workspace
-- Replace `"your-fireblocks-api-key-here"` with your actual API key
 
 #### Step 4: Final Configuration
 - Copy the `ESCROW_ADDRESS` from the final step (your wallet address)
@@ -181,32 +159,7 @@ The generated `mcp-config.json` file includes:
 
 The MCP adapter supports three execution types through the `EXECUTION_TYPE` environment variable. Each type requires different configuration fields.
 
-#### Type 0: DIRECT_USER
-
-Minimal configuration for direct user execution with no arbiter review. The user signs all transactions themselves.
-
-**Configuration:**
-```json
-{
-  "mcpServers": {
-    "execution-escrow": {
-      "command": "node",
-      "args": ["/path/to/mcp-adapter/dist/index.js"],
-      "env": {
-        "MODE": "external",
-        "EXECUTION_TYPE": "0",
-        "ESCROW_ADDRESS": "0x...",
-        "CHAIN_ID": "11155111",
-        "NAVA_API_KEY": "nava_live_..."
-      }
-    }
-  }
-}
-```
-
-**Note:** Type 0 does not require PGP keys, RPC URL, or wallet credentials since the user executes through their own wallet.
-
-#### Type 1: USER_EXECUTED
+#### Type 1: USER_EXECUTED (Recommended)
 
 User-executed with arbiter review. The arbiter verifies the transaction, but the user executes it through their own wallet.
 
@@ -233,7 +186,7 @@ User-executed with arbiter review. The arbiter verifies the transaction, but the
 
 **Note:** Type 1 requires PGP keys for encryption but does not require RPC URL or wallet credentials since the user provides execution via their wallet.
 
-#### Type 2: AGENT_EXECUTED (Default)
+#### Type 2: AGENT_EXECUTED
 
 Agent-executed with arbiter review. The arbiter verifies the transaction and the agent automatically executes approved transactions.
 
@@ -261,7 +214,15 @@ Agent-executed with arbiter review. The arbiter verifies the transaction and the
 }
 ```
 
-**Configuration (Fireblocks):**
+**Note:** Type 2 requires full configuration including RPC URL and Privy wallet credentials for autonomous execution.
+
+> **Fireblocks Integration**: We support Fireblocks wallet integration for Type 2 execution. Please [contact us](mailto:support@navalabs.dev) to set up Fireblocks for your deployment.
+
+#### Type 0: DIRECT_USER
+
+Minimal configuration for direct user execution with no arbiter review. The user signs all transactions themselves.
+
+**Configuration:**
 ```json
 {
   "mcpServers": {
@@ -270,24 +231,17 @@ Agent-executed with arbiter review. The arbiter verifies the transaction and the
       "args": ["/path/to/mcp-adapter/dist/index.js"],
       "env": {
         "MODE": "external",
-        "EXECUTION_TYPE": "2",
+        "EXECUTION_TYPE": "0",
         "ESCROW_ADDRESS": "0x...",
         "CHAIN_ID": "11155111",
-        "NAVA_API_KEY": "nava_live_...",
-        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\n...",
-        "PGP_EXECUTOR_PASSPHRASE": "your_passphrase",
-        "RPC_URL": "https://eth-sepolia.g.alchemy.com/v2/...",
-        "WALLET_PROVIDER": "fireblocks",
-        "FIREBLOCKS_VAULT_ACCOUNT_ID": "0",
-        "FIREBLOCKS_API_KEY": "...",
-        "FIREBLOCKS_SECRET_KEY": "-----BEGIN PRIVATE KEY-----\n..."
+        "NAVA_API_KEY": "nava_live_..."
       }
     }
   }
 }
 ```
 
-**Note:** Type 2 requires full configuration including RPC URL and wallet credentials for autonomous execution.
+**Note:** Type 0 does not require PGP keys, RPC URL, or wallet credentials since the user executes through their own wallet.
 
 #### Optional Fields (SDK Defaults)
 
@@ -296,7 +250,6 @@ The following fields have SDK-provided defaults and can be omitted unless you ne
 - `NAVA_BASE_URL` - Defaults to `https://api.nava.dev`
 - `NAVA_INBOX_ADDRESS` - Defaults to official Nava Inbox contract address
 - `PGP_ARBITER_PUBLIC_KEY` - Defaults to official arbiter public key
-- `WALLET_PROVIDER` - Defaults to `privy` (only needed for Fireblocks)
 - `PRIVY_APP_ID` - Defaults to Nava Privy application ID
 
 **Example with optional overrides:**
@@ -343,7 +296,7 @@ For self-custodial mode, manually add these environment variables to your genera
 ### Basic Usage
 
 ```typescript
-import { createMCPServer } from '@navalabs/execution-escrow-mcp';
+import { createMCPServer } from '@navalabs/execution-escrow-adapter';
 
 // Create server (auto-configures from environment)
 const server = createMCPServer();
@@ -368,7 +321,7 @@ if (result.success) {
 ### Direct Tool Usage
 
 ```typescript
-import { MCPRequestVerificationTool } from '@navalabs/execution-escrow-mcp';
+import { MCPRequestVerificationTool } from '@navalabs/execution-escrow-adapter';
 
 const tool = new MCPRequestVerificationTool();
 await tool.initialize();
@@ -429,34 +382,52 @@ const result = await tool.handleToolCall('requestVerification', params);
 
 ## MCP Client Integration
 
-To use this adapter with any MCP client (Claude Desktop, MCP Inspector, etc.), add it to your MCP client's configuration:
+To use this adapter with any MCP client (Claude Desktop, MCP Inspector, etc.), add it to your MCP client's configuration.
 
-1. **Build the adapter:**
-   ```bash
-   cd execution-escrow/packages/mcp-adapter
-   pnpm build
-   ```
+> **Complete Example**: See the [Claude Agent Quickstart](https://github.com/navalabs-dev/cookbook/tree/main/claude-agent) for a fully working agent that uses this MCP adapter with the Claude Agent SDK and Foundry blockchain tools.
 
-2. **Generate your configuration:**
-   Use the key generation tool to create your `mcp-config.json` configuration file, then replace placeholder values with actual values from the RegisterAgentModal
+### Using Local Installation (Recommended)
 
-3. **Add to your MCP client configuration:**
-   The configuration structure follows the MCP standard format:
-   ```json
-   {
-     "mcpServers": {
-       "execution-escrow": {
-         "command": "node",
-         "args": ["/absolute/path/to/execution-escrow/packages/mcp-adapter/dist/index.js"],
-         "env": {
-           // Your environment variables here
-         }
-       }
-     }
-   }
-   ```
+After installing the package in your project, reference the built adapter:
 
-   **Important:** Update the `args` array with the absolute path to your built `dist/index.js` file.
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "node",
+      "args": ["./node_modules/@navalabs/execution-escrow-adapter/dist/mcp/index.js"],
+      "env": {
+        "NAVA_API_KEY": "nava_live_...",
+        "ESCROW_ADDRESS": "0x...",
+        "CHAIN_ID": "11155111",
+        "RPC_URL": "https://eth-sepolia.g.alchemy.com/v2/...",
+        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\\n...\\n-----END PGP PRIVATE KEY BLOCK-----",
+        "PGP_EXECUTOR_PASSPHRASE": "your-passphrase",
+        "PRIVY_WALLET_ID": "...",
+        "PRIVY_EXECUTION_PRIVATE_KEY": "..."
+      }
+    }
+  }
+}
+```
+
+### Using npx
+
+Alternatively, you can use `npx` to run the adapter without a local installation:
+
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "npx",
+      "args": ["@navalabs/execution-escrow-adapter"],
+      "env": {
+        // Your environment variables here
+      }
+    }
+  }
+}
+```
 
 ## Testing
 
@@ -475,7 +446,7 @@ npm install -g @modelcontextprotocol/inspector
 #### Step 2: Build Your MCP Adapter
 
 ```bash
-cd execution-escrow/packages/mcp-adapter
+cd execution-escrow/packages/adapter
 pnpm build
 ```
 
@@ -510,3 +481,55 @@ The inspector will show any configuration issues, missing environment variables,
 
 **Note**: The test tool requires all dependencies to be properly installed and configured. If you encounter missing dependency errors, ensure the core execution-escrow package has all optional dependencies installed for your wallet provider.
 
+## Cookbook Examples
+
+### Claude Agent Quickstart
+
+The [Claude Agent Quickstart](https://github.com/navalabs-dev/cookbook/tree/main/claude-agent) demonstrates a fully functional AI agent using the Execution Escrow MCP adapter. This example includes:
+
+- **Claude Agent SDK integration** - Interactive agent with conversation context
+- **Foundry MCP** - Smart contract interaction tools (cast_call, cast_send, etc.)
+- **Execution Escrow MCP** - Arbiter-verified transaction execution
+- **Type 2 (AGENT_EXECUTED)** - Autonomous execution after arbiter approval
+
+**Architecture:**
+```
+Claude Agent SDK
+├── Foundry MCP (smart contract tools)
+└── Execution Escrow MCP (verified transactions)
+```
+
+**Quick Start:**
+```bash
+git clone https://github.com/navalabs-dev/cookbook.git
+cd cookbook/claude-agent
+pnpm install
+cp .env.example .env
+cp mcp-config.example.json mcp-config.json
+# Configure your credentials in .env and mcp-config.json
+pnpm build && pnpm start
+```
+
+**Example mcp-config.json:**
+```json
+{
+  "mcpServers": {
+    "execution-escrow": {
+      "command": "npx",
+      "args": ["@navalabs/execution-escrow-adapter"],
+      "env": {
+        "NAVA_API_KEY": "nava_live_your-api-key",
+        "ESCROW_ADDRESS": "0x...your-safe-wallet-address",
+        "CHAIN_ID": "11155111",
+        "RPC_URL": "https://eth-sepolia.g.alchemy.com/v2/YOUR_KEY",
+        "PGP_EXECUTOR_PRIVATE_KEY": "-----BEGIN PGP PRIVATE KEY BLOCK-----\\n...\\n-----END PGP PRIVATE KEY BLOCK-----",
+        "PGP_EXECUTOR_PASSPHRASE": "your-passphrase",
+        "PRIVY_WALLET_ID": "your-privy-wallet-id",
+        "PRIVY_EXECUTION_PRIVATE_KEY": "your-base64-p256-key"
+      }
+    }
+  }
+}
+```
+
+See the [full README](https://github.com/navalabs-dev/cookbook/tree/main/claude-agent) for detailed setup instructions, troubleshooting, and customization options.

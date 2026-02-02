@@ -31,3 +31,46 @@ Verification services, given a transaction request and this log of reasoning, ca
 
 ### Communication Infrastructure
 For a communication layer, we propose a purpose-built blockchain network on which transaction proposals from execution agents to escrow, requests from execution agents to verification services, and responses from those verification services can all be made as transactions. These messages can be encrypted between parties to maintain the property of privacy. In addition to the immutable ledger and data availability that this network provides, we also have an execution layer that can be used to build a protocol that provides crypto-economic security and fault rectification for verification services.
+
+## Execution Types
+
+The Execution Escrow framework supports three distinct execution types, each offering different levels of autonomy and oversight. The choice of execution type determines who signs transactions and who executes them on-chain.
+
+### Type 1: User-Executed (Recommended)
+
+In this model, the agent proposes a transaction and the arbiter (verification service) reviews it for validity and safety. Once the arbiter has verified the transaction, the user or agent can proceed with execution however they choose.
+
+**Flow:** Agent proposes → Arbiter verifies → User/Agent executes
+
+This approach provides a balance between automation and flexibility:
+- The agent handles the complexity of constructing valid transactions
+- The arbiter provides independent security verification
+- After verification, you have full control over how to proceed with execution
+
+This is the recommended execution type for most use cases where users want oversight before funds move.
+
+### Type 2: Agent-Executed
+
+In this model, the agent proposes and signs transactions, while the arbiter reviews and executes approved transactions on the agent's behalf. This enables fully autonomous operation without requiring user interaction for each transaction.
+
+**Flow:** Agent proposes and signs → Arbiter reviews and executes
+
+This approach is designed for autonomous agents that need to operate continuously:
+- The agent has signing authority via delegated keys (e.g., Privy server wallets)
+- The arbiter acts as a gatekeeper, only executing transactions that pass verification
+- Users configure policies and limits upfront rather than approving individual transactions
+
+Use this execution type when building agents that must operate 24/7 without user intervention.
+
+### Type 0: Direct User
+
+In this model, there is no arbiter review. The user signs and executes transactions directly through their wallet with no verification step.
+
+**Flow:** Agent proposes → User signs and executes
+
+This approach provides minimal overhead for trusted environments:
+- Fastest execution path with no arbiter latency
+- User assumes full responsibility for transaction validity
+- Suitable for development, testing, or scenarios where external verification is unnecessary
+
+Use this execution type only in trusted environments where arbiter oversight is not required.
