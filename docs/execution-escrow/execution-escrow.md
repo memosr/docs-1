@@ -5,141 +5,329 @@ slug: execution-escrow
 
 # SDK
 
-Find the Execution Escrow SDK on [GitHub](https://github.com/navalabs-dev/execution-escrow/blob/main/packages/mcp-adapter/README.md)
-
-The Execution Escrow SDK is a TypeScript framework for secure blockchain transaction processing with multi-signature escrow. The SDK provides independent arbiter verification for AI agents and applications through a pnpm workspace architecture with framework-specific adapters.
+The Execution Escrow SDK is a TypeScript framework for secure blockchain transaction processing with multi-signature escrow. The SDK provides independent arbiter verification for AI agents and applications.
 
 ## Installation
 
-### Framework-Specific Packages
-
 ```bash
-# Install specific adapter packages
-npm install @navalabs/execution-escrow-openai
-npm install @navalabs/execution-escrow-mcp
-npm install @navalabs/execution-escrow-maiarai
-
-# Or install all adapters
-npm install @navalabs/execution-escrow
-
-# Core package (installed as dependency)
-# @navalabs/execution-escrow-core
+npm install @navalabs/execution-escrow-core
+# or
+pnpm add @navalabs/execution-escrow-core
 ```
 
-### Package Architecture
+The core package provides everything needed for transaction verification and execution.
 
-The system is organized as a pnpm workspace with independent, publishable packages:
+## Key Generation
 
-**Core Packages:**
+Generate the required cryptographic keys using the CLI tool included with the adapter package.
 
-- `@navalabs/execution-escrow-core` - Main ExecutionEscrowCore class, blockchain logic, and configuration
+- **PGP Key Pair** - Required for Type 1 and Type 2 (encrypts transaction manifests for arbiter review)
+- **P-256 Key Pair** - Only required for Type 2 (AGENT_EXECUTED) where the agent signs transactions automatically
 
-**Framework Adapters:**
+### Install the Adapter
 
-- `@navalabs/execution-escrow-openai` - OpenAI integration with structured output API
-- `@navalabs/execution-escrow-mcp` - Model Context Protocol server for Claude Desktop
-- `@navalabs/execution-escrow-maiarai` - MaiarAI runtime plugin interface
+```bash
+npm install @navalabs/execution-escrow-adapter
+# or
+pnpm add @navalabs/execution-escrow-adapter
+```
 
-**Meta Package:**
+### Generate Keys
 
-- `@navalabs/execution-escrow` - Installs all adapters for backward compatibility
+Run the key generation tool directly after installation:
+
+```bash
+# pnpm
+pnpm generate-escrow-keys <walletType> <pgpPassphrase>
+
+# npm
+npx generate-escrow-keys <walletType> <pgpPassphrase>
+```
+
+### Arguments
+
+| Argument | Required | Description |
+|----------|----------|-------------|
+| `walletType` | Yes | Wallet integration: `privy` |
+| `pgpPassphrase` | Yes | Passphrase to encrypt your PGP private key |
+
+### Examples
+
+```bash
+# Generate keys for Privy wallet
+pnpm generate-escrow-keys privy "my-secure-passphrase"
+```
+
+> **Fireblocks Integration**: We support Fireblocks wallet integration. Please [contact us](mailto:support@navalabs.dev) to set up Fireblocks for your deployment.
+
+### What Gets Generated
+
+The tool generates and displays:
+
+1. **PGP Key Pair** - For encrypting transaction manifests (required for Type 1 and Type 2)
+   - Public key is needed for agent registration
+2. **P-256 Key Pair** - For agent transaction signing (required for Type 2 only)
+   - Base64-encoded for Privy (`PRIVY_EXECUTION_PRIVATE_KEY`)
+   - *Not needed for Type 1 where you sign transactions yourself*
+
+### Security Notes
+
+- Keys are displayed in terminal only (copy them securely)
+- Never commit private keys or `mcp-config.json` to version control
+- Store private keys in a secure password manager or secrets vault
+- Use environment variables for sensitive configuration in production
+- Rotate keys regularly for production deployments
 
 ## Quick Start
 
-### Core Usage
+This example demonstrates the recommended **Type 1 (USER_EXECUTED)** flow where the arbiter verifies your transaction. Once verified, you or your agent can proceed with execution however you choose.
 
 ```typescript
-import { ExecutionEscrowCore } from '@navalabs/execution-escrow-core';
 import {
-  ConfigurationService,
-  TransactionRequest,
-  AgentContext,
+  ExecutionEscrowCore,
+  Configuration,
+  getNavaInboxAddress,
 } from '@navalabs/execution-escrow-core';
 
-// Configure the escrow system using ConfigurationService
-const config = ConfigurationService.createExecutionEscrowConfig();
-const configService = new ConfigurationService(config);
-configService.validate();
+// Configuration - use environment variables in production
+const NAVA_API_KEY = process.env.NAVA_API_KEY!;
+const ESCROW_ADDRESS = process.env.ESCROW_ADDRESS as `0x${string}`;
+const RPC_URL = process.env.RPC_URL!;
+const PGP_EXECUTOR_PRIVATE_KEY = process.env.PGP_EXECUTOR_PRIVATE_KEY!;
+const PGP_EXECUTOR_PASSPHRASE = process.env.PGP_EXECUTOR_PASSPHRASE!;
+const CHAIN_ID = '11155111'; // Sepolia
 
-// Or manual configuration
-const config = {
-  privateKey: process.env.PRIVATE_KEY!,
-  pinataJWT: process.env.PINATA_JWT!,
-  pinataGateway: process.env.PINATA_GATEWAY!,
-  navaRpc: 'https://rpc.nava.network',
-  pgpExecutorPrivateKey: process.env.PGP_EXECUTOR_PRIVATE_KEY,
-  pgpExecutorPassphrase: process.env.PGP_EXECUTOR_PASSPHRASE,
-};
+async function main() {
+  // Initialize with Type 1 (USER_EXECUTED) - arbiter reviews, you sign
+  const config = Configuration.fromObject({
+    navaApiKey: NAVA_API_KEY,
+    chainId: CHAIN_ID,
+    execution: {
+      pgpExecutorPrivateKey: PGP_EXECUTOR_PRIVATE_KEY,
+      pgpExecutorPassphrase: PGP_EXECUTOR_PASSPHRASE,
+      escrowAddress: ESCROW_ADDRESS,
+      rpcUrl: RPC_URL,
+      executionType: 1, // USER_EXECUTED (recommended)
+    },
+  });
 
-// Initialize the core system
-const escrow = new ExecutionEscrowCore(config);
-await escrow.init();
+  const escrow = new ExecutionEscrowCore(config);
 
-// Process a transaction
-const transactionRequest: TransactionRequest = {
-  to: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
-  data: '0x',
-  value: '0.1', // 0.1 ETH
-};
+  // Submit transaction for arbiter verification
+  const transaction = {
+    to: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045' as `0x${string}`,
+    value: '0.001',
+    data: '0x' as `0x${string}`,
+    chainId: parseInt(CHAIN_ID, 10),
+  };
 
-const context: AgentContext = {
-  request: 'Send 0.1 ETH to my friend',
-  timestamp: Date.now(),
-  metadata: { source: 'user-request' },
-};
+  const agentContext = {
+    request: 'Transfer 0.001 ETH to test arbiter verification',
+    timestamp: Date.now(),
+    metadata: { source: 'quickstart' },
+  };
 
-const result = await escrow.proposeTransaction(transactionRequest, context);
-console.log(result);
+  const result = await escrow.requestVerification(
+    transaction,
+    agentContext,
+    ESCROW_ADDRESS
+  );
+
+  console.log('Request submitted:', result.success);
+
+  // After arbiter approval, proceed with execution as needed
+}
+
+main();
 ```
 
-## Framework Adapters
+> **Full Example**: See the [minimal-verification cookbook](https://github.com/navalabs-dev/cookbook/tree/main/minimal-verification) for a complete, runnable example with polling and status display.
 
-[MCP](./integrations/mcp-client-example.md)
+## Checking Verification Status
 
-[OpenAI](./integrations/openai-integration.md)
+When you submit a transaction for verification using `requestVerification()`, a `requestHash` is returned in the response. You can use this hash to check whether the arbiter has approved the request.
 
-[Maiar](./integrations/maiarai-integration.md)
+```typescript
+// Submit for verification
+const result = await escrow.requestVerification(
+  transaction,
+  agentContext,
+  ESCROW_ADDRESS
+);
+
+// Get the request hash from the response
+const requestHash = result.data.requestHash;
+
+// Check approval status
+const status = await escrow.checkVerificationStatus(requestHash);
+
+if (status.approved) {
+  // Proceed with execution
+}
+```
+
+## Integration Examples
+
+For framework-specific integration examples, see:
+- [MCP (Claude Desktop)](./integrations/mcp-client-example.md)
 
 ## Configuration
 
 ### Environment Variables
 
-Copy `env.example` to `.env` and configure:
-
 ```bash
-# Edit .env with your values
-cp env.example .env
-```
+# Required for all execution types
+NAVA_API_KEY=nava_live_...
+ESCROW_ADDRESS=0x...
+CHAIN_ID=11155111
 
-
-```bash
-# Blockchain Configuration
-PRIVATE_KEY=0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-
-# Pinata Configuration (for IPFS)
-PINATA_JWT=your-pinata-jwt-token
-PINATA_GATEWAY=your-pinata-gateway-url
-
-# Nava Network Configuration
-NAVA_RPC=https://rpc.nava.network
-
-# PGP Configuration
+# Required for Type 1 and Type 2 (arbiter-reviewed flows)
 PGP_EXECUTOR_PRIVATE_KEY=-----BEGIN PGP PRIVATE KEY BLOCK-----\n...\n-----END PGP PRIVATE KEY BLOCK-----
-PGP_EXECUTOR_PASSPHRASE=your-pgp-passphrase
+PGP_EXECUTOR_PASSPHRASE=your-passphrase
+RPC_URL=https://eth-sepolia.g.alchemy.com/v2/your-key
 
-# API Keys
-OPENAI_API_KEY=sk-your-openai-api-key
-
-# Nava API Configuration
-NAVA_BASE_URL=https://internal.navalabs.dev/api
-NAVA_API_KEY=your-nava-api-key
-
-# Verification Services IDs (Optional, space separated ID for requested verification services, defaults to 0)
-# VERIFICATION_SERVICES=
-
-# Debug Configuration (optional)
-MCP_LOG_LEVEL=2
+# Optional (SDK provides defaults)
+# NAVA_BASE_URL=https://api.nava.dev
+# NAVA_INBOX_ADDRESS=0x...  (derived from CHAIN_ID)
 ```
+
+## Execution Types
+
+The Execution Escrow SDK supports three distinct execution types. The `executionType` field determines which workflow is used and which configuration fields are required.
+
+### Choosing an Execution Type
+
+| Type | Who Signs? | Who Executes? | Best For |
+|------|------------|---------------|----------|
+| **Type 1: USER_EXECUTED** | User | User | Interactive apps where users want control over final execution |
+| **Type 2: AGENT_EXECUTED** | Agent | Arbiter | Autonomous agents that need to operate without user intervention |
+| **Type 0: DIRECT_USER** | User | User | Trusted environments with no oversight needed |
+
+**Type 1 (Recommended)** is best for most use cases:
+- Arbiter verifies the transaction before you proceed
+- User or agent maintains control over final execution
+- Flexibility to execute however you choose after verification
+
+**Type 2** is for fully autonomous agents:
+- Agent signs transactions automatically
+- Arbiter reviews AND executes approved transactions
+- Requires Privy wallet credentials
+- Use when building agents that must operate 24/7 without user interaction
+
+### Type 1: USER_EXECUTED (Recommended)
+
+Arbiter reviews and verifies transactions, but the user executes them through their own wallet after approval.
+
+**Use Case:** Balance between user control and oversight. Arbiter can block malicious transactions while user maintains execution control.
+
+**Required Configuration:**
+- `executionType: 1`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+- `pgpExecutorPrivateKey` - For encrypting transaction manifests
+- `pgpExecutorPassphrase` - For PGP key decryption
+
+**Example:**
+```typescript
+const config = Configuration.fromObject({
+  navaApiKey: NAVA_API_KEY,
+  chainId: '11155111',
+  execution: {
+    executionType: 1,
+    escrowAddress: '0x...',
+    pgpExecutorPrivateKey: '-----BEGIN PGP PRIVATE KEY BLOCK-----\n...',
+    pgpExecutorPassphrase: 'your_passphrase',
+    rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/...',
+  },
+});
+```
+
+### Type 2: AGENT_EXECUTED
+
+Arbiter reviews and verifies transactions, and the agent automatically executes approved transactions.
+
+**Use Case:** Fully automated agents that can operate autonomously after arbiter approval.
+
+**Required Configuration:**
+- `executionType: 2`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+- `pgpExecutorPrivateKey` - For encrypting transaction manifests
+- `pgpExecutorPassphrase` - For PGP key decryption
+- `rpcUrl` - For blockchain interaction
+- **Privy wallet credentials**: `privyWalletId` + `privyExecutionPrivateKey`
+
+**Example:**
+```typescript
+const config = Configuration.fromObject({
+  navaApiKey: NAVA_API_KEY,
+  chainId: '11155111',
+  execution: {
+    executionType: 2,
+    escrowAddress: '0x...',
+    pgpExecutorPrivateKey: '-----BEGIN PGP PRIVATE KEY BLOCK-----\n...',
+    pgpExecutorPassphrase: 'your_passphrase',
+    rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/...',
+    walletProvider: 'privy',
+    privy: {
+      walletId: 'did:privy:...',
+      executionPrivateKey: 'MIGHAgEAMBMG...',
+    },
+  },
+});
+```
+
+> **Fireblocks Integration**: We support Fireblocks wallet integration for Type 2 execution. Please [contact us](mailto:support@navalabs.dev) to set up Fireblocks for your deployment.
+
+### Type 0: DIRECT_USER
+
+User signs and executes transactions directly through their own wallet. No arbiter review or verification process.
+
+**Use Case:** Minimal overhead for trusted environments where users want direct control without oversight.
+
+**Required Configuration:**
+- `executionType: 0`
+- `escrowAddress`
+- `chainId`
+- `navaApiKey`
+
+**Example:**
+```typescript
+const config = Configuration.fromObject({
+  navaApiKey: NAVA_API_KEY,
+  chainId: '11155111',
+  execution: {
+    executionType: 0,
+    escrowAddress: '0x...',
+    rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/...',
+  },
+});
+```
+
+### Configuration Requirements Table
+
+| Field | Type 1 | Type 2 | Type 0 |
+|-------|--------|--------|--------|
+| `executionType` | ✓ | ✓ | ✓ |
+| `escrowAddress` | ✓ | ✓ | ✓ |
+| `chainId` | ✓ | ✓ | ✓ |
+| `navaApiKey` | ✓ | ✓ | ✓ |
+| `pgpExecutorPrivateKey` | ✓ | ✓ | |
+| `pgpExecutorPassphrase` | ✓ | ✓ | |
+| `rpcUrl` | ✓ | ✓ | |
+| Wallet credentials | | ✓ | |
+
+### SDK Defaults (Optional Fields)
+
+The following fields have SDK-provided defaults and can be omitted unless you need to override them:
+
+- `navaBaseUrl` - Defaults to `https://api.nava.dev`
+- `navaInboxAddress` - Defaults to official Nava Inbox contract address (derived from chainId)
+- `pgpArbiterPublicKey` - Defaults to official arbiter public key
+- `walletProvider` - Defaults to `'privy'`
+- `privyAppId` - Defaults to Nava Privy application ID
 
 ## API Reference
 
@@ -151,56 +339,36 @@ The main class that handles the escrow logic.
 
 ```typescript
 class ExecutionEscrowCore {
-  constructor(config: ExecutionEscrowConfig);
-  async init(): Promise<void>;
-  async proposeTransaction(
-    request: TransactionRequest,
-    context: AgentContext
+  constructor(config: Configuration);
+  async requestVerification(
+    transaction: TransactionRequest,
+    context: AgentContext,
+    escrowAddress: `0x${string}`
   ): Promise<ExecutionResult>;
-  async shutdown(): Promise<void>;
-}
-```
-
-#### `TransactionGenerator`
-
-Handles AI-powered transaction generation.
-
-```typescript
-class TransactionGenerator {
-  constructor(aiProvider: AIProvider);
-  async generateTransaction(context: AgentContext): Promise<TransactionRequest>;
+  async checkRequestStatus(
+    requestHash: `0x${string}`,
+    navaInbox: `0x${string}`
+  ): Promise<RequestStatus>;
+  async getApprovalStatus(
+    requestHash: `0x${string}`
+  ): Promise<ApprovalStatus>;
 }
 ```
 
 ### Types
 
 ```typescript
-interface ExecutionEscrowConfig {
-  rpcUrl: string;
-  privateKey: string;
-  escrowAddress: string;
-  signerAddress: string;
-  chainId: string;
-  pinataJWT: string;
-  pinataGateway: string;
-  navaRpc: string;
-  navaInbox: string;
-  arbiterAddress: string;
-  pgpArbiterPublicKey?: string;
-  pgpExecutorPrivateKey?: string;
-  pgpExecutorPassphrase?: string;
-}
-
 interface TransactionRequest {
-  to: string;
-  data: string;
+  to: `0x${string}`;
+  data: `0x${string}`;
   value: string;
+  chainId: number;
 }
 
 interface AgentContext {
   request: string;
   timestamp: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 interface ExecutionResult {
@@ -208,56 +376,11 @@ interface ExecutionResult {
   data: {
     userMessage?: string;
     nextSteps?: string;
-    arbiterProcess?: string;
-    trackingInfo?: {
-      ipfsCid: string;
-      navaTransactionHash: string;
-      safeApprovalTransactionHash: string;
-      safeRejectionTransactionHash: string;
-    };
+    transactionHash?: string;
     error?: string;
   };
 }
 ```
-
-## Security Considerations
-
-### Key Generation
-
-The system requires cryptographic keys for secure operation. Use the built-in key generation tool:
-
-```bash
-# Generate P-256 keys for Privy signing
-pnpm generate-keys p256
-
-# Generate PGP keys for encryption
-pnpm generate-keys pgp
-
-# Generate both key types
-pnpm generate-keys both
-
-# Specify output directory
-pnpm generate-keys p256 ./my-keys
-```
-
-**Important for Privy Integration:**
-When generating P-256 keys, the tool will display a base64-encoded private key without PEM headers. This is the correct format for `privyExecutionPrivateKey`:
-
-```javascript
-// Correct format (base64 without headers)
-export const privyExecutionPrivateKey = `MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg...`;
-
-// Incorrect format (with PEM headers) - DO NOT USE
-export const privyExecutionPrivateKey = `-----BEGIN PRIVATE KEY-----
-MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg...
------END PRIVATE KEY-----`;
-```
-
-The key generation script will:
-1. Generate keys in the appropriate format
-2. Save them to files with timestamps
-3. Display the base64 private key for easy copying
-4. Provide clear instructions for integration
 
 ## Development
 
@@ -276,9 +399,6 @@ pnpm build
 # Build all packages
 pnpm build
 
-# Build with TypeScript project references
-npx tsc --build
-
 # Development with watch mode
 pnpm dev
 
@@ -287,32 +407,4 @@ pnpm test
 
 # Lint all packages
 pnpm lint
-
-# Clean build outputs
-pnpm clean
-```
-
-### Testing Examples
-
-```bash
-# Test MCP adapter
-pnpm example:mcp
-
-# Test OpenAI adapter
-pnpm example:openai
-
-# Test MaiarAI adapter
-pnpm example:maiarai
-```
-
-### Package Publishing
-
-```bash
-# Publish all packages
-pnpm publish:all
-
-# Version bump
-pnpm version:patch
-pnpm version:minor
-pnpm version:major
 ```
