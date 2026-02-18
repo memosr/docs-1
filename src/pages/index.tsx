@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import TerminalDemo from '@site/src/components/TerminalDemo';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
@@ -34,31 +35,7 @@ function HomepageHeader() {
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <div className={styles.heroCard}>
-              <div className={styles.cardHeader}>
-                <div className={styles.cardDots}>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <span className={styles.cardTitle}> </span>
-              </div>
-              <div className={styles.cardContent}>
-                <div className={styles.codeBlock}>
-                  <div className={styles.terminalLine}>
-                    <span className={styles.prompt}>{'>'}</span>
-                    <span className={styles.command}>npm install @navalabs/execution-escrow</span>
-                  </div>
-                  <div className={styles.terminalLine}>
-                    <span className={styles.success}>✅ Installed! Happy Building {':)'}</span>
-                  </div>
-                  <div className={styles.terminalLine}>
-                    <span className={styles.prompt}>{'>'}</span>
-                    <span className={styles.cursor}>_</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <TerminalDemo />
           </div>
         </div>
       </div>
