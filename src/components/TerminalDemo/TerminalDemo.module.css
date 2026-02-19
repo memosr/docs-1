@@ -1,0 +1,310 @@
+/**
+ * TerminalDemo — Two stacked terminals with animated CLI flow.
+ * Top: npm install.  Bottom: agent interaction loop.
+ * Matches existing heroCard palette (dark shell, #f35bdb accent).
+ */
+
+/* ── outer wrapper ─────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 520px;
+  margin: 0 auto;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas,
+    'Courier New', monospace;
+}
+
+/* ── shared terminal chrome ────────────────────────────────── */
+.terminal {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='light'] .terminal {
+  border-color: #e0e0e0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.terminalHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: #1f1f1f;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+[data-theme='light'] .terminalHeader {
+  background: #f3f4f6;
+  border-bottom-color: #e5e7eb;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dots span:nth-child(1) { background: #ef4444; }
+.dots span:nth-child(2) { background: #f59e0b; }
+.dots span:nth-child(3) { background: #10b981; }
+
+.headerTitle {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #888;
+  letter-spacing: 0.02em;
+}
+
+[data-theme='light'] .headerTitle {
+  color: #6b7280;
+}
+
+.body {
+  background: #0d0d0d;
+  padding: 1rem 1.15rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  overflow: hidden;
+}
+
+[data-theme='light'] .body {
+  background: #ffffff;
+}
+
+/* Fixed heights to prevent layout shift — sized to max content of each terminal */
+.bodyInstall {
+  composes: body;
+  /* 5 lines max: line-height 1.65 * 0.82rem ≈ 1.353rem per line, + badge/padding */
+  height: 7.5rem;
+}
+
+.bodyAgent {
+  composes: body;
+  /* 12 lines max + badge */
+  height: 19rem;
+}
+
+/* ── line styles ───────────────────────────────────────────── */
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 1.65em;
+}
+
+.prompt {
+  color: #16a34a;
+  font-weight: 600;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+[data-theme='light'] .prompt {
+  color: #198754;
+}
+
+.text {
+  color: #e4e4e7;
+}
+
+[data-theme='light'] .text {
+  color: #1f2937;
+}
+
+.dim {
+  color: #6b7280;
+}
+
+[data-theme='light'] .dim {
+  color: #9ca3af;
+}
+
+.accent {
+  color: #f35bdb;
+  font-weight: 500;
+}
+
+.success {
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.warn {
+  color: #eab308;
+}
+
+/* ── agent header (claude-code style) ─────────────────────── */
+.agentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1a1a2e;
+  border: 1px solid #2a2a3e;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+[data-theme='light'] .agentBadge {
+  background: #f5f3ff;
+  border-color: #e0daf7;
+  color: #7c3aed;
+}
+
+.agentIcon {
+  font-size: 0.9rem;
+}
+
+/* ── spinner / pending animation ──────────────────────────── */
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #6b7280;
+}
+
+.spinnerDots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.spinnerDots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6b7280;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.spinnerDots span:nth-child(2) { animation-delay: 0.15s; }
+.spinnerDots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── blinking cursor ──────────────────────────────────────── */
+/* Both the block cursor and the typing caret share this single keyframe
+   so they stay in phase (CSS animations run on a shared document timeline). */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  background: #22c55e;
+  border-radius: 1px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+[data-theme='light'] .cursor {
+  background: #198754;
+}
+
+/* ── check / cross icons ──────────────────────────────────── */
+.check {
+  color: #22c55e;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.progressBar {
+  height: 3px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  margin: 0.35rem 0;
+  overflow: hidden;
+}
+
+[data-theme='light'] .progressBar {
+  background: #e5e7eb;
+}
+
+.progressFill {
+  height: 100%;
+  background: #f35bdb;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* ── indented sub-lines ───────────────────────────────────── */
+.indented {
+  padding-left: 1.25rem;
+}
+
+/* ── divider between loop sections ────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid #1f1f1f;
+  margin: 0.5rem 0;
+}
+
+[data-theme='light'] .divider {
+  border-top-color: #f0f0f0;
+}
+
+/* ── typing animation for user prompt ─────────────────────── */
+/* Uses the same shared blink keyframe as .cursor so they stay in sync. */
+.typingText {
+  display: inline;
+  position: relative;
+  padding-right: 3px;
+}
+
+.typingText::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  background: #22c55e;
+  border-radius: 1px;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+.typingText.done::after {
+  display: none;
+}
+
+[data-theme='light'] .typingText::after {
+  background: #198754;
+}
+
+/* ── responsive ───────────────────────────────────────────── */
+@media screen and (max-width: 768px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .body {
+    font-size: 0.72rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .bodyInstall {
+    height: 6rem;
+  }
+
+  .bodyAgent {
+    height: 17rem;
+  }
+}
