@@ -131,12 +131,12 @@ const config: Config = {
           items: [
             {
               label: 'X',
-              href: 'https://x.com/navalabs/template',
+              href: 'https://x.com/naaborgs',
               target: '_self', // Remove target _blank to prevent external link styling
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/navalabs/template',
+              href: 'https://github.com/navalabs-dev',
               target: '_self', // Remove target _blank to prevent external link styling
             }
           ],

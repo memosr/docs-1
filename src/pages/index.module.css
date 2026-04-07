@@ -1,7 +1,6 @@
 /**
- * Professional Homepage Styles
- * Clean white/black design with pink accent buttons
- * Updated to use Cambon font for visual appeal
+ * Homepage Styles — Nava Brand System
+ * Dark-first, Muoto typography, brand red accent
  */
 
 /* Hero Section */
@@ -53,57 +52,57 @@
 
 .heroTitle {
   margin-bottom: 1.5rem;
-  line-height: 1.1;
-  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
+  line-height: 1;
+  font-family: 'Muoto', sans-serif;
 }
 
 .titleMain {
   display: block;
   font-size: 4.25rem;
-  font-weight: 330; /* Reduced weight for better balance */
+  font-weight: 700;
   margin-bottom: 0.25rem;
   color: var(--ifm-font-color-base);
   letter-spacing: -0.03em;
   line-height: 1.0;
-  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
+  font-family: 'Muoto', sans-serif;
 }
 
 .titleSub {
   display: block;
   font-size: 4.25rem;
-  font-weight: 400; /* Same weight as main title */
-  color: var(--ifm-font-color-base); /* Same color as main title */
+  font-weight: 700;
+  color: var(--ifm-font-color-base);
   margin-bottom: 0;
   letter-spacing: -0.03em;
   line-height: 1.0;
-  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
+  font-family: 'Muoto', sans-serif;
 }
 
 .heroSubtitle {
   font-size: 1.125rem;
-  font-weight: 420;
+  font-weight: 400;
   color: var(--ifm-font-color-secondary);
   margin-bottom: 2.5rem;
-  line-height: 1.5;
-  letter-spacing: -0.005em;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
   margin-top: 1.5rem;
-  font-family: 'Apercu Pro', sans-serif; /* Changed to Cambon */
+  font-family: 'Muoto', sans-serif;
   max-width: 550px;
 }
 
 .heroDescription {
   margin-bottom: 2.5rem;
-  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
+  font-family: 'Muoto', sans-serif;
 }
 
 .heroDescription p {
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--ifm-font-color-secondary);
   margin: 0;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.01em;
   font-weight: 400;
-  font-family: 'Cambon', sans-serif; /* Explicit Cambon */
+  font-family: 'Muoto', sans-serif;
 }
 
 .heroButtons {
@@ -113,37 +112,36 @@
   justify-content: flex-start;
   margin-top: 2rem;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
 }
 
+/* CTA Button — pill shape with brand gradient */
 .ctaButton {
-  padding: 0.8rem 1.25rem 0.8rem 1.4rem;
-  font-size: 1.05rem;
-  font-weight: 600;
+  padding: 0.8rem 1.5rem 0.8rem 1.75rem;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  background: var(--navalabs-accent) !important;
+  background: linear-gradient(to bottom, #FE0600, rgba(255, 26, 26, 0.24)) !important;
   border: none !important;
-  color: black !important;
+  color: white !important;
   position: relative;
   overflow: hidden;
-  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
-  box-shadow: 0 8px 24px rgba(243, 91, 219, 0.22);
-  font-family: 'Apercu Pro', sans-serif !important;
-  background-image: none !important;
-  display: inline-flex;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(254, 6, 0, 0.22);
+  font-family: 'Muoto', sans-serif !important;
+  background-image: none;
+  display: inline-flex !important;
   align-items: center;
   gap: 0.5rem;
-  border-radius: var(--navalabs-border-radius-lg);
-}
-
-.buttonArrow {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  flex-shrink: 0;
-}
-
-.ctaButton:hover .buttonArrow {
-  transform: translateX(4px);
+  border-radius: 999px;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 1 !important;
+  user-select: none;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .ctaButton::before {
@@ -162,44 +160,41 @@
 }
 
 .ctaButton:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(243, 91, 219, 0.28);
-  background: var(--navalabs-accent-hover) !important;
-  color: black !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(254, 6, 0, 0.35);
+  background: linear-gradient(to bottom, #FF302B, rgba(255, 26, 26, 0.66)) !important;
+  color: white !important;
+  text-decoration: none !important;
 }
 
-/* Dark mode button styling */
-[data-theme='dark'] .ctaButton {
-  background: var(--navalabs-accent) !important;
-  color: white !important; /* White text for dark mode */
+.ctaButton:active {
+  transform: translateY(0px);
+  transition: transform 0.1s;
 }
 
-[data-theme='dark'] .ctaButton:hover {
-  background: var(--navalabs-accent-hover) !important;
-  color: white !important; /* Keep white text on hover in dark mode */
+.buttonArrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
-/* Light mode button styling */
-[data-theme='light'] .ctaButton {
-  background: var(--navalabs-accent) !important;
-  color: black !important; /* Black text for light mode */
-}
-
-[data-theme='light'] .ctaButton:hover {
-  background: var(--navalabs-accent-hover) !important;
-  color: black !important; /* Keep black text on hover in light mode */
+.ctaButton:hover .buttonArrow {
+  transform: translateX(4px);
 }
 
 .secondaryButton {
   padding: 1rem 2rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   background: transparent;
   border: 2px solid var(--ifm-color-emphasis-300);
   color: var(--ifm-font-color-base);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-family: 'Cambon', sans-serif; /* Changed to Cambon */
+  font-family: 'Muoto', sans-serif;
+  border-radius: 999px;
 }
 
 .secondaryButton:hover {
@@ -219,15 +214,15 @@
 }
 
 .heroCard {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 12px;
+  background: #191919;
+  border: 1px solid #292929;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 1px 6px 0px rgba(0, 0, 0, 0.21), 0px 1px 1px 0px rgba(219, 137, 137, 0.46) inset;
   width: 100%;
   max-width: 520px;
   animation: none;
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-family: 'Muoto Mono', monospace;
   transform-style: flat;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -237,15 +232,18 @@
   50% { transform: translateY(-20px); }
 }
 
-.heroCard:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,0.16); }
+.heroCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 1px 6px 0px rgba(0, 0, 0, 0.21), 0px 1px 1px 0px rgba(219, 137, 137, 0.46) inset, 0 14px 36px rgba(0,0,0,0.16);
+}
 
 .cardHeader {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 1rem;
-  border-bottom: 1px solid #2e2e2e;
-  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-bottom: 1px solid #292929;
+  background: linear-gradient(180deg, rgba(169, 169, 169, 0.2) 0%, rgba(41, 41, 41, 0.2) 100%);
 }
 
 .cardDots {
@@ -260,39 +258,31 @@
   background: var(--ifm-color-emphasis-400);
 }
 
-.cardDots span:first-child {
-  background: #ef4444;
-}
-
-.cardDots span:nth-child(2) {
-  background: #f59e0b;
-}
-
-.cardDots span:last-child {
-  background: #10b981;
-}
+.cardDots span:first-child { background: #FE0600; }
+.cardDots span:nth-child(2) { background: #F5A623; }
+.cardDots span:last-child { background: #34D399; }
 
 .cardTitle {
   font-size: 0.9rem;
-  font-weight: 600;
-  color: #e5e7eb;
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: 'Muoto Mono', monospace;
 }
 
 .cardContent {
   padding: 1.25rem 1.25rem 1.5rem;
-  background: #1a1a1a;
+  background: #191919;
 }
 
 .codeBlock {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-family: 'Muoto Mono', monospace;
   font-size: 0.9rem;
   line-height: 1.5;
   font-variant-ligatures: none;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.1em;
 }
 
 .terminalLine {
@@ -302,20 +292,10 @@
   min-height: 1.2em;
 }
 
-.prompt { color: #16a34a; font-weight: 600; font-size: 0.9rem; }
-
-.command {
-  color: var(--ifm-font-color-base);
-  font-weight: 500;
-}
-
+.prompt { color: #34D399; font-weight: 700; font-size: 0.9rem; }
+.command { color: var(--ifm-font-color-base); font-weight: 500; }
 .output { color: var(--ifm-font-color-secondary); font-size: 0.88rem; padding-left: 1rem; }
-
-.cursor {
-  color: #10b981;
-  font-weight: 600;
-  animation: blink 1s infinite;
-}
+.cursor { color: #34D399; font-weight: 700; animation: blink 1s infinite; }
 
 @keyframes blink {
   0%, 50% { opacity: 1; }
@@ -343,61 +323,43 @@
   font-weight: 500;
 }
 
-.success { color: #16a34a; font-weight: 500; }
+.success { color: #34D399; font-weight: 500; }
 
-/* Dark mode specific styles */
+/* Dark mode */
 [data-theme='dark'] .heroBanner {
   background: var(--ifm-background-color);
 }
 
-[data-theme='dark'] .titleMain {
-  color: var(--ifm-font-color-base);
-}
-
 [data-theme='dark'] .heroCard {
-  background: #1a1a1a;
-  border-color: #333;
+  background: #191919;
+  border-color: #292929;
 }
 
-[data-theme='dark'] .cardHeader { background: #1f2937; border-bottom-color: #2a2f3a; }
+[data-theme='dark'] .cardHeader {
+  background: linear-gradient(180deg, rgba(169, 169, 169, 0.2) 0%, rgba(41, 41, 41, 0.2) 100%);
+  border-bottom-color: #292929;
+}
 
-/* Light mode specific styles */
+/* Light mode */
 [data-theme='light'] .heroBanner {
   background: #ffffff;
 }
 
-[data-theme='light'] .titleMain {
-  color: #000000;
-  font-weight: 400; /* Consistent weight */
+[data-theme='light'] .heroCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.08);
 }
 
-[data-theme='light'] .titleSub {
-  color: #000000; /* Same color as main title */
+[data-theme='light'] .cardHeader {
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-[data-theme='light'] .heroSubtitle {
-  color: #6b7280;
-}
-
-[data-theme='light'] .heroDescription p {
-  color: #6b7280;
-}
-
-[data-theme='light'] .heroCard { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 18px 48px rgba(0,0,0,0.08); }
-
-[data-theme='light'] .cardHeader { background: #f3f4f6; border-bottom: 1px solid #e5e7eb; }
-
-[data-theme='light'] .cardTitle {
-  color: #495057;
-}
-
-[data-theme='light'] .comment {
-  color: #6c757d;
-}
-
-[data-theme='light'] .code {
-  color: #d63384;
-}
+[data-theme='light'] .cardTitle { color: #495057; }
+[data-theme='light'] .comment { color: #6c757d; }
+[data-theme='light'] .code { color: #FE0600; }
 
 [data-theme='light'] .secondaryButton {
   border-color: #e2e8f0;
@@ -406,99 +368,67 @@
 
 [data-theme='light'] .secondaryButton:hover {
   background: #f8fafc;
-  border-color: #ec4899;
+  border-color: #FE0600;
   color: #000000;
 }
 
-/* Light mode terminal content */
+/* Light mode terminal */
 [data-theme='light'] .cardContent { background: #ffffff; }
+[data-theme='light'] .prompt { color: #198754; }
+[data-theme='light'] .command { color: #212529; }
+[data-theme='light'] .output { color: #6c757d; }
+[data-theme='light'] .cursor { color: #198754; }
 
-[data-theme='light'] .prompt {
-  color: #198754;
+/* Ensure pointer events work */
+.heroText,
+.heroContent,
+.heroBanner {
+  pointer-events: auto !important;
 }
 
-[data-theme='light'] .command {
-  color: #212529;
-}
-
-[data-theme='light'] .output {
-  color: #6c757d;
-}
-
-[data-theme='light'] .cursor {
-  color: #198754;
-}
-
-/* Responsive Design */
+/* Responsive */
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 6rem 0;
     min-height: 70vh;
   }
-  
+
   .heroContent {
     grid-template-columns: 1fr;
     gap: 3rem;
     text-align: center;
   }
-  
+
   .heroText {
     margin: 0 auto;
     text-align: center;
   }
 
-  .titleMain {
-    font-size: 3.5rem;
-  }
-  
-  .titleSub {
-    font-size: 3.5rem;
-  }
-  
-  .heroSubtitle {
-    font-size: 1.25rem;
-  }
-  
-  .heroDescription p {
-    font-size: 1rem;
-  }
-  
-  .heroButtons {
-    justify-content: center;
-  }
+  .titleMain { font-size: 3.5rem; }
+  .titleSub { font-size: 3.5rem; }
+  .heroSubtitle { font-size: 1.25rem; }
+  .heroDescription p { font-size: 1rem; }
+  .heroButtons { justify-content: center; }
 }
 
 @media screen and (max-width: 768px) {
-  .heroBanner {
-    padding: 4rem 0;
-  }
-  
-  .titleMain {
-    font-size: 2.75rem;
-  }
-  
-  .titleSub {
-    font-size: 2.75rem;
-  }
-  
-  .heroSubtitle {
-    font-size: 1.125rem;
-  }
-  
+  .heroBanner { padding: 4rem 0; }
+  .titleMain { font-size: 2.75rem; }
+  .titleSub { font-size: 2.75rem; }
+  .heroSubtitle { font-size: 1.125rem; }
+
   .heroButtons {
     flex-direction: column;
     gap: 1rem;
   }
-  
+
   .ctaButton,
   .secondaryButton {
     width: 100%;
     max-width: 300px;
   }
-  
-  .heroCard {
-    max-width: 100%;
-  }
+
+  .heroCard { max-width: 100%; }
 }
 
 /* Animations */
@@ -525,116 +455,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Add this to your index.module.css file to fix button clickability */
-
-/* Force button clickability */
-.ctaButton {
-  padding: 1rem 1.5rem 1rem 2rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
-  background: #f35bdb !important;
-  border: none !important;
-  color: black !important;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px 0 rgba(243, 91, 219, 0.39);
-  font-family: 'Apercu Pro', sans-serif !important;
-  background-image: none !important;
-  display: inline-flex !important;
-  align-items: center;
-  gap: 0.5rem;
-  
-  /* Force clickability */
-  pointer-events: auto !important;
-  cursor: pointer !important;
-  z-index: 1 !important;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  
-  /* Ensure it's not disabled */
-  opacity: 1 !important;
-  visibility: visible !important;
-  
-  /* Remove any conflicting styles */
-  text-decoration: none !important;
-}
-
-.ctaButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px 0 rgba(243, 91, 219, 0.5);
-  background: #e844c7 !important;
-  color: black !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
-  text-decoration: none !important;
-}
-
-.ctaButton:active {
-  transform: translateY(0px);
-  transition: transform 0.1s;
-}
-
-/* Ensure button container doesn't interfere */
-.heroButtons {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-/* Ensure no parent elements block pointer events */
-.heroText,
-.heroContent,
-.heroBanner {
-  pointer-events: auto !important;
-}
-
-/* Make sure the button arrow doesn't interfere */
-.buttonArrow {
-  width: 22px;
-  height: 22px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  flex-shrink: 0;
-  pointer-events: none; /* Arrow shouldn't capture clicks */
-}
-
-.ctaButton:hover .buttonArrow {
-  transform: translateX(4px);
-}
-
-/* Dark mode overrides */
-[data-theme='dark'] .ctaButton {
-  background: #f35bdb !important;
-  color: white !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
-}
-
-[data-theme='dark'] .ctaButton:hover {
-  background: #f35bdb !important;
-  color: white !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
-}
-
-/* Light mode overrides */
-[data-theme='light'] .ctaButton {
-  background: #f35bdb !important;
-  color: black !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
-}
-
-[data-theme='light'] .ctaButton:hover {
-  background: #f35bdb !important;
-  color: black !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
 }
