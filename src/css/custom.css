@@ -1,253 +1,80 @@
 /**
- * Navalabs Custom Styling - Modern White/Black Theme
- * Clean, minimal design with pink accent buttons and custom fonts
+ * Navalabs Custom Styling - Nava Brand System
+ * Dark-first design with Muoto typography and brand red accent
  */
 
-/* Custom Font Loading - Apercu Pro & Cambon */
-/* Apercu Pro Font Family */
+/* Muoto Font Family */
 @font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_regular_pro.otf') format('opentype');
+  font-family: 'Muoto';
+  src: url('/fonts/muoto/Muoto-Regular.woff2') format('woff2'),
+       url('/fonts/muoto/Muoto-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_regular_italic_pro.otf') format('opentype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_medium_pro.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_medium_italic_pro.otf') format('opentype');
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_bold_pro.otf') format('opentype');
+  font-family: 'Muoto';
+  src: url('/fonts/muoto/Muoto-Bold.woff2') format('woff2'),
+       url('/fonts/muoto/Muoto-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
+/* Muoto Mono Font Family */
 @font-face {
-  font-family: 'Apercu Pro';
-  src: url('/fonts/apercu-pro/apercu_bold_italic_pro.otf') format('opentype');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* Cambon Font Family - Complete Weight Range */
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-ExtraLight.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-ExtraLight.woff') format('woff'),
-       url('/fonts/cambon/Cambon-ExtraLight.ttf') format('truetype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-ExtraLightItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-ExtraLightItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-ExtraLightItalic.ttf') format('truetype');
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Light.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Light.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-LightItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-LightItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-LightItalic.ttf') format('truetype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Regular.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Regular.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Regular.ttf') format('truetype');
+  font-family: 'Muoto Mono';
+  src: url('/fonts/muoto/MuotoMono-Regular.woff2') format('woff2'),
+       url('/fonts/muoto/MuotoMono-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Italic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Italic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Italic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Medium.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Medium.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-MediumItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-MediumItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-MediumItalic.ttf') format('truetype');
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-SemiBold.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-SemiBold.woff') format('woff'),
-       url('/fonts/cambon/Cambon-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-SemiBoldItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-SemiBoldItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-SemiBoldItalic.ttf') format('truetype');
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Bold.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Bold.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Bold.ttf') format('truetype');
+  font-family: 'Muoto Mono';
+  src: url('/fonts/muoto/MuotoMono-Bold.woff2') format('woff2'),
+       url('/fonts/muoto/MuotoMono-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-BoldItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-BoldItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-BoldItalic.ttf') format('truetype');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-ExtraBold.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-ExtraBold.woff') format('woff'),
-       url('/fonts/cambon/Cambon-ExtraBold.ttf') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-ExtraBoldItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-ExtraBoldItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-ExtraBoldItalic.ttf') format('truetype');
-  font-weight: 800;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-Black.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-Black.woff') format('woff'),
-       url('/fonts/cambon/Cambon-Black.ttf') format('truetype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cambon';
-  src: url('/fonts/cambon/Cambon-BlackItalic.woff2') format('woff2'),
-       url('/fonts/cambon/Cambon-BlackItalic.woff') format('woff'),
-       url('/fonts/cambon/Cambon-BlackItalic.ttf') format('truetype');
-  font-weight: 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* Modern minimalist color palette */
+/* Nava brand color palette */
 :root {
-  /* Primary accent scale (uniform across light/dark) */
-  --ifm-color-primary: #f35bdb;
-  --ifm-color-primary-dark: #e844c7;
-  --ifm-color-primary-darker: #dc2db3;
-  --ifm-color-primary-darkest: #b8239f;
-  --ifm-color-primary-light: #f56ee0;
-  --ifm-color-primary-lighter: #f782e5;
-  --ifm-color-primary-lightest: #fcebf8;
+  /* Primary accent — Nava Red */
+  --ifm-color-primary: #FE0600;
+  --ifm-color-primary-dark: #ED0600;
+  --ifm-color-primary-darker: #DF0500;
+  --ifm-color-primary-darkest: #CF0500;
+  --ifm-color-primary-light: #FF302B;
+  --ifm-color-primary-lighter: #FF6B6B;
+  --ifm-color-primary-lightest: #FFCDD2;
 
   /* Navalabs accent aliases */
   --navalabs-accent: var(--ifm-color-primary);
-  --navalabs-accent-hover: var(--ifm-color-primary-dark);
+  --navalabs-accent-hover: var(--ifm-color-primary-light);
   --navalabs-accent-strong: var(--ifm-color-primary-darker);
-  --navalabs-gradient-primary: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
-  --navalabs-gradient-secondary: linear-gradient(135deg, var(--ifm-color-primary-light) 0%, var(--ifm-color-primary) 100%);
+  --navalabs-gradient-primary: linear-gradient(to bottom, #FE0600, rgba(255, 26, 26, 0.24));
+  --navalabs-gradient-secondary: linear-gradient(to bottom, rgba(30, 30, 30, 0.16), rgba(30, 30, 30, 0.77));
 
-  /* Light mode - Clean white background */
+  /* Light mode */
   --ifm-background-color: #ffffff;
   --ifm-background-surface-color: #f8fafc;
   --navalabs-hero-bg: #ffffff;
-  
+
   /* Text colors for light mode */
   --ifm-font-color-base: #000000;
   --ifm-font-color-secondary: #6b7280;
-  
-  /* Typography - Custom Apercu Pro & Cambon fonts */
-  --ifm-font-family-base: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-  --ifm-font-family-monospace: 'Cambon', 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(243, 91, 219, 0.1);
 
-  /* Typography scale optimized for Apercu Pro */
+  /* Typography — Muoto */
+  --ifm-font-family-base: 'Muoto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --ifm-font-family-monospace: 'Muoto Mono', 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(254, 6, 0, 0.1);
+
+  /* Typography scale */
   --ifm-h1-font-size: 3.5rem;
   --ifm-h2-font-size: 2.5rem;
   --ifm-h3-font-size: 1.875rem;
@@ -255,44 +82,44 @@
   --ifm-h5-font-size: 1.25rem;
   --ifm-h6-font-size: 1.125rem;
 
-  /* Clean shadows */
+  /* Shadows */
   --navalabs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --navalabs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --navalabs-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --navalabs-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  
-  /* Border radius */
-  --ifm-border-radius: 8px;
-  --navalabs-border-radius-lg: 12px;
-  --navalabs-border-radius-xl: 16px;
+
+  /* Border radius — brand tokens */
+  --ifm-border-radius: 12px;
+  --navalabs-border-radius-lg: 16px;
+  --navalabs-border-radius-xl: 44px;
+  --navalabs-border-radius-pill: 999px;
 }
 
-  /* Dark mode - keep same accent scale for consistency */
+/* Dark mode */
 [data-theme='dark'] {
-  --ifm-color-primary: #f35bdb;
-  --ifm-color-primary-dark: #e844c7;
-  --ifm-color-primary-darker: #dc2db3;
-  --ifm-color-primary-darkest: #b8239f;
-  --ifm-color-primary-light: #f56ee0;
-  --ifm-color-primary-lighter: #f782e5;
-  --ifm-color-primary-lightest: #fcebf8;
+  --ifm-color-primary: #FE0600;
+  --ifm-color-primary-dark: #ED0600;
+  --ifm-color-primary-darker: #DF0500;
+  --ifm-color-primary-darkest: #CF0500;
+  --ifm-color-primary-light: #FF302B;
+  --ifm-color-primary-lighter: #FF6B6B;
+  --ifm-color-primary-lightest: #FFCDD2;
 
   --navalabs-accent: var(--ifm-color-primary);
-  --navalabs-accent-hover: var(--ifm-color-primary-dark);
+  --navalabs-accent-hover: var(--ifm-color-primary-light);
   --navalabs-accent-strong: var(--ifm-color-primary-darker);
-  --navalabs-gradient-primary: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
-  --navalabs-gradient-secondary: linear-gradient(135deg, var(--ifm-color-primary-light) 0%, var(--ifm-color-primary) 100%);
-  
+  --navalabs-gradient-primary: linear-gradient(to bottom, #FE0600, rgba(255, 26, 26, 0.24));
+  --navalabs-gradient-secondary: linear-gradient(to bottom, rgba(30, 30, 30, 0.16), rgba(30, 30, 30, 0.77));
+
   --ifm-background-color: #000000;
-  --ifm-background-surface-color: #111111;
+  --ifm-background-surface-color: #191919;
   --navalabs-hero-bg: #000000;
-  
-  /* Force all text to be white in dark mode */
-  --ifm-font-color-base: #ffffff !important;
-  --ifm-font-color-secondary: #ffffff !important;
-  
-  --docusaurus-highlighted-code-line-bg: rgba(243, 91, 219, 0.2);
-  
+
+  --ifm-font-color-base: #ffffff;
+  --ifm-font-color-secondary: rgba(255, 255, 255, 0.65);
+
+  --docusaurus-highlighted-code-line-bg: rgba(254, 6, 0, 0.2);
+
   /* Dark mode shadows */
   --navalabs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --navalabs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
@@ -300,29 +127,29 @@
   --navalabs-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
 }
 
-/* Light mode specific styling - Ensure f35bdb is used consistently */
+/* Light mode explicit */
 [data-theme='light'] {
-  --ifm-color-primary: #f35bdb;
-  --ifm-color-primary-dark: #e844c7;
-  --ifm-color-primary-darker: #dc2db3;
-  --ifm-color-primary-darkest: #b8239f;
-  --ifm-color-primary-light: #f56ee0;
-  --ifm-color-primary-lighter: #f782e5;
-  --ifm-color-primary-lightest: #fcebf8;
-  
+  --ifm-color-primary: #FE0600;
+  --ifm-color-primary-dark: #ED0600;
+  --ifm-color-primary-darker: #DF0500;
+  --ifm-color-primary-darkest: #CF0500;
+  --ifm-color-primary-light: #FF302B;
+  --ifm-color-primary-lighter: #FF6B6B;
+  --ifm-color-primary-lightest: #FFCDD2;
+
   --ifm-background-color: #ffffff;
   --ifm-background-surface-color: #f8fafc;
   --navalabs-hero-bg: #ffffff;
-  
+
   --ifm-font-color-base: #000000;
   --ifm-font-color-secondary: #6b7280;
-  
-  --docusaurus-highlighted-code-line-bg: rgba(243, 91, 219, 0.1);
+
+  --docusaurus-highlighted-code-line-bg: rgba(254, 6, 0, 0.1);
 }
 
-/* Typography improvements with custom fonts */
+/* Typography */
 html {
-  font-family: 'Apercu Pro', sans-serif;
+  font-family: 'Muoto', sans-serif;
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -330,34 +157,38 @@ html {
 }
 
 body {
-  font-family: 'Apercu Pro', sans-serif;
+  font-family: 'Muoto', sans-serif;
   font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
 }
 
-/* Headings with Apercu Pro */
+/* Headings */
 h1, h2, h3, h4, h5, h6,
 .hero__title,
 .aboutTitle,
 .sectionTitle,
 .featureTitle,
 .memberName {
-  font-family: 'Apercu Pro', sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: 'Muoto', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-/* Code elements - Use standard monospace for readability */
+h1, .hero__title { letter-spacing: -0.03em; }
+h2 { letter-spacing: -0.02em; }
+h3 { letter-spacing: -0.01em; }
+
+/* Code elements — Muoto Mono */
 code,
 pre,
 .prism-code,
 .markdown code,
 .codeBlock {
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+  font-family: 'Muoto Mono', 'SF Mono', Monaco, Consolas, monospace !important;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 0.1em;
 }
 
 /* Hero section */
@@ -382,16 +213,17 @@ pre,
   color: var(--ifm-font-color-secondary);
 }
 
-/* Button styling - Consolidated and updated with f35bdb */
+/* Buttons — pill shape with brand gradient */
 .button {
-  border-radius: var(--navalabs-border-radius-lg);
-  font-weight: 600;
-  letter-spacing: 0.025em;
+  border-radius: var(--navalabs-border-radius-pill);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--navalabs-shadow-md);
   border: none;
   padding: 0.5rem 1rem;
-  font-family: 'Apercu Pro', sans-serif !important;
+  font-family: 'Muoto', sans-serif !important;
+  font-size: 15px;
 }
 
 .button:hover {
@@ -399,41 +231,40 @@ pre,
   box-shadow: var(--navalabs-shadow-lg);
 }
 
-/* Primary and secondary buttons - Light mode with f35bdb */
+/* Primary and secondary buttons */
 .button--primary,
 .button--secondary {
-  background: var(--navalabs-accent) !important;
-  color: black !important;
+  background: var(--navalabs-gradient-primary) !important;
+  color: white !important;
   border: none !important;
-  background-image: none !important;
+  background-image: none;
 }
 
 .button--primary:hover,
 .button--secondary:hover {
-  background: var(--navalabs-accent-hover) !important;
-  color: black !important;
+  background: linear-gradient(to bottom, #FF302B, rgba(255, 26, 26, 0.66)) !important;
+  color: white !important;
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(243, 91, 219, 0.4);
+  box-shadow: 0 8px 25px rgba(254, 6, 0, 0.4);
 }
 
 /* Dark mode button colors */
 [data-theme='dark'] .button--primary,
 [data-theme='dark'] .button--secondary {
-  background: var(--navalabs-accent) !important;
-  color: black !important;
+  background: var(--navalabs-gradient-primary) !important;
+  color: white !important;
 }
 
 [data-theme='dark'] .button--primary:hover,
 [data-theme='dark'] .button--secondary:hover {
-  background: var(--navalabs-accent-hover) !important;
-  color: black !important;
-  box-shadow: 0 8px 25px rgba(243, 91, 219, 0.4);
+  background: linear-gradient(to bottom, #FF302B, rgba(255, 26, 26, 0.66)) !important;
+  color: white !important;
+  box-shadow: 0 8px 25px rgba(254, 6, 0, 0.4);
 }
 
-/* Leave generic button sizing neutral; CTA is styled locally */
 .button--lg { padding: 0.6rem 1.2rem; font-size: 1rem; }
 
-/* Enhanced cards and containers */
+/* Cards */
 .card {
   border-radius: var(--navalabs-border-radius-lg);
   box-shadow: var(--navalabs-shadow-md);
@@ -447,10 +278,10 @@ pre,
   transform: translateY(-4px);
 }
 
-/* Navigation enhancements */
+/* Navigation */
 .navbar {
   box-shadow: var(--navalabs-shadow-sm);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(30px);
   background: var(--ifm-background-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
   padding: 0 4px;
@@ -490,16 +321,55 @@ pre,
 }
 
 .navbar__brand {
-  font-weight: 500;
+  font-weight: 700;
   font-size: 1.5rem;
   color: var(--ifm-font-color-base);
   letter-spacing: -0.02em;
-  font-family: 'Apercu Pro', sans-serif;
+  font-family: 'Muoto', sans-serif;
   display: flex;
   align-items: center;
   height: 70px;
   margin-left: 20px;
   margin-right: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  transform: translateX(0) translateY(0);
+  pointer-events: auto !important;
+  z-index: 1000;
+}
+
+.navbar__brand:hover {
+  text-decoration: none;
+  transform: translateX(0) translateY(0);
+}
+
+.navbar__brand:hover,
+.navbar__brand:focus,
+.navbar__brand:active {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  outline: none;
+  transform: translateX(0) translateY(0) !important;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+.navbar__brand * {
+  transition: filter 0.3s ease, color 0.3s ease;
+}
+
+.navbar__brand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
 }
 
 .navbar__logo img {
@@ -507,17 +377,56 @@ pre,
   width: auto;
   max-width: 120px;
   margin-right: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  transform: translateX(0) translateY(0);
 }
 
-/* Make logo white in dark mode */
+.navbar__logo {
+  position: relative;
+  display: inline-block;
+}
+
+.navbar__logo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FE0600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  mask: url('/img/nava-lockup.svg') no-repeat center center;
+  mask-size: contain;
+  -webkit-mask: url('/img/nava-lockup.svg') no-repeat center center;
+  -webkit-mask-size: contain;
+}
+
+.navbar__brand:hover .navbar__logo::after {
+  opacity: 1;
+}
+
+.navbar__brand:hover .navbar__logo img {
+  opacity: 0;
+  transform: translateX(0) translateY(0);
+}
+
+/* Light mode - invert white SVG to black */
+[data-theme='light'] .navbar__logo img {
+  filter: invert(1);
+}
+
+/* Dark mode - logo is already white, no filter needed */
 [data-theme='dark'] .navbar__logo img {
-  filter: invert(1) brightness(1);
+  filter: none;
 }
 
 .navbar__link {
   color: var(--ifm-font-color-base);
-  font-weight: 410 !important;
-  font-family: 'Apercu Pro', sans-serif;
+  font-weight: 500 !important;
+  font-family: 'Muoto', sans-serif;
   padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
@@ -534,10 +443,6 @@ pre,
 .navbar__link:hover {
   color: var(--navalabs-accent);
   text-decoration: none;
-}
-
-.navbar__link {
-  position: relative;
 }
 
 .navbar__link::after {
@@ -597,7 +502,7 @@ pre,
 .navbar__search-input:focus {
   width: 200px !important;
   height: auto !important;
-  border-radius: 20px !important;
+  border-radius: var(--navalabs-border-radius-pill) !important;
   color: var(--ifm-font-color-base) !important;
   text-indent: 0 !important;
   padding: 8px 16px !important;
@@ -610,7 +515,7 @@ pre,
   display: block !important;
 }
 
-/* Theme toggle button styling - Extra spacing override */
+/* Theme toggle */
 [data-theme='light'] .navbar__items--right .toggle {
   filter: brightness(0);
 }
@@ -619,7 +524,6 @@ pre,
   filter: none;
 }
 
-/* Force spacing between navbar items */
 .navbar__items--right > * {
   margin-left: 32px !important;
 }
@@ -628,7 +532,7 @@ pre,
   margin-left: 0 !important;
 }
 
-/* Sidebar enhancements with f35bdb accent */
+/* Sidebar */
 .menu__link {
   border-radius: var(--ifm-border-radius);
   transition: all 0.2s ease;
@@ -643,17 +547,16 @@ pre,
 }
 
 .menu__link--active:not(.menu__link--sublist) {
-  background: #f35bdb !important;
+  background: #FE0600 !important;
   color: white !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
 }
 
 .menu__link--active:hover:not(.menu__link--sublist) {
-  background: #e844c7 !important;
+  background: #ED0600 !important;
   color: white !important;
 }
 
-/* Ensure chapter headers are never affected by active styles */
 .menu__link--sublist {
   color: var(--ifm-font-color-base) !important;
   background: transparent !important;
@@ -667,12 +570,16 @@ pre,
   color: var(--ifm-font-color-base) !important;
 }
 
-/* Footer styling with f35bdb accent */
+/* Footer */
 .footer {
   background: var(--ifm-background-color);
   border-top: 1px solid var(--ifm-color-emphasis-200);
   color: var(--ifm-font-color-base);
   padding: 3rem 0 2.25rem 0;
+}
+
+[data-theme='dark'] .footer {
+  background: #191919;
 }
 
 .footer__links {
@@ -688,11 +595,12 @@ pre,
 
 .footer__title {
   color: var(--ifm-font-color-base) !important;
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: 700;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   margin-bottom: 1rem;
+  font-family: 'Muoto Mono', monospace;
 }
 
 .footer__link-item {
@@ -720,7 +628,7 @@ pre,
 
 /* Code blocks */
 .prism-code {
-  border-radius: 4px;
+  border-radius: var(--ifm-border-radius);
   box-shadow: var(--navalabs-shadow-md);
   border: 1px solid var(--ifm-color-emphasis-200);
 }
@@ -728,15 +636,19 @@ pre,
 .markdown code {
   background: var(--ifm-background-surface-color);
   border: 0.25px solid var(--ifm-color-emphasis-200) !important;
-  border-radius: 2px;
+  border-radius: 4px;
   padding: 0.4rem 0.6rem;
   font-size: 0.9rem;
-  color: #e844c7;
+  color: #ED0600;
   font-weight: 400;
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+  font-family: 'Muoto Mono', monospace !important;
 }
 
-/* Pagination Navigation - Always show two separate buttons */
+[data-theme='dark'] .markdown code {
+  color: #FF6B6B;
+}
+
+/* Pagination */
 .pagination-nav {
   margin: 2rem 0 !important;
   display: grid !important;
@@ -745,30 +657,26 @@ pre,
   width: 100% !important;
 }
 
-/* When only one button exists, it should still only take half width */
 .pagination-nav__item {
   width: 100% !important;
   max-width: none !important;
 }
 
-/* Previous button - always on the left */
 .pagination-nav__item--prev {
   grid-column: 1 !important;
   justify-self: start !important;
 }
 
-/* Next button - always on the right */
 .pagination-nav__item--next {
   grid-column: 2 !important;
   justify-self: end !important;
 }
 
-/* Target the exact pagination nav item classes */
 a.pagination-nav__link.pagination-nav__link--prev,
 a.pagination-nav__link.pagination-nav__link--next,
 .pagination-nav__link {
   border: 1px solid #d1d5db !important;
-  border-radius: 4px !important;
+  border-radius: var(--ifm-border-radius) !important;
   background: var(--ifm-background-color) !important;
   transition: all 0.2s ease !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
@@ -786,7 +694,7 @@ a.pagination-nav__link.pagination-nav__link--prev:hover,
 a.pagination-nav__link.pagination-nav__link--next:hover,
 .pagination-nav__link:hover {
   border-color: var(--navalabs-accent) !important;
-  box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
+  box-shadow: 0 2px 4px rgba(254, 6, 0, 0.15) !important;
   transform: translateY(-1px) !important;
   text-decoration: none !important;
   color: var(--ifm-font-color-base) !important;
@@ -796,7 +704,7 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
   font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: 0.5px !important;
-  margin-bottom: 5px !important; 
+  margin-bottom: 5px !important;
   line-height: 1 !important;
   display: block !important;
 }
@@ -810,22 +718,20 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
   display: block !important;
 }
 
-/* Previous button alignment */
 .pagination-nav .pagination-nav__item--prev .pagination-nav__link {
   text-align: left !important;
 }
 
-/* Next button alignment */
 .pagination-nav .pagination-nav__item--next .pagination-nav__link {
   text-align: right !important;
 }
 
-/* Dark mode - Target exact classes */
+/* Dark mode pagination */
 [data-theme='dark'] a.pagination-nav__link.pagination-nav__link--prev,
 [data-theme='dark'] a.pagination-nav__link.pagination-nav__link--next,
 [data-theme='dark'] .pagination-nav__link {
   background: var(--ifm-background-surface-color) !important;
-  border: 1px solid #374151 !important;
+  border: 1px solid #292929 !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
 }
 
@@ -833,180 +739,44 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
 [data-theme='dark'] a.pagination-nav__link.pagination-nav__link--next:hover,
 [data-theme='dark'] .pagination-nav__link:hover {
   border-color: var(--navalabs-accent) !important;
-  box-shadow: 0 2px 4px rgba(243, 91, 219, 0.15) !important;
+  box-shadow: 0 2px 4px rgba(254, 6, 0, 0.15) !important;
 }
 
-/* Responsive design */
+/* Responsive */
 @media screen and (max-width: 768px) {
   .pagination-nav {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
-  
+
   .pagination-nav__item--prev {
     grid-column: 1 !important;
     grid-row: 1 !important;
   }
-  
+
   .pagination-nav__item--next {
     grid-column: 1 !important;
     grid-row: 2 !important;
   }
-  
+
   .pagination-nav .pagination-nav__link {
     padding: 14px 18px !important;
     min-height: 55px !important;
   }
-  
+
   .pagination-nav .pagination-nav__label {
     font-size: 14px !important;
   }
-  
+
   .pagination-nav .pagination-nav__sublabel {
     font-size: 10px !important;
   }
 }
 
-/* Clickable Logo Styling - Add this to your custom.css */
-
-/* Make the navbar brand/logo clickable with color change */
-.navbar__brand {
-  font-weight: 500;
-  font-size: 1.5rem;
-  color: var(--ifm-font-color-base);
-  letter-spacing: -0.02em;
-  font-family: 'Apercu Pro', sans-serif;
-  display: flex;
-  align-items: center;
-  height: 70px;
-  margin-left: 20px;
-  margin-right: 0.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  
-  /* Ensure it stays in place */
-  transform: translateX(0) translateY(0);
-}
-
-.navbar__brand:hover {
-  text-decoration: none;
-  /* Keep position stable - no movement */
-  transform: translateX(0) translateY(0);
-}
-
-/* Alternative approach using background-color for exact color match */
-.navbar__logo {
-  position: relative;
-  display: inline-block;
-}
-
-.navbar__logo::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #f35bdb;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  
-  /* Use the logo as a mask */
-  mask: url('/img/navalabs-logo-new.svg') no-repeat center center;
-  mask-size: contain;
-  -webkit-mask: url('/img/navalabs-logo-new.svg') no-repeat center center;
-  -webkit-mask-size: contain;
-}
-
-.navbar__brand:hover .navbar__logo::after {
-  opacity: 1;
-}
-
-.navbar__brand:hover .navbar__logo img {
-  opacity: 0;
-  transform: translateX(0) translateY(0); /* Ensure no movement */
-}
-
-/* Logo image styling with hover effect */
-.navbar__logo img {
-  height: 24px !important;
-  width: auto;
-  max-width: 120px;
-  margin-right: 0;
-  transition: opacity 0.3s ease;
-  cursor: pointer;
-  
-  /* Ensure no movement on hover */
-  transform: translateX(0) translateY(0);
-}
-
-/* Light mode - Logo is black by default */
-[data-theme='light'] .navbar__logo img {
-  filter: brightness(0); /* Make it black by default */
-}
-
-/* Dark mode - Logo is white by default */
-[data-theme='dark'] .navbar__logo img {
-  filter: invert(1) brightness(1); /* Keep it white by default */
-}
-
-/* Ensure the logo link is properly clickable */
-.navbar__brand {
-  pointer-events: auto !important;
-  z-index: 1000;
-}
-
-/* Remove any conflicting hover effects */
-.navbar__brand:hover,
-.navbar__brand:focus,
-.navbar__brand:active {
-  color: var(--ifm-font-color-base);
-  text-decoration: none;
-  outline: none;
-  
-  /* Absolutely no movement */
-  transform: translateX(0) translateY(0) !important;
-  position: relative;
-  top: 0;
-  left: 0;
-}
-
-/* Ensure smooth transitions but no movement */
-.navbar__brand * {
-  transition: filter 0.3s ease, color 0.3s ease;
-}
-
-/* Alternative approach using CSS variables for the exact color */
-:root {
-  --logo-hover-filter: invert(37%) sepia(92%) saturate(1234%) hue-rotate(295deg) brightness(96%) contrast(96%);
-}
-
-/* If you want to make the entire navbar brand area more obviously clickable */
-.navbar__brand::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: transparent;
-  cursor: pointer;
-  z-index: 1;
-}
-
-/* Blog polish */
+/* Blog */
 .blog-list-page, .blog-post-page {
   --blog-title-color: var(--ifm-font-color-base);
   --blog-meta-color: var(--ifm-font-color-secondary);
-  --ifm-color-primary: #000000;
-  --ifm-color-primary-dark: #000000;
-  --ifm-color-primary-darker: #000000;
-  --ifm-color-primary-darkest: #000000;
-  --ifm-color-primary-light: #000000;
-  --ifm-color-primary-lighter: #000000;
-  --ifm-color-primary-lightest: #000000;
 }
 
 .blog-list-page .hero, .blog-post-page .hero {
@@ -1017,28 +787,9 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
   margin-top: 3rem !important;
 }
 
-/* Force blog titles to be black */
-.blog-list-page h1,
-.blog-list-page .blog-list-page__title,
-.blog-post-page h1,
-.blog-post-page .blog-post-page__title,
-.blog-list-page .hero__title,
-.blog-post-page .hero__title,
-.blog-list-page .hero h1,
-.blog-post-page .hero h1,
-.blog-list-page .blog-list-page__header h1,
-.blog-post-page .blog-post-page__header h1,
-.blog-list-page .markdown h1,
-.blog-post-page .markdown h1,
-.blog-list-page article h1,
-.blog-post-page article h1 {
-  color: #000000 !important;
-}
-
 .blog-post-page .markdown h1 {
   font-size: 2.25rem;
   letter-spacing: -0.02em;
-  color: #000000 !important;
 }
 
 .blog-post-page .markdown h2 {
@@ -1068,27 +819,4 @@ a.pagination-nav__link.pagination-nav__link--next:hover,
 
 .blog-post-page .pagination-nav {
   margin-top: 2.5rem !important;
-}
-
-/* Additional aggressive blog title color override */
-.blog-list-page *,
-.blog-post-page * {
-  color: inherit;
-}
-
-.blog-list-page h1,
-.blog-post-page h1,
-.blog-list-page .hero__title,
-.blog-post-page .hero__title {
-  color: #000000 !important;
-}
-
-/* Override any primary color usage in blog titles */
-.blog-list-page [style*="color: #f35bdb"],
-.blog-post-page [style*="color: #f35bdb"],
-.blog-list-page [style*="color: rgb(243, 91, 219)"],
-.blog-post-page [style*="color: rgb(243, 91, 219)"],
-.blog-list-page [style*="color: var(--ifm-color-primary)"],
-.blog-post-page [style*="color: var(--ifm-color-primary)"] {
-  color: #000000 !important;
 }

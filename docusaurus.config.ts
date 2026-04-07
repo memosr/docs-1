@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Navalabs Docs',
   tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
-  favicon: 'img/navalabs-logo.png', // Using the uploaded PNG logo as favicon
+  favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -87,9 +87,9 @@ const config: Config = {
 
   themeConfig: {
     // Replace with your project's social card
-    image: 'img/navalabs-logo-new.svg', // Updated social card image
+    image: 'img/nava-logomark.svg',
     colorMode: {
-      defaultMode: 'light', // Changed from 'dark' to 'light'
+      defaultMode: 'dark',
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
@@ -97,7 +97,7 @@ const config: Config = {
       title: '', // Removed title to hide "Navalabs" text
       logo: {
         alt: 'Navalabs Logo',
-        src: 'img/navalabs-logo-new.svg', // Updated to use new SVG logo
+        src: 'img/nava-lockup.svg',
       },
       items: [
         {
