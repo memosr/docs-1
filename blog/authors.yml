@@ -1,9 +1,0 @@
-nava:
-  name: Nava Labs
-  title: Engineering
-  url: https://navalabs.ai
-  image_url: /img/nava-logomark.svg
-  page: true
-  socials:
-    x: naaborgs
-    github: navalabs-dev
