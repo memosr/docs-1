@@ -1,6 +1,7 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import navaDarkTheme from './src/theme/prism-nava-dark';
+import navaLightTheme from './src/theme/prism-nava-light';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -61,7 +62,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/G0LDrP/Navalabs-Docs',
+            'https://github.com/navalabs-dev/nava-docs/edit/main',
         },
         blog: {
           showReadingTime: true,
@@ -72,7 +73,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/G0LDrP/Navalabs-Docs',
+            'https://github.com/navalabs-dev/nava-docs/edit/main',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -145,8 +146,8 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} Navalabs`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: navaLightTheme,
+      darkTheme: navaDarkTheme,
     },
   } satisfies Preset.ThemeConfig,
 };
