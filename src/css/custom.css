@@ -83,13 +83,13 @@
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(254, 6, 0, 0.1);
 
-  /* Typography scale */
-  --ifm-h1-font-size: 3.5rem;
-  --ifm-h2-font-size: 2.5rem;
-  --ifm-h3-font-size: 1.875rem;
-  --ifm-h4-font-size: 1.5rem;
-  --ifm-h5-font-size: 1.25rem;
-  --ifm-h6-font-size: 1.125rem;
+  /* Typography scale — tuned for docs readability */
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-h2-font-size: 1.75rem;
+  --ifm-h3-font-size: 1.375rem;
+  --ifm-h4-font-size: 1.125rem;
+  --ifm-h5-font-size: 1rem;
+  --ifm-h6-font-size: 0.875rem;
 
   /* Border radius — brand radii */
   --ifm-border-radius: 12px;
@@ -140,31 +140,65 @@
 
 /* ── Typography ───────────────────────────────────────────── */
 
-html {
-  font-family: 'Muoto', sans-serif;
-  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+html,
+body,
+button,
+input,
+select,
+textarea,
+.navbar,
+.menu,
+.footer,
+.markdown,
+.pagination-nav,
+.breadcrumbs,
+.table-of-contents,
+article,
+.theme-doc-sidebar-container {
+  font-family: 'Muoto', sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: 'Muoto', sans-serif;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.6;
   letter-spacing: 0.01em;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Muoto', sans-serif;
+  font-family: 'Muoto', sans-serif !important;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 h1 { letter-spacing: -0.03em; }
-h2 { letter-spacing: -0.02em; }
-h3 { letter-spacing: -0.01em; }
+h2 { letter-spacing: -0.02em; margin-top: 2.5rem; }
+h3 { letter-spacing: -0.01em; margin-top: 2rem; }
+
+/* Ensure Muoto cascades into all Docusaurus components */
+.menu__link,
+.menu__caret,
+.menu__list-item-collapsible,
+.navbar__link,
+.navbar__brand,
+.breadcrumbs__link,
+.pagination-nav__label,
+.pagination-nav__sublabel,
+.footer__link-item,
+.footer__title,
+.footer__copyright,
+.theme-edit-this-page,
+.markdown p,
+.markdown li,
+.markdown td,
+.markdown th,
+.markdown blockquote,
+.table-of-contents__link {
+  font-family: 'Muoto', sans-serif !important;
+}
 
 /* Code elements — Muoto Mono */
 code,
@@ -456,14 +490,14 @@ pre,
 }
 
 .menu__link--active:not(.menu__link--sublist) {
-  background: #FE0600 !important;
-  color: white !important;
+  background: rgba(254, 6, 0, 0.12) !important;
+  color: #FE0600 !important;
   font-weight: 700 !important;
 }
 
 .menu__link--active:hover:not(.menu__link--sublist) {
-  background: #ED0600 !important;
-  color: white !important;
+  background: rgba(254, 6, 0, 0.18) !important;
+  color: #FE0600 !important;
 }
 
 .menu__link--sublist {
@@ -483,24 +517,33 @@ pre,
 
 .footer {
   background: var(--ifm-background-color);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid #292929;
   color: var(--ifm-font-color-base);
-  padding: 3rem 0 2.25rem 0;
+  padding: 2.5rem 2rem 2rem;
 }
 
 [data-theme='dark'] .footer {
-  background: #191919;
+  background: #0d0d0d;
+}
+
+[data-theme='light'] .footer {
+  border-top-color: #e2e8f0;
+}
+
+.footer .container {
+  max-width: 800px !important;
 }
 
 .footer__links {
+  display: flex !important;
   justify-content: center !important;
-  gap: 4rem;
-  margin-bottom: 2.5rem;
+  gap: 6rem;
+  margin-bottom: 2rem;
 }
 
 .footer__col {
-  text-align: center !important;
-  min-width: 120px;
+  text-align: left !important;
+  min-width: 100px;
 }
 
 .footer__title {
@@ -509,13 +552,13 @@ pre,
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-  font-family: 'Muoto Mono', monospace;
+  margin-bottom: 0.75rem;
+  font-family: 'Muoto Mono', monospace !important;
 }
 
 .footer__link-item {
   color: var(--ifm-font-color-secondary) !important;
-  font-size: 0.875rem;
+  font-size: 13px;
   font-weight: 400;
   text-decoration: none;
 }
@@ -524,14 +567,25 @@ pre,
   color: var(--nava-accent) !important;
 }
 
+/* Hide external link icons in footer */
+.footer__link-item svg {
+  display: none !important;
+}
+
 .footer__copyright {
   color: var(--ifm-font-color-secondary) !important;
-  font-size: 0.8rem;
+  font-size: 11px;
   font-weight: 400;
   text-align: center;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-  padding-top: 1.5rem;
+  border-top: 1px solid #292929;
+  padding-top: 1.25rem;
   margin-top: 0;
+  font-family: 'Muoto Mono', monospace !important;
+  letter-spacing: 0.05em;
+}
+
+[data-theme='light'] .footer__copyright {
+  border-top-color: #e2e8f0;
 }
 
 /* ── Code blocks ──────────────────────────────────────────── */
@@ -582,13 +636,12 @@ pre,
   justify-self: end !important;
 }
 
-/* Pagination links — glassmorphic card style */
+/* Pagination links — subtle outlined style */
 .pagination-nav__link {
-  background: var(--nava-card-gradient) !important;
-  backdrop-filter: var(--nava-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.04) !important;
-  border-radius: var(--nava-radius-card) !important;
-  box-shadow: var(--nava-shadow-card) !important;
+  background: transparent !important;
+  border: 1px solid #292929 !important;
+  border-radius: var(--nava-radius-card-sm) !important;
+  box-shadow: none !important;
   padding: 20px 24px !important;
   display: block !important;
   text-decoration: none !important;
@@ -598,21 +651,17 @@ pre,
 }
 
 .pagination-nav__link:hover {
-  box-shadow: var(--nava-shadow-hover) !important;
   border-color: var(--nava-accent) !important;
   text-decoration: none !important;
   color: var(--ifm-font-color-base) !important;
 }
 
 [data-theme='light'] .pagination-nav__link {
-  background: var(--ifm-background-color) !important;
   border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme='light'] .pagination-nav__link:hover {
   border-color: var(--nava-accent) !important;
-  box-shadow: 0 2px 4px rgba(254, 6, 0, 0.15) !important;
 }
 
 .pagination-nav .pagination-nav__sublabel {
@@ -671,4 +720,97 @@ pre,
   .pagination-nav .pagination-nav__sublabel {
     font-size: 10px !important;
   }
+}
+
+/* ── Breadcrumbs — plain text, not red pills ──────────────── */
+
+.breadcrumbs__link {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--ifm-font-color-secondary) !important;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: transparent !important;
+  color: var(--ifm-font-color-base) !important;
+  font-weight: 500;
+}
+
+/* ── Table of contents — muted heading ────────────────────── */
+
+.table-of-contents__title,
+.tocCollapsibleButton_TO0P {
+  color: var(--ifm-font-color-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  font-family: 'Muoto Mono', monospace !important;
+}
+
+.table-of-contents__link {
+  color: var(--ifm-font-color-secondary) !important;
+  font-size: 13px;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--ifm-font-color-base) !important;
+}
+
+/* ── Edit this page link — subtle utility style ───────────── */
+
+.theme-edit-this-page {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  font-family: 'Muoto Mono', monospace !important;
+  color: var(--ifm-font-color-secondary) !important;
+}
+
+.theme-edit-this-page:hover {
+  color: var(--ifm-font-color-base) !important;
+}
+
+/* ── Responsive — mobile ──────────────────────────────────── */
+
+@media screen and (max-width: 996px) {
+  .footer__links {
+    flex-direction: column !important;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .footer__col {
+    text-align: center !important;
+  }
+
+  /* Navbar adjustments */
+  .navbar__brand {
+    margin-left: 12px;
+    margin-right: 1rem;
+  }
+
+  .navbar__logo img {
+    height: 28px !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .footer {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .footer__links {
+    gap: 1.5rem;
+  }
+
+  /* Tighter heading scale on mobile */
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.375rem !important; margin-top: 2rem; }
+  h3 { font-size: 1.125rem !important; margin-top: 1.5rem; }
 }
