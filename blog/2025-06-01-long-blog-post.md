@@ -1,22 +1,18 @@
 ---
-slug: template-blog-post
-title: Welcome to Navalabs Blog
-authors: Template
-tags: [Template]
+slug: welcome
+title: Welcome to Nava Docs
+authors: nava
+tags: [product]
 ---
 
-This is a template blog post for Navalabs. You can edit this file to create your first blog post.
+Welcome to the Nava documentation site. This is where we publish technical guides, SDK references, and engineering updates for the Nava platform.
+
 <!-- truncate -->
 
-## Getting Started
+## What you'll find here
 
-When you're ready to write your first blog post, you can:
+- **Execution Escrow** — Our framework for securing financial transactions made by AI agents
+- **Orion Agents** — Verification services that validate agent actions before execution
+- **Nava Chain** — Our EVM-compatible network purpose-built for secure agent communication
 
-1. Edit this file (`blog/2019-05-29-long-blog-post.md`)
-2. Change the date in the filename to today's date
-3. Update the title, content, and metadata
-4. Add your author information in `blog/authors.yml`
-
-## About Navalabs
-
-Write about your AI agents, DeFi innovations, or technical insights here.
+Head to the [documentation](/docs) to get started.

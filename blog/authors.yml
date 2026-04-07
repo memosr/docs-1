@@ -1,10 +1,9 @@
-Template:
-  name: Template Author
-  title: Template Position
-  url: https://your-website.com
-  image_url: /img/navalabs-author.png
+nava:
+  name: Nava Labs
+  title: Engineering
+  url: https://navalabs.ai
+  image_url: /img/nava-logomark.svg
   page: true
   socials:
-    x: your-twitter-handle
-    linkedin: your-linkedin-username
-    github: your-github-username-
+    x: naaborgs
+    github: navalabs-dev

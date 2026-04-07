@@ -1,4 +1,14 @@
-Template:
-  label: Template
-  permalink: /template
-  description: Template tag description
+engineering:
+  label: Engineering
+  permalink: /engineering
+  description: Technical deep-dives and engineering updates
+
+product:
+  label: Product
+  permalink: /product
+  description: Product updates and feature announcements
+
+research:
+  label: Research
+  permalink: /research
+  description: Research papers and findings

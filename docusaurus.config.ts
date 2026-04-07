@@ -6,7 +6,7 @@ import navaLightTheme from './src/theme/prism-nava-light';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Navalabs Docs',
+  title: 'Nava Docs',
   tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
   favicon: 'img/favicon.ico',
 
@@ -23,8 +23,8 @@ const config: Config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'Navalabs', // Usually your GitHub org/user name.
-  projectName: 'Docs', // Usually your repo name.
+  organizationName: 'navalabs-dev',
+  projectName: 'nava-docs',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -95,9 +95,9 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: '', // Removed title to hide "Navalabs" text
+      title: '',
       logo: {
-        alt: 'Navalabs Logo',
+        alt: 'Nava Logo',
         src: 'img/nava-lockup.svg',
       },
       items: [
@@ -143,7 +143,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Navalabs`,
+      copyright: `Copyright © ${new Date().getFullYear()} Nava Labs`,
     },
     prism: {
       theme: navaLightTheme,
