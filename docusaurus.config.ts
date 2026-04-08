@@ -1,36 +1,26 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+import navaDarkTheme from './src/theme/prism-nava-dark';
+import navaLightTheme from './src/theme/prism-nava-light';
 
 const config: Config = {
-  title: 'Navalabs Docs',
+  title: 'Nava Docs',
   tagline: 'AI-Powered DeFi Agents for Secure Blockchain Transactions',
-  favicon: 'img/navalabs-logo.png', // Using the uploaded PNG logo as favicon
+  favicon: 'img/favicon.ico',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
 
-  // Set the production url of your site here
   url: 'https://navalabs.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'Navalabs', // Usually your GitHub org/user name.
-  projectName: 'Docs', // Usually your repo name.
+  organizationName: 'navalabs-dev',
+  projectName: 'nava-docs',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -42,11 +32,10 @@ const config: Config = {
       {
         hashed: true,
         language: ["en"],
-        indexBlog: true,
+        indexBlog: false,
         indexDocs: true,
         indexPages: false,
         docsRouteBasePath: '/docs',
-        blogRouteBasePath: '/blog',
         searchBarShortcutHint: false,
       },
     ],
@@ -58,26 +47,10 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/G0LDrP/Navalabs-Docs',
+          editUrl: 'https://github.com/navalabs-dev/nava-docs/edit/main',
+          routeBasePath: '/', // Docs as homepage
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/G0LDrP/Navalabs-Docs',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false, // Disabled
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -86,18 +59,17 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/navalabs-logo-new.svg', // Updated social card image
+    image: 'img/nava-logomark.svg',
     colorMode: {
-      defaultMode: 'light', // Changed from 'dark' to 'light'
+      defaultMode: 'dark',
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
     navbar: {
-      title: '', // Removed title to hide "Navalabs" text
+      title: '',
       logo: {
-        alt: 'Navalabs Logo',
-        src: 'img/navalabs-logo-new.svg', // Updated to use new SVG logo
+        alt: 'Nava Logo',
+        src: 'img/nava-lockup.svg',
       },
       items: [
         {
@@ -106,8 +78,6 @@ const config: Config = {
           position: 'left',
           label: 'Documentation',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
-        // Removed About tab
       ],
     },
     footer: {
@@ -118,11 +88,7 @@ const config: Config = {
           items: [
             {
               label: 'Documentation',
-              to: '/docs/',
-            },
-            {
-              label: 'Blog',
-              to: '/blog',
+              to: '/',
             },
           ],
         },
@@ -131,22 +97,22 @@ const config: Config = {
           items: [
             {
               label: 'X',
-              href: 'https://x.com/navalabs/template',
-              target: '_self', // Remove target _blank to prevent external link styling
+              href: 'https://x.com/naaborgs',
+              target: '_self',
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/navalabs/template',
-              target: '_self', // Remove target _blank to prevent external link styling
+              href: 'https://github.com/navalabs-dev',
+              target: '_self',
             }
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Navalabs`,
+      copyright: `Copyright © ${new Date().getFullYear()} Nava Labs`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: navaLightTheme,
+      darkTheme: navaDarkTheme,
     },
   } satisfies Preset.ThemeConfig,
 };
