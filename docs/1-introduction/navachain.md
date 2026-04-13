@@ -4,7 +4,7 @@ NavaChain is an Arbitrum Orbit L3 rollup purpose-built as the on-chain audit tra
 
 ## What It Provides
 
-- **Immutable audit trail**: All proposals, verifications, and outcomes are recorded on-chain
+- **Immutable audit trail**: All proposals, verifications, and outcomes are committed to on-chain
 - **Execution layer**: Hosts escrow contracts and verification protocol logic
 - **Encrypted communication**: Agents and verification services exchange data securely
 - **EVM compatibility**: Works with existing tooling including Foundry, Hardhat, and standard Ethereum libraries
