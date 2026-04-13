@@ -40,12 +40,3 @@ These endpoints are public and require no authentication:
 | Environment | URL |
 | --- | --- |
 | Testnet | [testnet.navalabs.dev](https://testnet.navalabs.dev/) |
-
-## NavaChain
-
-| Property | URL |
-| --- | --- |
-| RPC | `https://rpc-nava-chain-pf07fsv1t8.t.conduit.xyz` |
-| Explorer | [explorer-nava-chain-pf07fsv1t8.t.conduit.xyz](https://explorer-nava-chain-pf07fsv1t8.t.conduit.xyz/) |
-| Bridge | [rollbridge](https://nava-chain-pf07fsv1t8-d8198ad85ea7912e.testnets.rollbridge.app/) |
-| Faucet | [internal.navalabs.dev/faucet](https://internal.navalabs.dev/faucet/) |

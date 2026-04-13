@@ -1,23 +1,11 @@
 # Nava Chain
 
-NavaChain is an Arbitrum Orbit L3 rollup built on the Arbitrum Nitro technology stack. As an L3, it settles to Arbitrum One (L2), which settles to Ethereum L1, providing Ethereum-grade security guarantees at reduced per-transaction cost. It serves as the on-chain audit trail and coordination layer for all Arbiter verification decisions. NavaChain provides:
+NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Arbiter verification decisions. NavaChain provides:
 
 - An immutable ledger of all proposals, verifications, and outcomes
 - An execution layer for escrow contracts and verification protocol logic
 - Encrypted communication between agents and verification services
 - Interoperability with existing EVM tooling (Foundry, Hardhat, etc.)
-
-## Testnet Details
-
-| Property | Value |
-| --- | --- |
-| Chain ID | `59450` |
-| RPC (HTTPS) | `https://rpc-nava-chain-pf07fsv1t8.t.conduit.xyz` |
-| RPC (WSS) | `wss://rpc-nava-chain-pf07fsv1t8.t.conduit.xyz` |
-| Block Explorer | [explorer-nava-chain-pf07fsv1t8.t.conduit.xyz](https://explorer-nava-chain-pf07fsv1t8.t.conduit.xyz/) |
-| Bridge | [nava-chain-pf07fsv1t8 rollbridge](https://nava-chain-pf07fsv1t8-d8198ad85ea7912e.testnets.rollbridge.app/) |
-| Faucet | [internal.navalabs.dev/faucet](https://internal.navalabs.dev/faucet/) |
-| AnyTrust DA | `https://das-nava-chain-pf07fsv1t8.t.conduit.xyz` |
 
 ## Key Contracts
 

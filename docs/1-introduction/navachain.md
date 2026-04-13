@@ -1,6 +1,6 @@
 # NavaChain
 
-NavaChain is an Arbitrum Orbit L3 rollup purpose-built as the on-chain audit trail and coordination layer for all Arbiter verification decisions. Every graph execution, including node-level scores, timestamps, and the final verdict, is posted to NavaChain, creating an immutable, queryable record of all verification activity. As an L3, NavaChain settles to Arbitrum One (L2), which in turn settles to Ethereum L1, providing Ethereum-grade security guarantees at reduced cost.
+NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Arbiter verification decisions. Every graph execution, including node-level scores, timestamps, and the final verdict, is posted to NavaChain, creating an immutable, queryable record of all verification activity.
 
 ## What It Provides
 

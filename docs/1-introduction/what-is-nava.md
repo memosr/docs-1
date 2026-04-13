@@ -20,7 +20,7 @@ Nava is built from three main systems. Each is documented in detail on its own p
 
 - **[Execution Escrow](/introduction/execution-escrow)**: The escrow workflow, SDK, and MCP Server that agents use to submit, verify, and execute transactions.
 - **[Arbiter](/introduction/arbiter)**: The hybrid verification engine that evaluates every proposed transaction using deterministic checks and LLM-powered reasoning.
-- **[Nava Chain](/introduction/navachain)**: The EVM-compatible L3 that serves as the message-passing and coordination layer between agents, escrow, and verification services.
+- **[Nava Chain](/introduction/navachain)**: The dedicated settlement and coordination layer that records verification decisions and routes messages between agents, escrow, and verification services.
 
 For a full walkthrough of how these components interact, see the [Architecture Overview](/introduction/architecture-overview).
 
