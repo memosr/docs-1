@@ -33,7 +33,7 @@ flowchart LR
     end
 
     U -->|intent| EA
-    EA -->|tx proposal + reasoning trace| MCP
+    EA -->|tx proposal| MCP
     MCP -->|encrypted payload| NC
     NC --> EE
     EE -->|proposed action| O
@@ -50,8 +50,8 @@ flowchart LR
 ## Transaction Lifecycle
 
 1. **User submits intent.** Natural language, e.g., “Swap 2 ETH for USDC with max 0.5% slippage.”
-2. **Agent reasons.** Selects the protocol, builds calldata, and produces a reasoning trace.
-3. **Agent submits proposal.** Via the MCP Server, the proposal is encrypted and posted to NavaChain.
+2. **Agent reasons.** Selects the protocol, builds transaction.
+3. **Agent submits proposal.** Via the MCP Server or SDK, the intent and transaction proposal are encrypted and posted to NavaChain.
 4. **Escrow receives proposal.** Funds are held and the proposal is routed to registered verification services.
 5. **Arbiter verifies.** Deterministic triggers run first, then GoT reasoning if needed.
 6. **Verdict returned.** Approve (with explanation) or reject (with failure reasons and remediation guidance).
@@ -68,7 +68,7 @@ sequenceDiagram
 
     User->>Agent: Submit intent
     Agent->>Agent: Reason, build calldata
-    Agent->>MCP: Transaction proposal + reasoning trace
+    Agent->>MCP: Transaction proposal
     MCP->>NC: Encrypted payload
     NC->>EE: Route to escrow
     EE->>Arbiter: Proposed action

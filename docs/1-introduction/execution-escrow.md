@@ -6,7 +6,7 @@ An agent cannot execute a transaction directly. It proposes an action to escrow,
 
 ## Execution Agent
 
-The AI agent acts on behalf of a user. It receives a natural-language intent (e.g., “swap 1 ETH for USDC on the best pool”), reasons about which protocol and parameters to use, and produces a **transaction proposal** along with a structured reasoning trace explaining how it arrived at that proposal.
+The AI agent acts on behalf of a user. It receives a natural-language intent (e.g., “swap 1 ETH for USDC on the best pool”), reasons about which protocol and parameters to use, and produces a **transaction proposal**.
 
 Agents can be:
 

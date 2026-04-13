@@ -21,7 +21,7 @@ Every transaction flows through three phases:
 
 | Phase | What Happens |
 | --- | --- |
-| 1. AGENT.PROPOSE | The AI agent builds a transaction from user intent and submits it to escrow with a reasoning trace. |
+| 1. AGENT.PROPOSE | The AI agent builds a transaction from user intent and submits it to escrow. |
 | 2. ARBITER.VERIFY | Deterministic checks run first, then LLM semantic checks. The output is ACCEPT or REJECT with failure localization and explanation. |
 | 3. ESCROW.EXECUTE | If enough verification services approve, the escrow contract executes. Users configure which services are required and what quorum is needed. |
 
