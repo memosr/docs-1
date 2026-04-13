@@ -1,6 +1,6 @@
 # Arbiter
 
-The Arbiter is a verification engine that uses Graph-of-Thought (GoT) directed acyclic graphs to decompose and verify every agent transaction before it reaches the blockchain. Each transaction is broken into a structured graph of verification nodes, where each node evaluates a specific constraint: router address correctness, function selector validity, token whitelist membership, slippage bounds, gas reasonableness, and jurisdiction compliance. The graph produces a composite verification score, and only transactions passing verification proceed to execution.
+The Arbiter is a verification engine that uses Graph-of-Thought (GoT) directed acyclic graphs to decompose and verify every agent transaction before it reaches the blockchain. Each transaction processed by a structured graph of verification nodes, where each node evaluates a specific constraint: router address correctness, function selector validity, token whitelist membership, slippage bounds, gas reasonableness, and jurisdiction compliance. The graph produces a composite verification score, and only transactions passing verification proceed to execution.
 
 ## Deterministic Triggers
 
@@ -20,7 +20,7 @@ LLM-powered analysis for subjective and complex checks. GoT runs only after all 
 - **Intent-transaction alignment**: Does the transaction match what the user asked for?
 - **Adversarial manipulation detection**: Hidden token swaps, slippage exploitation, malicious routing
 - **Legal and compliance validation**: Jurisdiction-specific rules and regulatory requirements
-- **Structured explainability**: Every verdict includes a reasoning trail
+- **Structured explainability**: Every verdict includes an auditable reasoning trace
 
 ## Verdict Output
 

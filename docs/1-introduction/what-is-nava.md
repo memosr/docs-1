@@ -34,7 +34,7 @@ Your Agent  --->  Nava SDK/MCP Server  --->  NavaChain + Arbiter
 
 1. Install the SDK or configure the MCP Server
 2. Submit transaction proposals with intent and calldata
-3. Receive verification verdicts with full reasoning trails
+3. Receive verification verdicts with full reasoning traces
 4. Optionally enable auto-execution on approval
 
 No need to interact with NavaChain directly, deploy contracts, or run verification infrastructure.
