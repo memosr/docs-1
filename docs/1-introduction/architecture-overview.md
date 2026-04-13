@@ -50,7 +50,7 @@ flowchart LR
 ## Transaction Lifecycle
 
 1. **User submits intent.** Natural language, e.g., “Swap 2 ETH for USDC with max 0.5% slippage.”
-2. **Agent reasons.** Selects the protocol, builds transaction.
+2. **Agent reasons.** Selects the protocol and builds the transaction.
 3. **Agent submits proposal.** Via the MCP Server or SDK, the intent and transaction proposal are encrypted and posted to NavaChain.
 4. **Escrow receives proposal.** Funds are held and the proposal is routed to registered verification services.
 5. **Arbiter verifies.** Deterministic triggers run first, then GoT reasoning if needed.
