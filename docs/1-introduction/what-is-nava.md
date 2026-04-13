@@ -14,8 +14,6 @@ Autonomous AI agents are rapidly becoming first-class participants in financial 
 
 Nava is a middleware layer that sits between agent intent and on-chain execution, intercepting transactions after the agent constructs them but before they reach the blockchain. Every transaction proposed by an agent passes through the Nava verification pipeline before any funds move.
 
-The core primitive is the **Execution Escrow**, a workflow where a multi-party computation (MPC) wallet holds user resources (tokens, permissions) and enforces rules about when and how those resources can be used. An agent cannot execute a transaction directly. It proposes an action to escrow, and escrow only releases funds once the required verification approvals are met.
-
 ## Core Components
 
 Nava is built from three main systems. Each is documented in detail on its own page:
