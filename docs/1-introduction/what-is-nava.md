@@ -1,3 +1,7 @@
+---
+slug: /
+---
+
 # What is Nava
 
 Nava provides arbiter-based verification for AI agent blockchain transactions. It combines escrow, safety analysis, and financial coverage to make autonomous execution reliable and institution-ready.
@@ -16,11 +20,11 @@ The core primitive is the **Execution Escrow**, a workflow where a multi-party c
 
 Nava is built from three main systems. Each is documented in detail on its own page:
 
-- **[Execution Escrow](Execution%20Escrow%2033b855dbc00c8142b5e3eaefcc9d617d.md)**: The escrow workflow, SDK, and MCP Server that agents use to submit, verify, and execute transactions.
-- **[Arbiter](Arbiter%2033b855dbc00c81e2b507fbd12c776fa1.md)**: The hybrid verification engine that evaluates every proposed transaction using deterministic checks and LLM-powered reasoning.
-- **[Nava Chain](Nava%20Chain%2033b855dbc00c81ce8289f4e6507a2212.md)**: The EVM-compatible L3 that serves as the message-passing and coordination layer between agents, escrow, and verification services.
+- **[Execution Escrow](/introduction/execution-escrow)**: The escrow workflow, SDK, and MCP Server that agents use to submit, verify, and execute transactions.
+- **[Arbiter](/introduction/arbiter)**: The hybrid verification engine that evaluates every proposed transaction using deterministic checks and LLM-powered reasoning.
+- **[Nava Chain](/introduction/navachain)**: The EVM-compatible L3 that serves as the message-passing and coordination layer between agents, escrow, and verification services.
 
-For a full walkthrough of how these components interact, see the [Architecture Overview](Architecture%20Overview%2033b855dbc00c817eb8f5c86885f3c3af.md).
+For a full walkthrough of how these components interact, see the [Architecture Overview](/introduction/architecture-overview).
 
 ## Integration Path
 

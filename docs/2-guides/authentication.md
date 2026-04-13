@@ -55,7 +55,7 @@ Lower-level helpers are exported for external wallet toolchains: `prepareSiweAut
 
 ## Interactive (OAuth): MCP Remote
 
-The MCP client handles this automatically. See [MCP Server (Remote)](MCP%20Server%20(Remote)%2033b855dbc00c8179b7a6f069d46415e1.md) for setup.
+The MCP client handles this automatically. See [MCP Server (Remote)](./mcp-server/remote-oauth) for setup.
 
 ```
 MCP Client                Nava MCP Server              Nava UI (Browser)

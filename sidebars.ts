@@ -1,75 +1,96 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
-/**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
-
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
- */
 const sidebars: SidebarsConfig = {
-  // Nava Platform documentation sidebar
   documentationSidebar: [
-    // Intro (Glossy/Landing Page)
-    'intro/intro',
-
-     // Whitepaper
-     'intro/whitepaper',
-
-    // Execution Escrow
+    // Introduction
     {
       type: 'category',
-      label: 'Execution Escrow',
+      label: 'Introduction',
       collapsible: true,
       collapsed: false,
       items: [
-        'execution-escrow/overview',
-        'execution-escrow/execution-escrow',
-        // Clients subcategory (all files are in integrations/clients/)
+        'introduction/what-is-nava',
+        'introduction/architecture-overview',
+        'introduction/execution-escrow',
+        'introduction/arbiter',
+        'introduction/navachain',
+      ],
+    },
+
+    // Guides
+    {
+      type: 'category',
+      label: 'Guides',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'guides/quickstart',
+        'guides/authentication',
+        'guides/sdk-integration',
         {
           type: 'category',
-          label: 'Integration Examples',
+          label: 'MCP Server',
           collapsible: true,
           collapsed: false,
           items: [
-            'execution-escrow/integrations/mcp-client-example',
-            'execution-escrow/integrations/openai-integration',
-            'execution-escrow/integrations/maiarai-integration',
+            'guides/mcp-server/local-stdio',
+            'guides/mcp-server/remote-oauth',
           ],
         },
+        {
+          type: 'category',
+          label: 'Skill Integration',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'guides/skill-integration/non-interactive',
+            'guides/skill-integration/interactive',
+          ],
+        },
+        'guides/nava-claw',
       ],
     },
 
-    // Orion
+    // Arbiter
     {
       type: 'category',
-      label: 'Orion',
+      label: 'Arbiter',
       collapsible: true,
       collapsed: false,
       items: [
-        'orion/orion-navigator',
-        //'orion/llm',
+        'arbiter/overview',
+        'arbiter/extending-the-arbiter',
+        'arbiter/validation-api',
       ],
     },
 
-    // Nava Chain
+    // Network
     {
       type: 'category',
-      label: 'Nava Chain',
+      label: 'Network',
       collapsible: true,
       collapsed: false,
       items: [
-        'nava-chain/chain-overview',
-        //'nava-chain/contracts',
+        'network/navachain',
+        'network/contracts',
+        'network/public-endpoints',
       ],
     },
 
-            // API
-            'api',
-    
+    // API Reference
+    {
+      type: 'category',
+      label: 'API Reference',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'api-reference/overview',
+        'api-reference/authentication',
+        'api-reference/transactions',
+        'api-reference/account-management',
+        'api-reference/environment-variables',
+      ],
+    },
   ],
 };
 

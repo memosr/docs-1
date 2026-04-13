@@ -78,7 +78,7 @@ const status = await nava.waitForVerification(result.requestHash!);
 
 ## Next Steps
 
-- [Authentication](Authentication%2033b855dbc00c81458cddf13cec54f449.md): all auth modes (API key, SIWE, OAuth, code-based)
-- [SDK Integration](SDK%20Integration%2033b855dbc00c817280b8c898eda0b290.md): full NavaClient API reference
+- [Authentication](./authentication): all auth modes (API key, SIWE, OAuth, code-based)
+- [SDK Integration](./sdk-integration): full NavaClient API reference
 - [MCP Server](./mcp-server/local-stdio): connect via MCP for Claude Desktop, Cursor, etc.
 - [Nava-Claw](./nava-claw): deploy a full autonomous trading agent

@@ -36,7 +36,7 @@ Include the following details whenever possible:
 
 ### Recommended Phrasing Patterns
 
-- **Transfer**: “Send 0.1 ETH to <address>.” or “Transfer 100 USDC to <address>.”
+- **Transfer**: “Send 0.1 ETH to `<address>`.” or “Transfer 100 USDC to `<address>`.”
 - **Uniswap swap**: “Buy ETH with 500 USDC, max slippage 0.5%, execute within 30 minutes.”
 - **CoW order**: “Sell 1000 USDC for ETH, no partial fills, max slippage 1%, by 5pm.”
 - **Compound**: “Repay 250 USDC borrow on Compound, gas under 8 gwei.”

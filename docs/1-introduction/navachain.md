@@ -26,4 +26,4 @@ Key contracts deployed on NavaChain:
 - **AccountRegistry**: Maps users to their escrow accounts
 - **VerificationServicesRegistry**: Tracks registered verification services and their capabilities
 
-For contract addresses and deployment details, see the [Network section](/docs/network/contracts).
+For contract addresses and deployment details, see the [Network section](/network/contracts).
