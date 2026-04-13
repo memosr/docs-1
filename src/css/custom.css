@@ -297,7 +297,6 @@ pre,
 /* ── Navigation ───────────────────────────────────────────── */
 
 .navbar {
-  backdrop-filter: var(--nava-blur);
   background: var(--ifm-background-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
   padding: 0 4px;
