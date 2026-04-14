@@ -83,7 +83,7 @@ Poll for the arbiter’s decision.
 const status = await nava.checkVerificationStatus('0xabc...');
 
 // status.status         → 'APPROVED' | 'REJECTED' | 'UNDECIDED' | 'PENDING' | 'NONE'
-// status.decision       → 'APPROVED' | 'REJECTED' | 'UNDECIDED' (when an Orion decision exists)
+// status.decision       → 'APPROVED' | 'REJECTED' | 'UNDECIDED' (when an arbiter decision exists)
 // status.canExecute     → true only when status is APPROVED
 // status.confidence     → arbiter confidence score (0-1)
 // status.analysis       → arbiter reasoning
