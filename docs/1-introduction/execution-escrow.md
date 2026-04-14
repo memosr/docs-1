@@ -17,8 +17,8 @@ Agents can be:
 
 Key contracts deployed on NavaChain:
 
-- **AgentInboxFactory**: Creates per-agent inboxes for receiving proposals
-- **AccountRegistry**: Maps users to their escrow accounts
+- **AgentInboxFactory**: Creates per-arbiter inboxes for receiving proposals
+- **AccountRegistry**: Maps users to their personal agents
 - **VerificationServicesRegistry**: Tracks registered verification services and their capabilities
 
 ## SDK and MCP Server
