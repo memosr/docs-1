@@ -103,7 +103,7 @@ const config: Config = {
           items: [
             {
               label: 'X',
-              href: 'https://x.com/naaborgs',
+              href: 'https://x.com/navaai',
               target: '_self',
             },
             {
