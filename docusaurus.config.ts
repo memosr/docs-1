@@ -41,7 +41,7 @@ const config: Config = {
         indexBlog: false,
         indexDocs: true,
         indexPages: false,
-        docsRouteBasePath: '/docs',
+        docsRouteBasePath: '/',
         searchBarShortcutHint: false,
       },
     ],
