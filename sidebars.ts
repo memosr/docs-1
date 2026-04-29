@@ -14,6 +14,7 @@ const sidebars: SidebarsConfig = {
         'introduction/execution-escrow',
         'introduction/arbiter',
         'introduction/navachain',
+        'introduction/key-terms',
       ],
     },
 
