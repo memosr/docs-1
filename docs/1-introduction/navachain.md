@@ -1,6 +1,6 @@
 # NavaChain
 
-NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Arbiter verification decisions. Every graph execution, including node-level scores, timestamps, and the final verdict, is posted to NavaChain, creating an immutable, queryable record of all verification activity.
+NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Guardian verification decisions. Every graph execution, including node-level scores, timestamps, and the final verdict, is posted to NavaChain, creating an immutable, queryable record of all verification activity.
 
 ## What It Provides
 
@@ -15,7 +15,7 @@ NavaChain does not handle user-facing transactions directly. Instead, it coordin
 
 1. The Execution Escrow SDK submits encrypted proposals to NavaChain
 2. Escrow contracts on NavaChain hold funds and route proposals to verification services
-3. The Arbiter reads proposals from NavaChain, evaluates them, and writes verdicts back
+3. The Guardian reads proposals from NavaChain, evaluates them, and writes verdicts back
 4. On approval, NavaChain triggers execution against the target protocol on the destination chain
 
 ## Contracts

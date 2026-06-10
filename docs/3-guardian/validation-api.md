@@ -2,7 +2,7 @@
 
 # Validation API
 
-This guide covers how to call the Arbiter validation API, interpret results, and handle errors.
+This guide covers how to call the Guardian validation API, interpret results, and handle errors.
 
 ## When to Use This
 
@@ -12,7 +12,7 @@ This guide covers how to call the Arbiter validation API, interpret results, and
 
 ## Prerequisites
 
-- Arbiter-Core dependencies installed.
+- `arbiter-core` dependencies installed.
 - API server running.
 
 Start locally:
@@ -220,7 +220,7 @@ Example response:
 ## Retry Guidance
 
 **Retry with backoff for:**
-- `503` when the Arbiter is not ready
+- `503` when the Guardian is not ready
 - Transient `500` conditions
 
 **Do not retry for:**

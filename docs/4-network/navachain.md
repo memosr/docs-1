@@ -1,6 +1,6 @@
 # Nava Chain
 
-NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Arbiter verification decisions. NavaChain provides:
+NavaChain is a dedicated on-chain settlement and coordination layer that securely records and finalizes all Guardian verification decisions. NavaChain provides:
 
 - An immutable ledger of all proposals, verifications, and outcomes
 - An execution layer for escrow contracts and verification protocol logic
@@ -20,6 +20,6 @@ Each verification record posted to NavaChain contains:
 - **Node results**: individual scores for each node, including execution timestamps and error messages for failed checks
 - **Composite score**: the weighted aggregation score and final verdict (PASS, REJECT, or REVIEW)
 - **TEE attestation**: if verification was executed inside a TEE enclave, the attestation proof is included
-- **Metadata**: agent identifier (anonymized), protocol identifier, Arbiter version, and timestamp
+- **Metadata**: agent identifier (anonymized), protocol identifier, Guardian version, and timestamp
 
 NavaChain testnet is implemented and operational. Mainnet launch is planned for a future roadmap phase.

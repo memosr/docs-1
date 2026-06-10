@@ -1,4 +1,4 @@
-# Extending the Arbiter
+# Extending the Guardian
 
 This guide covers two topics: how to write effective user intents for validation, and how to add custom validation logic.
 
@@ -14,9 +14,9 @@ Examples:
 - “Repay my USDC borrow on Compound, gas under 8 gwei.”
 - “Approve Permit2 to spend 1000 USDC.”
 
-### How the Arbiter Processes an Intent
+### How the Guardian Processes an Intent
 
-At validation time, the Arbiter:
+At validation time, the Guardian:
 
 1. Detects the protocol (`proposed_tx.protocol` if provided, otherwise heuristics).
 2. Extracts structured fields from the intent using a protocol-specific schema.
@@ -80,7 +80,7 @@ Before calling `POST /validate`, confirm that:
 
 ## Adding Custom Validation Logic
 
-The Arbiter is protocol-driven. Rules live in protocol-specific prompters and a shared graph-of-operations (GoO) plan.
+The Guardian is protocol-driven. Rules live in protocol-specific prompters and a shared graph-of-operations (GoO) plan.
 
 ### What It Does Today
 
@@ -163,7 +163,7 @@ The policy system in `policy/` controls when validation stops after failures. No
 
 ### Transaction History and Wallet Context
 
-Arbiter-Core validates a single proposed transaction. If you need history-aware checks (e.g., “block repeated transfers” or “match past approvals”):
+`arbiter-core` validates a single proposed transaction. If you need history-aware checks (e.g., “block repeated transfers” or “match past approvals”):
 
 - Pass external context via `metadata` in the `/validate` request.
 - Implement nodes that read that metadata and enforce the rule.

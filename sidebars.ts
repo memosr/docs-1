@@ -12,7 +12,7 @@ const sidebars: SidebarsConfig = {
         'introduction/what-is-nava',
         'introduction/architecture-overview',
         'introduction/execution-escrow',
-        'introduction/arbiter',
+        'introduction/guardian',
         'introduction/navachain',
       ],
     },
@@ -51,16 +51,16 @@ const sidebars: SidebarsConfig = {
       ],
     },
 
-    // Arbiter
+    // Guardian
     {
       type: 'category',
-      label: 'Arbiter',
+      label: 'Guardian',
       collapsible: true,
       collapsed: false,
       items: [
-        'arbiter/overview',
-        'arbiter/extending-the-arbiter',
-        'arbiter/validation-api',
+        'guardian/overview',
+        'guardian/extending-the-guardian',
+        'guardian/validation-api',
       ],
     },
 

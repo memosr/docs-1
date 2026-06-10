@@ -16,7 +16,7 @@ flowchart LR
     end
 
     subgraph Verification Layer
-        O[Arbiter]
+        O[Guardian]
         DT[Deterministic Triggers]
         GoT[Graph-of-Thoughts Reasoning]
     end
@@ -53,7 +53,7 @@ flowchart LR
 2. **Agent reasons.** Selects the protocol and builds the transaction.
 3. **Agent submits proposal.** Via the MCP Server or SDK, the intent and transaction proposal are encrypted and posted to NavaChain.
 4. **Escrow receives proposal.** Funds are held and the proposal is routed to registered verification services.
-5. **Arbiter verifies.** Deterministic triggers run first, then GoT reasoning if needed.
+5. **Guardian verifies.** Deterministic triggers run first, then GoT reasoning if needed.
 6. **Verdict returned.** Approve (with explanation) or reject (with failure reasons and remediation guidance).
 7. **Escrow executes or blocks.** On approval, the transaction executes against the target protocol. On rejection, funds remain in escrow.
 
@@ -64,19 +64,19 @@ sequenceDiagram
     participant MCP as SDK / MCP Server
     participant NC as NavaChain
     participant EE as Escrow MPC
-    participant Arbiter
+    participant Guardian
 
     User->>Agent: Submit intent
     Agent->>Agent: Reason, build calldata
     Agent->>MCP: Transaction proposal
     MCP->>NC: Encrypted payload
     NC->>EE: Route to escrow
-    EE->>Arbiter: Proposed action
-    Arbiter->>Arbiter: Deterministic triggers
+    EE->>Guardian: Proposed action
+    Guardian->>Guardian: Deterministic triggers
     alt Triggers pass
-        Arbiter->>Arbiter: GoT reasoning
+        Guardian->>Guardian: GoT reasoning
     end
-    Arbiter->>EE: Verdict (approve / reject)
+    Guardian->>EE: Verdict (approve / reject)
     alt Approved
         EE->>NC: Execute on target protocol
     else Rejected
