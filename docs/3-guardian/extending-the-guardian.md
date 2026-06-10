@@ -1,4 +1,4 @@
-# Extending the Arbiter
+# Extending the Guardian
 
 This guide covers two topics: how to write effective user intents for validation, and how to add custom validation logic.
 
@@ -14,9 +14,9 @@ Examples:
 - “Repay my USDC borrow on Compound, gas under 8 gwei.”
 - “Approve Permit2 to spend 1000 USDC.”
 
-### How the Arbiter Processes an Intent
+### How the Guardian Processes an Intent
 
-At validation time, the Arbiter:
+At validation time, the Guardian:
 
 1. Detects the protocol (`proposed_tx.protocol` if provided, otherwise heuristics).
 2. Extracts structured fields from the intent using a protocol-specific schema.
@@ -80,7 +80,7 @@ Before calling `POST /validate`, confirm that:
 
 ## Adding Custom Validation Logic
 
-The Arbiter is protocol-driven. Rules live in protocol-specific prompters and a shared graph-of-operations (GoO) plan.
+The Guardian is protocol-driven. Rules live in protocol-specific prompters and a shared graph-of-operations (GoO) plan.
 
 ### What It Does Today
 
@@ -100,10 +100,10 @@ The Arbiter is protocol-driven. Rules live in protocol-specific prompters and a 
 
 Custom rules are implemented as validation nodes wired into the GoO plan:
 
-- Node catalog and dependencies: `src/arbiter_core/arbiter/goo.py`
-- Validation orchestration: `src/arbiter_core/arbiter/engine.py`
-- Protocol-specific implementations: `src/arbiter_core/nodes/*.py`
-- Protocol detection and prompter selection: `src/arbiter_core/protocols/tool.py`
+- Node catalog and dependencies: `src/guardian_core/guardian/goo.py`
+- Validation orchestration: `src/guardian_core/guardian/engine.py`
+- Protocol-specific implementations: `src/guardian_core/nodes/*.py`
+- Protocol detection and prompter selection: `src/guardian_core/protocols/tool.py`
 
 ### Examples of Existing HARD Rules
 
@@ -125,7 +125,7 @@ Use this flow to add a new rule for an existing protocol (or a new one).
 
 ### 1. Define a node in the GoO catalog
 
-Add a `NodeSpec` with a unique `node_id`, a type (`HARD` or `SEMANTIC`), dependencies, and protocol list in `src/arbiter_core/arbiter/goo.py`.
+Add a `NodeSpec` with a unique `node_id`, a type (`HARD` or `SEMANTIC`), dependencies, and protocol list in `src/guardian_core/guardian/goo.py`.
 
 Guidance:
 
@@ -136,17 +136,17 @@ Guidance:
 
 ### 2. Implement the node in the protocol prompter
 
-In the relevant prompter (`src/arbiter_core/nodes/<protocol>.py`), add a `check_*` method and route it in `run_hard_node` or `run_semantic_node`.
+In the relevant prompter (`src/guardian_core/nodes/<protocol>.py`), add a `check_*` method and route it in `run_hard_node` or `run_semantic_node`.
 
 Guidance:
 
 - Return `PASS`, `FAIL`, or `SKIP` with confidence and details.
-- Use utilities in `src/arbiter_core/nodes/universal.py` for shared checks (tokens, fee/deadline/slippage logic, sanctions hooks).
+- Use utilities in `src/guardian_core/nodes/universal.py` for shared checks (tokens, fee/deadline/slippage logic, sanctions hooks).
 
 ### 3. Wire the protocol
 
 - If the protocol already exists, update only its prompter.
-- If it is new, add a new prompter class and register it in `src/arbiter_core/protocols/tool.py` (`_get_prompter` and `_detect_protocol`).
+- If it is new, add a new prompter class and register it in `src/guardian_core/protocols/tool.py` (`_get_prompter` and `_detect_protocol`).
 - If you rely on auto-detection, update `_detect_protocol`. Otherwise, require explicit `proposed_tx.protocol`.
 
 ### 4. Test via the API
@@ -163,7 +163,7 @@ The policy system in `policy/` controls when validation stops after failures. No
 
 ### Transaction History and Wallet Context
 
-Arbiter-Core validates a single proposed transaction. If you need history-aware checks (e.g., “block repeated transfers” or “match past approvals”):
+`guardian-core` validates a single proposed transaction. If you need history-aware checks (e.g., “block repeated transfers” or “match past approvals”):
 
 - Pass external context via `metadata` in the `/validate` request.
 - Implement nodes that read that metadata and enforce the rule.

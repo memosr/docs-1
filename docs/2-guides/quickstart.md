@@ -35,7 +35,7 @@ const result = await nava.requestVerification({
   },
 });
 
-// 2. Poll for arbiter approval
+// 2. Poll for Guardian approval status
 const status = await nava.checkVerificationStatus(result.requestHash!);
 // { status: 'APPROVED', confidence: 0.95, analysis: '...' }
 
@@ -68,7 +68,7 @@ const result = await nava.requestVerification({
   tx: { to: '0x...', value: '100000000000000000', data: '0x' },
 });
 
-// 3. Wait for arbiter decision
+// 3. Wait for the Guardian decision
 const status = await nava.waitForVerification(result.requestHash!);
 
 // ---- Nava Integration ---- //

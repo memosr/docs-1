@@ -106,7 +106,7 @@ The service supports multiple API key types:
 
 - **USER keys**: User-specific operations (`:own` scopes). Created via `POST /user-api-keys` (requires JWT auth).
 - **ADMIN keys**: Administrative/agent operations (`:any` scopes).
-- **ORION keys**: Arbiter/orion approval operations.
+- **ORION keys**: Guardian approval operations.
 
 ### Scopes
 

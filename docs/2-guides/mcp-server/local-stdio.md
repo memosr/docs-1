@@ -92,26 +92,26 @@ Or bootstrap from wallet at startup (no pre-provisioned `NAVA_API_KEY`):
 
 Once connected, the agent has access to four tools:
 
-**`requestVerification`**: Submit a transaction for arbiter review.
+**`requestVerification`**: Submit a transaction for Guardian verification.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `to` | string | Yes | Target contract or recipient address (`0x...`) |
 | `data` | string | Yes | Encoded transaction calldata (hex) |
 | `value` | string | No | Value in Wei (default `"0"`) |
-| `description` | string | Yes | Human-readable description for the arbiter |
-| `protocol` | string | No | Protocol identifier (e.g. `"uniswap_v3"`, `"cow"`, `"compound_v2"`). Skips arbiter protocol detection. |
-| `decodedTx` | object | No | Pre-decoded transaction fields. Skips arbiter TX normalization. |
+| `description` | string | Yes | Human-readable description for the Guardian |
+| `protocol` | string | No | Protocol identifier (e.g. `"uniswap_v3"`, `"cow"`, `"compound_v2"`). Skips Guardian protocol detection. |
+| `decodedTx` | object | No | Pre-decoded transaction fields. Skips Guardian TX normalization. |
 
-**`checkVerificationStatus`**: Poll for the arbiter’s decision.
+**`checkVerificationStatus`**: Poll for the Guardian’s verification decision.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `requestHash` | string | Yes | The `requestHash` returned from `requestVerification` |
 
-Returns status (`APPROVED`, `REJECTED`, `UNDECIDED`, `PENDING`, `NONE`), arbiter confidence, analysis, and on rejection: `executionTrace`, `failedNodes`, and `primaryFailure`.
+Returns status (`APPROVED`, `REJECTED`, `UNDECIDED`, `PENDING`, `NONE`), Guardian confidence, analysis, and on rejection: `executionTrace`, `failedNodes`, and `primaryFailure`.
 
-**`requestAndAwaitVerification`**: Submit a transaction and block until the arbiter reaches a terminal status. Takes the same parameters as `requestVerification`.
+**`requestAndAwaitVerification`**: Submit a transaction and block until the Guardian returns a terminal status. Takes the same parameters as `requestVerification`.
 
 **`getUserAddress`**: Returns the wallet address configured for the current session. No parameters.
 

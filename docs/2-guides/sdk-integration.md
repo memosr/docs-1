@@ -47,7 +47,7 @@ const nava = new NavaClient({
 
 ### `requestVerification(params)`
 
-Submit a transaction for arbiter review.
+Submit a transaction for Guardian verification.
 
 ```tsx
 const result = await nava.requestVerification({
@@ -57,15 +57,15 @@ const result = await nava.requestVerification({
     value: '0',            // Value in Wei
     data: '0x...',         // Encoded calldata
   },
-  protocol: 'uniswap_v3', // Optional - skips arbiter protocol detection
-  decodedTx: {             // Optional - skips arbiter TX normalization
+  protocol: 'uniswap_v3', // Optional - skips Guardian protocol detection
+  decodedTx: {             // Optional - skips Guardian TX normalization
     functionName: 'swapExactTokensForTokens',
     tokenIn: { address: '0x...', symbol: 'WETH', decimals: 18 },
     tokenOut: { address: '0x...', symbol: 'USDC', decimals: 6 },
     amountIn: '1000000000000000000',
     amountOut: '3200000000',
   },
-  contextLogs: { ... },   // Optional - additional context for the arbiter
+  contextLogs: { ... },   // Optional - additional context for the Guardian
   agentSignature: '...',  // Optional - agent signature
 });
 
@@ -77,18 +77,18 @@ const result = await nava.requestVerification({
 
 ### `checkVerificationStatus(requestHash)`
 
-Poll for the arbiter’s decision.
+Poll for the Guardian’s verification decision.
 
 ```tsx
 const status = await nava.checkVerificationStatus('0xabc...');
 
 // status.status         → 'APPROVED' | 'REJECTED' | 'UNDECIDED' | 'PENDING' | 'NONE'
-// status.decision       → 'APPROVED' | 'REJECTED' | 'UNDECIDED' (when an arbiter decision exists)
+// status.decision       → 'APPROVED' | 'REJECTED' | 'UNDECIDED' (when a Guardian decision exists)
 // status.canExecute     → true only when status is APPROVED
-// status.confidence     → arbiter confidence score (0-1)
-// status.analysis       → arbiter reasoning
+// status.confidence     → Guardian confidence score (0-1)
+// status.analysis       → Guardian reasoning
 // status.message        → human-readable summary
-// status.executionTrace → per-node arbiter pipeline results (on rejection)
+// status.executionTrace → per-node Guardian pipeline results (on rejection)
 // status.failedNodes    → IDs of nodes that failed (on rejection)
 // status.primaryFailure → main node responsible for rejection
 ```
@@ -96,14 +96,14 @@ const status = await nava.checkVerificationStatus('0xabc...');
 **Status meanings:**
 
 - **APPROVED**: Transaction approved and executed (or will execute automatically)
-- **REJECTED**: Transaction rejected; read `analysis` and `executionTrace` for the arbiter’s feedback
-- **UNDECIDED**: Arbiter completed checks but could not make an approve/reject decision; treat as terminal
+- **REJECTED**: Transaction rejected; read `analysis` and `executionTrace` for the Guardian’s feedback
+- **UNDECIDED**: Guardian completed checks but could not make an approve/reject decision; treat as terminal
 - **PENDING**: Still under review; poll again in 2-3 seconds
 - **NONE**: No transaction found for this hash
 
 ### `requestAndAwaitVerification(params, options?)`
 
-Submit a transaction and block until the arbiter reaches a terminal status.
+Submit a transaction and block until the Guardian returns a terminal status.
 
 ```tsx
 const status = await nava.requestAndAwaitVerification(

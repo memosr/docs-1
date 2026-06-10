@@ -27,7 +27,7 @@
 | `WALLET_ADDRESS` | If trading | None | Corresponding wallet address |
 | `RPC_URL` | If trading | None | Chain RPC endpoint |
 | `UNISWAP_API_KEY` | If using Uniswap | None | From https://hub.uniswap.org |
-| `NAVA_API_KEY` | If trading | None | Nava arbiter API key |
+| `NAVA_API_KEY` | If trading | None | Nava Guardian API key |
 | `DATABASE_URL` | For persistence | None | Postgres connection string (omit for in-memory) |
 | `EXECUTION_MODE` | No | `direct` | `direct` or `dry-run` |
 | `PORT` | No | `4747` | HTTP server port |

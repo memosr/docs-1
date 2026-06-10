@@ -41,7 +41,7 @@ curl -s -X GET "https://internal.navalabs.dev/api/transactions/<requestHash>/app
 
 The response contains an `orion` array. If empty, the transaction is still pending; wait 2-3 seconds and poll again. When populated:
 - `orion[0].decision`: `"APPROVED"`, `"REJECTED"`, or `"UNDECIDED"`
-- `orion[0].analysis`: the arbiter’s reasoning
+- `orion[0].analysis`: the Guardian’s reasoning
 - `orion[0].confidence`: confidence score (0-1)
 
 ## Workflow

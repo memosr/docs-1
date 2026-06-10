@@ -4,7 +4,7 @@ slug: /
 
 # What is Nava
 
-Nava provides arbiter-based verification for AI agent blockchain transactions. It combines escrow, safety analysis, and financial coverage to make autonomous execution reliable and institution-ready.
+Nava provides Guardian-based verification for AI agent blockchain transactions. It combines escrow, safety analysis, and financial coverage to make autonomous execution reliable and institution-ready.
 
 ## The Problem
 
@@ -19,7 +19,7 @@ Nava is a middleware layer that sits between agent intent and on-chain execution
 Nava is built from three main systems. Each is documented in detail on its own page:
 
 - **[Execution Escrow](/introduction/execution-escrow)**: The escrow workflow, SDK, and MCP Server that agents use to submit, verify, and execute transactions.
-- **[Arbiter](/introduction/arbiter)**: The hybrid verification engine that evaluates every proposed transaction using deterministic checks and LLM-powered reasoning.
+- **[Guardian](/introduction/guardian)**: The hybrid verification engine that evaluates every proposed transaction using deterministic checks and LLM-powered reasoning.
 - **[Nava Chain](/introduction/navachain)**: The dedicated settlement and coordination layer that records verification decisions and routes messages between agents, escrow, and verification services.
 
 For a full walkthrough of how these components interact, see the [Architecture Overview](/introduction/architecture-overview).
@@ -29,7 +29,7 @@ For a full walkthrough of how these components interact, see the [Architecture O
 The simplest integration path for developers:
 
 ```
-Your Agent  --->  Nava SDK/MCP Server  --->  NavaChain + Arbiter
+Your Agent  --->  Nava SDK/MCP Server  --->  NavaChain + Guardian
 ```
 
 1. Install the SDK or configure the MCP Server

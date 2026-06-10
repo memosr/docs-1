@@ -4,7 +4,7 @@ Smart contracts deployed on NavaChain for agent coordination, escrow, and verifi
 
 ## AgentInboxFactory
 
-Factory contract that creates and tracks individual AgentInbox instances. Each verification service (arbiter) gets its own inbox, and the factory maintains a one-to-one mapping between service addresses and their inboxes.
+Factory contract that creates and tracks individual AgentInbox instances. Each verification service (Guardian) gets its own inbox, and the factory maintains a one-to-one mapping between service addresses and their inboxes.
 
 **Key functions:**
 
@@ -44,7 +44,7 @@ Manages PGP public key registration for user accounts. Users register their encr
 
 ## VerificationServicesRegistry
 
-Owner-permissioned registry for managing verification services (arbiters). Each service has an associated inbox address, metadata URI, and enabled/disabled status. Currently permissioned to Nava Labs.
+Owner-permissioned registry for managing verification services (Guardians). Each service has an associated inbox address, metadata URI, and enabled/disabled status. Currently permissioned to Nava Labs.
 
 **Key functions:**
 

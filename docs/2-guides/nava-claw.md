@@ -9,7 +9,7 @@ Nava-Claw is a TypeScript monorepo that ships as a single server: plug in a mode
 ### What You Get
 
 - **Multi-chain execution.** Protocol-specific execution skills (e.g., `verified-swap` for Uniswap) handle calldata generation, Nava verification, and broadcast internally. Add a new protocol by creating a skill, no code changes required.
-- **Nava verification.** Every on-chain action passes through the Nava arbiter before execution. Safety rails you don’t have to think about.
+- **Nava verification.** Every on-chain action passes through the Nava Guardian before execution. Safety rails you don’t have to think about.
 - **Skills on demand.** Drop a `SKILL.md` file into `./skills/` and the agent learns a new capability on the fly. Skills are listed in a compact catalog; the agent reads them via `cat` when needed, not injected into the prompt. Hot-reloaded, no restart needed.
 - **Cron and heartbeat.** Schedule recurring jobs with cron expressions. Skills can declare their own schedules in frontmatter.
 - **Memory.** Typed `memory` tool with search, recall, and observe actions. Backed by Postgres + pgvector for persistent semantic search, or zero-config in-memory mode for development. Memory is accessed on demand, not injected into every prompt.
@@ -128,7 +128,7 @@ See `.env.example` for the full list. Key ones:
 | `WALLET_ADDRESS` | If trading | Corresponding wallet address |
 | `RPC_URL` | If trading | Chain RPC endpoint |
 | `UNISWAP_API_KEY` | If using Uniswap | From https://hub.uniswap.org |
-| `NAVA_API_KEY` | If trading | Nava arbiter API key |
+| `NAVA_API_KEY` | If trading | Nava Guardian API key |
 | `DATABASE_URL` | For persistence | Postgres connection string (omit for in-memory) |
 | `EXECUTION_MODE` | No | `direct` (default) or `dry-run` |
 | `PORT` | No (default: `4747`) | HTTP server port |

@@ -7,7 +7,7 @@ A glossary of the terms used across the Nava API, SDK, and dashboard.
 A transaction handled by Nava moves through four phases. Each phase has its own state, and the API exposes them on separate fields.
 
 1. **Proposal**: the agent constructs an action and submits it for review.
-2. **Verification**: the Arbiter evaluates the action against the active policy and returns a verdict.
+2. **Verification**: the Guardian evaluates the action against the active policy and returns a verdict.
 3. **Authorization**: a user or service authorizes execution, if the policy requires it.
 4. **Execution**: the action is signed and submitted to the target chain or protocol.
 
@@ -19,7 +19,7 @@ A request can complete verification with a `REJECTED` verdict, or pass verificat
 
 **Request hash** (`requestHash`): the unique identifier for a verification request. Used to look up the request, its verdict, and its trace. This is not the same as the on-chain transaction hash.
 
-**Intent** (`intent`): the goal the action is meant to satisfy, expressed in natural language or as a structured object. The Arbiter checks the proposed action against the intent.
+**Intent** (`intent`): the goal the action is meant to satisfy, expressed in natural language or as a structured object. The Guardian checks the proposed action against the intent.
 
 **Proposed action** (`proposedAction`): the action submitted for review. May be an EVM transaction, a typed-data payload, or a non-EVM protocol action (for example, a Hyperliquid order or a Polymarket position).
 
@@ -27,12 +27,12 @@ A request can complete verification with a `REJECTED` verdict, or pass verificat
 
 ## Verification
 
-**Verification verdict** (`verdict`): the Arbiter's final answer for a request.
+**Verification verdict** (`verdict`): the Guardian's final answer for a request.
 
 - `APPROVED`: the proposed action satisfies the policy.
 - `REJECTED`: the proposed action violates the policy.
 
-**Verification status** (`verificationStatus`): where the request is in the Arbiter's processing pipeline.
+**Verification status** (`verificationStatus`): where the request is in the Guardian's processing pipeline.
 
 - `PENDING`: accepted and being evaluated.
 - `COMPLETED`: evaluation finished (a `verdict` is available).
@@ -46,7 +46,7 @@ A request can complete verification with a `REJECTED` verdict, or pass verificat
 
 **Failed checks** (`failedChecks[]`): the full list of failed or blocking checks for a rejected request.
 
-**Verification confidence** (`confidence`): the Arbiter's confidence in a verdict or check result, on a 0 to 1 scale.
+**Verification confidence** (`confidence`): the Guardian's confidence in a verdict or check result, on a 0 to 1 scale.
 
 **Verification policy** (`verificationPolicy`): the versioned policy used to evaluate the request. Includes a `policyId` and a `version`.
 
@@ -60,9 +60,9 @@ A request can complete verification with a `REJECTED` verdict, or pass verificat
 
 **Execution mode** (`executionMode`): who reviews and submits the action.
 
-- `USER_DIRECT`: the user signs and submits without Arbiter review.
-- `USER_REVIEWED`: the Arbiter reviews; the user signs and submits.
-- `AGENT_REVIEWED`: the Arbiter reviews; the agent signs and submits.
+- `USER_DIRECT`: the user signs and submits without Guardian verification.
+- `USER_REVIEWED`: the Guardian verifies; the user signs and submits.
+- `AGENT_REVIEWED`: the Guardian verifies; the agent signs and submits.
 
 **Execution status** (`executionStatus`): where the action is in the on-chain lifecycle.
 
