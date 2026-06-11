@@ -17,7 +17,7 @@ Agents can be:
 
 Key contracts deployed on NavaChain:
 
-- **AgentInboxFactory**: Creates per-arbiter inboxes for receiving proposals
+- **AgentInboxFactory**: Creates one inbox per Guardian for receiving proposals
 - **AccountRegistry**: Maps users to their personal agents
 - **VerificationServicesRegistry**: Tracks registered verification services and their capabilities
 

@@ -6,9 +6,9 @@ The official documentation site for Nava, built with [Docusaurus](https://docusa
 
 The docs are organized by topic under [`docs/`](./docs):
 
-- **Introduction** — what Nava is, architecture overview, and core concepts (Arbiter, Navachain, execution escrow).
+- **Introduction** — what Nava is, architecture overview, and core concepts (Guardian, Navachain, execution escrow).
 - **Guides** — practical walkthroughs: quickstart, authentication, SDK integration, MCP server, skills, and Nava Claw.
-- **Arbiter** — deep dive on the Arbiter: overview, validation API, and extension points.
+- **Guardian** — deep dive on the Guardian: overview, validation API, and extension points.
 - **Network** — on-chain contracts, Navachain details, and public endpoints.
 - **API Reference** — authentication, account management, transactions, and environment variables.
 
@@ -47,4 +47,3 @@ Contributions to docs are welcome — typo fixes, clarifications, new guides, or
 - Prefer short, scannable sentences and code examples over long prose.
 - Use relative links between doc pages so they survive restructuring.
 - Put images in `static/img/` and reference them with `/img/your-image.png`.
-
