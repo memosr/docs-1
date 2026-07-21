@@ -1,12 +1,19 @@
 # Dependencies
 node_modules/
 
-# Production
+# Vocs production output
 build/
+dist/
+.vocs/
+.netlify/
+netlify-functions/
+src/pages.gen.ts
+.superpowers/
 
-# Generated files
-.docusaurus/
-.cache-loader
+# Playwright transient output (keep tests/**-snapshots tracked)
+test-results/
+playwright-report/
+blob-report/
 
 # Misc
 .DS_Store

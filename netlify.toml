@@ -1,0 +1,40 @@
+[build]
+  command = "pnpm build"
+  publish = "build/public"
+
+[functions]
+  directory = "netlify-functions"
+  included_files = ["private/**", "build/server/**", "build/server/vocs.config.js"]
+
+[build.environment]
+  NETLIFY = "1"
+
+[[headers]]
+  for = "/api/og"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/api/mcp*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/api/messages*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/api/feedback"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/api/search"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"

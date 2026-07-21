@@ -1,0 +1,77 @@
+---
+showSidebar: false
+outline: true
+content:
+  width: full
+---
+
+import { OperatorGuide } from '../../components/OperatorGuide'
+
+<OperatorGuide currentStep="start">
+
+# Agent Operator Guide [Developer Preview]
+
+Register an agent, put a deliberately scoped policy around it, and operate it
+from the Nava Guardian dashboard. This is a product guide for Agent Operators,
+not a service-deployment guide.
+
+## What you will accomplish
+
+By the end of this guide, you will have:
+
+- associated the agent with its execution wallets and context;
+- activated a restrictive, reviewed policy;
+- stored its one-time API key safely;
+- learned how to monitor activity and investigate verdicts; and
+- established a controlled process for changing policy versions.
+
+## Before you begin
+
+Have Agent Operator access, the addresses of every wallet the agent controls,
+its intended venue and network, an approved secret manager, and a test wallet or
+testnet workflow where the execution context supports one.
+
+## The end-to-end journey
+
+::::steps
+
+##### Register and connect
+
+Name the agent, choose its execution context, and associate all of its wallets.
+
+##### Configure and review
+
+Start from a restrictive template, review every limit, finish setup, and store
+the one-time API key.
+
+##### Monitor activity
+
+Use dashboard statistics, agent status, and recent activity to understand what
+the agent is attempting.
+
+##### Investigate verdicts
+
+Read the outcome, primary reason, policy version, and check evidence before
+deciding what to do next.
+
+##### Change a policy
+
+Create a controlled new version, review the difference, and confirm which
+version is active.
+
+##### Troubleshoot safely
+
+Resolve identity, policy, data, or action problems without bypassing Nava
+Guardian or weakening sanctions controls.
+
+::::
+
+:::info[Preview execution boundary]
+
+The preview version of Nava Guardian is **verdict-only and advisory**. For the
+precise handoff between the verdict and venue submission, read
+[Execution safety](/guardian/execution-ownership).
+
+:::
+
+</OperatorGuide>

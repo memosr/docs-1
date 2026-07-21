@@ -1,0 +1,83 @@
+# Architecture Overview
+
+A high-level guide to how Nava Guardian fits together, aimed at
+developers integrating with the platform.
+
+## System Diagram
+
+```mermaid
+flowchart LR
+    subgraph User Layer
+        U[User / dApp]
+    end
+
+    subgraph Builder Layer
+        EA[Agent / integrating builder]
+    end
+
+    subgraph Verification Layer
+        NS[Nava Service - Developer Preview]
+        G[Nava Guardian - Developer Preview]
+        P[Active per-agent policy]
+        DB[(Verdict metadata database)]
+    end
+
+    subgraph External Venue
+        V[Supported protocol]
+    end
+
+    U -->|instruction| EA
+    EA -->|structured proposed action| NS
+    NS --> G
+    G -->|resolve| P
+    G -->|store| DB
+    G -->|pending / approved / rejected| NS
+    NS -->|verdict| EA
+    EA -->|submit only after approval| V
+```
+
+## Transaction Lifecycle
+
+1. **User instructs the agent.** The instruction can describe the desired
+   operation, such as swapping an asset with a defined slippage limit.
+2. **Agent builds an action.** The agent or integrating builder constructs the
+   structured action it proposes to submit.
+3. **Builder requests a verdict.** The structured proposed action is sent to
+   Nava Guardian through the documented Nava Service boundary.
+4. **Nava Guardian resolves policy.** Nava Guardian decodes the action and resolves the
+   active policy for the agent.
+5. **Nava Guardian evaluates checks.** Applicable deterministic checks evaluate the
+   decoded action against that policy. The live approval path does not use an
+   LLM or reason over free-form intent text.
+6. **Nava Guardian stores and returns the verdict.** Database-backed metadata tracks
+   a `pending`, `approved`, or `rejected` outcome with reason codes and evidence.
+7. **Builder handles the verdict.** The builder keeps pending actions paused,
+   does not submit rejected actions, and may sign and submit the exact approved
+   action through its own venue integration.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Builder as Agent / builder
+    participant Service as Nava Service
+    participant Guardian as Nava Guardian
+    participant Store as Verdict metadata database
+    participant Venue
+
+    User->>Builder: Instruct agent
+    Builder->>Builder: Build structured action
+    Builder->>Service: Submit proposed action
+    Service->>Guardian: Request policy verdict
+    Guardian->>Guardian: Decode action and evaluate deterministic checks
+    Guardian->>Store: Store verdict metadata
+    Guardian-->>Service: pending / approved / rejected
+    Service-->>Builder: Return verdict
+    alt Approved
+        Builder->>Venue: Sign and submit approved action
+    else Pending or rejected
+        Builder->>Builder: Keep action paused
+    end
+```
+
+See the [Nava Guardian overview](/introduction/guardian) for the product boundary
+and current Developer Preview capabilities.

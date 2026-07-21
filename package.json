@@ -2,49 +2,42 @@
   "name": "navalabs",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "pnpm@10.33.3",
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "dev": "vite",
+    "build": "vocs build && pnpm prepare:server-runtime && pnpm check:deploy-output",
+    "prepare:server-runtime": "node scripts/prepare-server-runtime.mjs",
+    "preview": "node build/preview.js",
+    "typecheck": "tsc",
+    "test:claims": "node --test scripts/check-doc-claims.test.mjs",
+    "check:claims": "node scripts/check-doc-claims.mjs",
+    "test:vocs": "node --test scripts/check-vocs-site.test.mjs scripts/check-deploy-output.test.mjs scripts/check-advanced-vocs.test.mjs scripts/prepare-server-runtime.test.mjs",
+    "test:examples": "node --test examples/guardian-node/index.test.mjs",
+    "test:interactive": "node --test scripts/interactive-models.test.mjs",
+    "check:deploy-output": "node scripts/check-deploy-output.mjs",
+    "test:dev": "playwright test --config playwright.dev.config.ts",
+    "test:visual": "playwright test",
+    "serve:visual": "pnpm build && node scripts/serve-visual.mjs"
   },
   "dependencies": {
-    "@docusaurus/core": "3.8.1",
-    "@docusaurus/preset-classic": "3.8.1",
-    "@docusaurus/theme-mermaid": "3.8.1",
-    "@docusaurus/theme-search-algolia": "^3.8.1",
-    "@easyops-cn/docusaurus-search-local": "^0.51.1",
-    "@mdx-js/react": "^3.0.0",
-    "clsx": "^2.0.0",
-    "prism-react-renderer": "^2.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "esast-util-from-js": "^2.0.1",
+    "hono": "^4.12.14",
+    "mermaid": "^11.14.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "vite": "^8.1.5",
+    "vocs": "^2.6.1",
+    "waku": "^1.0.0-beta.7"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.8.1",
-    "@docusaurus/tsconfig": "3.8.1",
-    "@docusaurus/types": "3.8.1",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.13.3",
+    "@types/react": "19.1.8",
+    "@vitejs/plugin-react": "^6.0.2",
     "typescript": "~5.6.2"
   },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
-  },
   "engines": {
-    "node": ">=18.0"
+    "node": "^22.15.0 || ^24.0.0 || ^26.0.0"
   }
 }

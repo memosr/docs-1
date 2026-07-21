@@ -1,0 +1,77 @@
+---
+showSidebar: false
+outline: true
+content:
+  width: full
+---
+
+import { OperatorGuide } from '../../components/OperatorGuide'
+
+<OperatorGuide currentStep="troubleshoot">
+
+# Troubleshooting [Developer Preview]
+
+Diagnose the agent identity, active policy, proposed action, and available
+evidence before changing anything.
+
+The preview version of Nava Guardian is **verdict-only and advisory**. See
+[Execution safety](/guardian/execution-ownership) for the handoff from verdict
+to execution.
+
+## Agent or wallet mismatch
+
+**What you see:** the wrong policy, an unexpected agent, or a wallet that is
+missing from the agent record.
+
+**What to do:** compare the proposing wallet with every wallet associated with
+the agent. Correct the registration through the dashboard. Do not reuse another
+agent's credential.
+
+## An older policy is still active
+
+**What you see:** the verdict cites an earlier version or a recent edit does not
+affect the result.
+
+**What to do:** open policy history, confirm the intended version, and activate
+the reviewed configuration before sending a new controlled action.
+
+## The action is unsupported or malformed
+
+**What you see:** the action cannot be decoded, or its venue, network, contract,
+or function does not match the configured context.
+
+**What to do:** verify the action shape and exact identifiers. Rebuild the
+action for a supported scope rather than broadening the policy.
+
+## Required data is unavailable
+
+**What you see:** the verdict reports unavailable or stale evidence.
+
+**What to do:** identify the affected dependency, wait for usable data, and
+retry only when the action can be evaluated. Unavailable data is not approval.
+
+## No activity appears
+
+**What you see:** the dashboard has no record after the agent proposes an
+action.
+
+**What to do:** verify the workspace, agent identity, wallet, credential, and
+active policy without printing the secret. Use the request identifier,
+timestamp, agent name, and redacted evidence when escalating.
+
+## Safety rules during investigation
+
+- Keep missing, pending, and rejected actions paused.
+- Never bypass Nava Guardian to work around a verdict.
+- Never weaken sanctions controls to make an action pass.
+- Never paste a full agent API key into logs, tickets, source control, or chat.
+- Change one scoped policy setting at a time and verify the next verdict.
+
+:::info[Developer Preview workflow]
+
+Use the request, active policy version, outcome, primary reason, and check
+evidence to diagnose preview behaviour.
+
+:::
+
+</OperatorGuide>

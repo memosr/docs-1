@@ -1,0 +1,47 @@
+name: Docs quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-quality:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.3
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium
+      - name: Test claim checker
+        run: pnpm test:claims
+      - name: Audit documentation claims
+        run: pnpm check:claims
+      - name: Test Vocs contracts
+        run: pnpm test:vocs
+      - name: Test executable examples
+        run: pnpm test:examples
+      - name: Test interactive documentation models
+        run: pnpm test:interactive
+      - name: Typecheck project sources
+        run: pnpm typecheck
+      - name: Test development runtime
+        run: pnpm test:dev
+      - name: Build production docs
+        run: pnpm build
+      - name: Test visual baselines
+        run: pnpm test:visual

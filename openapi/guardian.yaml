@@ -1,0 +1,363 @@
+openapi: 3.1.0
+info:
+  title: Nava Guardian API
+  version: 0.1.0-preview
+  description: >-
+    Developer Preview API for submitting a structured proposed action through
+    Nava Service and reading the resulting Nava Guardian policy verdict.
+servers:
+  - url: https://api.example.navalabs.ai
+    description: Replace with the Nava Service URL supplied for your preview environment.
+tags:
+  - name: Actions
+    description: Submit and inspect proposed actions.
+paths:
+  /transactions:
+    post:
+      tags: [Actions]
+      summary: Submit a proposed action
+      description: >-
+        Creates a policy-evaluation request. Do not automatically retry an
+        uncertain submission because the Developer Preview does not expose an
+        idempotency key.
+      operationId: submitGuardianAction
+      security:
+        - AgentApiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposedActionRequest'
+            examples:
+              uniswap:
+                summary: Placeholder Uniswap action
+                value:
+                  escrowAddress: '0x1111111111111111111111111111111111111111'
+                  prompt: Swap a placeholder amount using the configured policy.
+                  proposedTx:
+                    protocol: uniswap
+                    chainId: 11155111
+                    to: '0x2222222222222222222222222222222222222222'
+                    data: '0x'
+                    value: '0x0'
+                  metadata:
+                    environment: test
+                  arbiter: policy
+      responses:
+        '201':
+          description: Transaction request created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedTransaction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /transactions/{requestHash}/approval-status:
+    get:
+      tags: [Actions]
+      summary: Read the Nava Guardian verdict
+      description: >-
+        Returns the approval-status envelope. A missing, null, or pending
+        verdict is not approval; keep the action paused and retry within a
+        bounded deadline.
+      operationId: getGuardianApprovalStatus
+      security:
+        - AgentApiKey: []
+      parameters:
+        - name: requestHash
+          in: path
+          required: true
+          description: Exact request hash returned by the submit operation.
+          schema:
+            type: string
+            pattern: '^0x[0-9a-fA-F]{64}$'
+      responses:
+        '200':
+          description: Approval-status envelope.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalStatusEnvelope'
+              examples:
+                approved:
+                  value:
+                    verdict:
+                      schemaVersion: 1
+                      outcome: approved
+                      reasonCode: allowed
+                      humanReason: The action satisfies the configured policy.
+                      triggeringPolicyField: null
+                      checks:
+                        - checkId: venue
+                          status: passed
+                          code: null
+                          humanReason: The venue is configured.
+                          triggeringPolicyField: null
+                      evidence:
+                        decodedAction: { protocol: uniswap, chainId: 11155111 }
+                        observations: {}
+                        sources: []
+                      policyVersion: 3
+                      latencyMs: 42
+                      dataFreshness: { overall: fresh, sources: [] }
+                      trust: { level: high, notes: null }
+                      redaction: { redacted: false, fields: [] }
+                      usdNotional: null
+                      timestamp: '2026-07-20T12:00:00.000Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Request hash not found.
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+components:
+  securitySchemes:
+    AgentApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: Agent-scoped API key. Never place this value in a URL or log.
+  schemas:
+    ProposedActionRequest:
+      type: object
+      additionalProperties: false
+      required: [escrowAddress, prompt, proposedTx]
+      properties:
+        escrowAddress:
+          type: string
+          description: Registered wallet for the proposed chain.
+        prompt:
+          type: string
+          minLength: 1
+          description: Human-readable description; not used for free-form policy reasoning.
+        proposedTx:
+          type: object
+          required: [protocol, chainId]
+          additionalProperties: true
+          properties:
+            protocol:
+              type: string
+            chainId:
+              type: integer
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Optional non-secret context.
+        contextLogs:
+          type: object
+          additionalProperties: true
+          description: Optional non-sensitive debugging context.
+        executionSignature:
+          type: string
+        arbiter:
+          type: string
+          const: policy
+    CreatedTransaction:
+      type: object
+      required: [requestHash]
+      additionalProperties: true
+      properties:
+        id:
+          type: string
+        requestHash:
+          type: string
+          pattern: '^0x[0-9a-fA-F]{64}$'
+        description:
+          type: string
+        status:
+          type: string
+          description: Transaction lifecycle state, not the Nava Guardian verdict.
+    ApprovalStatusEnvelope:
+      type: object
+      additionalProperties: true
+      properties:
+        verdict:
+          oneOf:
+            - $ref: '#/components/schemas/GuardianVerdict'
+            - type: 'null'
+    GuardianVerdict:
+      type: object
+      additionalProperties: false
+      required:
+        - schemaVersion
+        - outcome
+        - reasonCode
+        - humanReason
+        - triggeringPolicyField
+        - checks
+        - evidence
+        - policyVersion
+        - latencyMs
+        - dataFreshness
+        - trust
+        - redaction
+        - usdNotional
+        - timestamp
+      properties:
+        schemaVersion:
+          type: integer
+          const: 1
+        outcome:
+          type: string
+          enum: [pending, approved, rejected]
+        reasonCode:
+          $ref: '#/components/schemas/ReasonCode'
+        humanReason:
+          type: string
+        triggeringPolicyField:
+          type: [string, 'null']
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckResult'
+        evidence:
+          $ref: '#/components/schemas/Evidence'
+        policyVersion:
+          type: [integer, 'null']
+        latencyMs:
+          type: integer
+          minimum: 0
+        dataFreshness:
+          $ref: '#/components/schemas/DataFreshness'
+        trust:
+          $ref: '#/components/schemas/Trust'
+        redaction:
+          $ref: '#/components/schemas/Redaction'
+        usdNotional:
+          type: [number, 'null']
+          minimum: 0
+        timestamp:
+          type: string
+          format: date-time
+    CheckResult:
+      type: object
+      additionalProperties: false
+      required: [checkId, status, code, humanReason, triggeringPolicyField]
+      properties:
+        checkId:
+          type: string
+          enum:
+            - venue
+            - chain
+            - contract_selector
+            - asset
+            - recipient
+            - side
+            - slippage_guard
+            - execution_price_bound
+            - leverage
+            - sanctions
+            - sink_recipient
+            - per_tx_cap
+        status:
+          type: string
+          enum: [passed, failed, not_checked]
+        code:
+          oneOf:
+            - $ref: '#/components/schemas/ViolationCode'
+            - type: 'null'
+        humanReason:
+          type: string
+        triggeringPolicyField:
+          type: [string, 'null']
+    ReasonCode:
+      oneOf:
+        - type: string
+          enum: [allowed, pending, decode_failure, data_unavailable]
+        - $ref: '#/components/schemas/ViolationCode'
+    ViolationCode:
+      type: string
+      enum:
+        - venue_not_allowed
+        - chain_not_allowed
+        - contract_or_selector_not_allowed
+        - asset_not_in_universe
+        - recipient_not_allowed
+        - side_not_allowed
+        - no_slippage_guard
+        - no_execution_price_bound
+        - leverage_cap_exceeded
+        - sanctioned_address
+        - sink_recipient
+        - per_tx_cap_exceeded
+    Evidence:
+      type: object
+      additionalProperties: false
+      required: [decodedAction, observations, sources]
+      properties:
+        decodedAction:
+          type: [object, 'null']
+          additionalProperties: true
+        observations:
+          type: object
+          additionalProperties: true
+        sources:
+          type: array
+          items: { type: string }
+    DataFreshness:
+      type: object
+      additionalProperties: false
+      required: [overall, sources]
+      properties:
+        overall:
+          type: string
+          enum: [fresh, cached, mixed]
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [source, status, asOf, ageMs]
+            properties:
+              source: { type: string }
+              status: { type: string, enum: [fresh, cached] }
+              asOf: { type: string, format: date-time }
+              ageMs: { type: integer, minimum: 0 }
+    Trust:
+      type: object
+      additionalProperties: false
+      required: [level, notes]
+      properties:
+        level: { type: string, enum: [high, medium, low] }
+        notes: { type: [string, 'null'] }
+    Redaction:
+      type: object
+      additionalProperties: false
+      required: [redacted, fields]
+      properties:
+        redacted: { type: boolean }
+        fields:
+          type: array
+          items: { type: string }
+    Error:
+      type: object
+      additionalProperties: true
+      properties:
+        message: { type: string }
+  responses:
+    BadRequest:
+      description: The action or request body is invalid.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: The agent key is absent or invalid.
+    Forbidden:
+      description: The key lacks scope or does not own this request.
+    RateLimited:
+      description: Request rate exceeded. Do not blindly retry a POST.
+    ServerError:
+      description: Service or dependency failure. Keep the action paused.
