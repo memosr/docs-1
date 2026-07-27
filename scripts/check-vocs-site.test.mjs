@@ -287,6 +287,7 @@ test('publishes only implemented or in-review policy checks in organized tables'
     'Leverage',
     'Sanctions',
     'Sink recipient',
+    'Per-transaction USD cap',
   ];
 
   assert.match(catalog, /\| Check \| What it verifies \|/);
@@ -294,7 +295,11 @@ test('publishes only implemented or in-review policy checks in organized tables'
     assert.match(catalog, new RegExp(`\\| ${check.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')} \\|`));
   }
   assert.match(catalog, /\| Per-transaction USD cap \| The Uniswap action's summed input notional/);
-  assert.match(catalog, /## In review/);
+  assert.match(
+    catalog,
+    /A Hyperliquid `updateLeverage` action does not set leverage above `maxPortfolioLeverage`/,
+  );
+  assert.doesNotMatch(catalog, /## In review/);
 
   for (const checkId of [
     'venue',
@@ -312,6 +317,8 @@ test('publishes only implemented or in-review policy checks in organized tables'
   ]) {
     assert.ok(api.includes(`| \`${checkId}\` |`), checkId);
   }
+
+  assert.match(api, /\| `per_tx_cap` \| Per-transaction USD cap \| Available \|/);
 
   for (const unavailable of ['outflow_24h', 'protocol_exposure']) {
     assert.doesNotMatch(catalog, new RegExp(unavailable));

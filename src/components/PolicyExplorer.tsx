@@ -6,6 +6,7 @@ import { evaluatePolicy, type PolicyExplorerInput, type Venue } from '../lib/pol
 const sharedControls = [
   ['networkAllowed', 'Network is allowed'],
   ['assetAllowed', 'Asset is allowed'],
+  ['sideAllowed', 'Trade side is allowed'],
   ['sanctionsClear', 'Sanctions checks clear'],
 ] as const
 
@@ -15,10 +16,11 @@ const venueControls = {
     ['recipientAllowed', 'Recipient is allowed'],
     ['slippageProtected', 'Slippage is bounded'],
     ['safeRecipient', 'Recipient is not a sink address'],
+    ['perTxCapOk', 'Per-transaction USD cap is within policy'],
   ],
   hyperliquid: [
     ['executionPriceBounded', 'Execution price is bounded'],
-    ['leverageAllowed', 'Leverage is within policy'],
+    ['leverageAllowed', 'updateLeverage is within maxPortfolioLeverage'],
   ],
 } as const
 
@@ -26,11 +28,13 @@ const initialState: PolicyExplorerInput = {
   venue: 'uniswap',
   networkAllowed: true,
   assetAllowed: true,
+  sideAllowed: true,
   sanctionsClear: true,
   contractAllowed: true,
   recipientAllowed: true,
   slippageProtected: true,
   safeRecipient: true,
+  perTxCapOk: true,
   executionPriceBounded: true,
   leverageAllowed: true,
 }

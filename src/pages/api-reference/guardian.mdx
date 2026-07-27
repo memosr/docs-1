@@ -125,7 +125,7 @@ Read the request's approval envelope and Nava Guardian verdict.
 
 Each `checks[]` item contains a `checkId`, `status`, optional failure `code`,
 human-readable reason, and optional triggering policy field. The table below is
-the complete implemented and in-review check contract. See [Policy checks](/guardian/policy-checks)
+the complete published preview check contract. See [Policy checks](/guardian/policy-checks)
 for human-readable behavior and applicability.
 
 | `checkId` | Human-readable check | Availability | Failure `code` |
@@ -141,7 +141,7 @@ for human-readable behavior and applicability.
 | `leverage` | Leverage | Available | `leverage_cap_exceeded` |
 | `sanctions` | Sanctions | Available | `sanctioned_address` |
 | `sink_recipient` | Sink recipient | Available | `sink_recipient` |
-| `per_tx_cap` | Per-transaction USD cap | In review | `per_tx_cap_exceeded` or `data_unavailable` |
+| `per_tx_cap` | Per-transaction USD cap | Available | `per_tx_cap_exceeded` or `data_unavailable` |
 
 | `checks[].status` | Meaning |
 | --- | --- |
