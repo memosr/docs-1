@@ -1,0 +1,163 @@
+---
+layout: minimal
+title: Nava documentation
+description: Deterministic policy verdicts for agentic finance.
+searchPriority: 10
+---
+
+import { BrandMotion } from '../components/BrandMotion'
+
+<div className="docs-home">
+  <section className="docs-home__hero" aria-labelledby="docs-home-label">
+    <div className="docs-home__hero-copy">
+      <p className="docs-home__eyebrow" id="docs-home-label"><span aria-hidden="true"></span>Developer documentation</p>
+
+      <p className="docs-home__lede">Build agent action flows with Nava Guardian, integrate x402 payments with Nava Gateway, or start from the NavaClaw harness.</p>
+
+      <div className="docs-home__actions">
+        <a className="docs-home__button docs-home__button--primary" href="/guardian/developers/overview">Start with Nava Guardian <span aria-hidden="true">→</span></a>
+        <a className="docs-home__button docs-home__button--secondary" href="/api/guardian">Explore the API <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <p className="docs-home__preview-note">Nava products are currently in Developer Preview.</p>
+    </div>
+
+    <div className="docs-home__visual" aria-label="Nava Guardian policy verdict preview">
+      <BrandMotion />
+
+      <div className="docs-home__verdict-card">
+        <div className="docs-home__verdict-header">
+          <span className="docs-home__product-mark">
+            <img src="/img/guardian-icon.svg" alt="" />
+          </span>
+          <span>
+            <small>Nava Guardian</small>
+            <strong>Policy verdict</strong>
+          </span>
+          <span className="docs-home__status docs-home__status--approved">Approved</span>
+        </div>
+
+        <div className="docs-home__check-list">
+          <span><i aria-hidden="true">✓</i> Venue allowed <strong>Passed</strong></span>
+          <span><i aria-hidden="true">✓</i> Asset allowed <strong>Passed</strong></span>
+          <span><i aria-hidden="true">✓</i> Recipient allowed <strong>Passed</strong></span>
+        </div>
+
+        <div className="docs-home__verdict-meta">
+          <span>Request hash</span>
+          <code>0x7d3a…91e4</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section className="docs-home__section" aria-labelledby="products-title">
+    <div className="docs-home__section-heading">
+      <p className="docs-home__eyebrow">Products</p>
+      <h1 id="products-title">Choose your integration path.</h1>
+      <p>Start with the product that owns the decision you need to make.</p>
+    </div>
+
+    <div className="docs-home__product-grid">
+      <a className="docs-home__product-card docs-home__product-card--featured" href="/guardian/overview">
+        <span className="docs-home__card-topline">
+          <img src="/img/nava-logomark-red.svg" alt="" />
+          <small>Developer Preview</small>
+        </span>
+        <div className="docs-home__card-body">
+          <span className="docs-home__card-number">01</span>
+          <h3>Nava Guardian</h3>
+          <p>Evaluate a proposed financial action against the active policy before execution.</p>
+        </div>
+        <span className="docs-home__card-link">Explore Guardian <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a className="docs-home__product-card" href="/gateway/overview">
+        <span className="docs-home__card-topline">
+          <img src="/img/nava-logomark-red.svg" alt="" />
+          <small>Developer Preview</small>
+        </span>
+        <div className="docs-home__card-body">
+          <span className="docs-home__card-number">02</span>
+          <h3>Nava Gateway</h3>
+          <p>Add policy-aware x402 payment gating to a resource server or facilitator.</p>
+        </div>
+        <span className="docs-home__card-link">Explore Gateway <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a className="docs-home__product-card" href="/guides/nava-claw">
+        <span className="docs-home__card-topline">
+          <img src="/img/nava-logomark-red.svg" alt="" />
+          <small>Developer Preview</small>
+        </span>
+        <div className="docs-home__card-body">
+          <span className="docs-home__card-number">03</span>
+          <h3>NavaClaw</h3>
+          <p>Build from a DeFi-focused agent harness based on NanoClaw.</p>
+        </div>
+        <span className="docs-home__card-link">Set up NavaClaw <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section className="docs-home__flow" aria-labelledby="flow-title">
+    <div className="docs-home__flow-copy">
+      <p className="docs-home__eyebrow">The Guardian flow</p>
+      <h2 id="flow-title">One exact action. One policy decision.</h2>
+      <p>Nava Guardian evaluates structured action data and returns a versioned verdict your integration can use in its execution flow.</p>
+      <a href="/guardian/execution-ownership">Understand execution safety <span aria-hidden="true">→</span></a>
+    </div>
+
+    <ol className="docs-home__flow-steps">
+      <li>
+        <span>01</span>
+        <div>
+          <small>Proposed action</small>
+          <strong>Construct the exact request</strong>
+          <code>POST /actions</code>
+        </div>
+      </li>
+      <li>
+        <span>02</span>
+        <div>
+          <small>Policy checks</small>
+          <strong>Evaluate the active policy</strong>
+          <code>venue · asset · recipient</code>
+        </div>
+      </li>
+      <li>
+        <span>03</span>
+        <div>
+          <small>Versioned verdict</small>
+          <strong>Handle the decision</strong>
+          <code>pending · approved · rejected</code>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section className="docs-home__section docs-home__section--start" aria-labelledby="start-title">
+    <div className="docs-home__section-heading">
+      <p className="docs-home__eyebrow">Start here</p>
+      <h2 id="start-title">Find the shortest path to working code.</h2>
+    </div>
+
+    <div className="docs-home__start-grid">
+      <a href="/guardian/developers/overview">
+        <small>Agent builders</small>
+        <strong>Integrate Nava Guardian</strong>
+        <span>Submit actions, handle verdicts, and keep execution safe. <b aria-hidden="true">→</b></span>
+      </a>
+      <a href="/operators">
+        <small>Agent operators</small>
+        <strong>Configure and review</strong>
+        <span>Register agents, set policies, and investigate activity. <b aria-hidden="true">→</b></span>
+      </a>
+      <a href="/api/guardian">
+        <small>Reference</small>
+        <strong>Explore the APIs</strong>
+        <span>Inspect schemas and try Nava Guardian and Gateway requests. <b aria-hidden="true">↗</b></span>
+      </a>
+    </div>
+  </section>
+</div>

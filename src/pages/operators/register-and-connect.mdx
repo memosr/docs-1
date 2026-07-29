@@ -1,0 +1,57 @@
+---
+showSidebar: false
+outline: true
+content:
+  width: full
+---
+
+import { OperatorGuide } from '../../components/OperatorGuide'
+import { RegistrationSpecimen } from '../../components/OperatorSpecimens'
+
+<OperatorGuide currentStep="register">
+
+# Register and connect an agent [Developer Preview]
+
+Create the identity Nava Guardian will use to resolve the agent's policy, then
+associate every wallet from which that agent may propose an action.
+
+<RegistrationSpecimen />
+
+## What you need
+
+- A clear name for the agent and environment.
+- Every execution-wallet address the agent controls.
+- The intended venue, network, and operating context.
+- Access to the workspace in which the agent should appear.
+
+## Register the agent
+
+1. Select **New agent** from the dashboard.
+2. Enter a purpose-specific name, such as `treasury-swap-testnet`.
+3. Choose the execution context that matches the agent's first job.
+4. Add every wallet the agent controls, checking each address character by
+   character.
+5. Remove any wallet that does not belong to this agent.
+6. Continue to policy configuration.
+
+One agent should describe one coherent operating purpose. Do not use a broad
+name or wallet set to imply authority that its policy does not grant.
+
+## Confirm the registration
+
+Before continuing, verify that the dashboard shows:
+
+- the expected agent name;
+- all and only the intended wallets;
+- the correct network and venue context; and
+- the onboarding stepper on **Configure policy**.
+
+:::warning[Wallet scope matters]
+
+A policy resolved for one registered wallet does not automatically authorize a
+different wallet. Correct a mismatch in the dashboard rather than reusing
+another agent's credentials.
+
+:::
+
+</OperatorGuide>

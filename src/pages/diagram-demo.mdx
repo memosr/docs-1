@@ -1,0 +1,261 @@
+---
+layout: minimal
+title: Diagram system comparison
+description: Side-by-side comparison of the current Mermaid diagrams and a branded Nava diagram system.
+---
+
+import { BrandedBoundaryDiagram } from '../components/BrandedBoundaryDiagram'
+import {
+  BrandedPaymentLifecycleDiagram,
+  BrandedSystemArchitectureDiagram,
+  BrandedTransactionLifecycleDiagram,
+  BrandedVerdictLifecycleDiagram,
+} from '../components/BrandedDocsDiagrams'
+
+<div className="diagram-demo">
+  <header className="diagram-demo__intro">
+    <p className="diagram-demo__eyebrow"><span aria-hidden="true"></span>Visual direction</p>
+    <h1>Diagram system comparison</h1>
+    <p>Every current docs diagram shown with its Mermaid default and a proposed Nava-native diagram system.</p>
+  </header>
+
+  <div className="diagram-comparison">
+    <section className="diagram-comparison__panel diagram-comparison__panel--old" aria-label="Current Mermaid diagram">
+      <header className="diagram-comparison__header">
+        <div>
+          <p>Current</p>
+          <h2>Default Mermaid output</h2>
+        </div>
+        <span>Before</span>
+      </header>
+
+      <div className="diagram-comparison__old-frame">
+
+```mermaid
+flowchart LR
+  A[Builder creates structured action] --> B[POST /transactions]
+  B --> C[Nava Guardian evaluates active policy]
+  C --> D[GET approval-status]
+  D -->|approved| E[Builder may submit to venue]
+  D -->|pending, rejected, or unavailable| F[Builder pauses action]
+```
+
+      </div>
+
+      <footer className="diagram-comparison__diagnosis" aria-label="Current diagram issues">
+        <span>Default theme</span>
+        <span>Ownership implicit</span>
+        <span>Labels shrink to fit</span>
+      </footer>
+    </section>
+
+    <section className="diagram-comparison__panel diagram-comparison__panel--new" aria-label="Branded Nava diagram">
+      <BrandedBoundaryDiagram kicker="New proposal" />
+    </section>
+  </div>
+
+  <section className="diagram-demo__case" aria-labelledby="system-architecture-title">
+    <header className="diagram-demo__case-intro">
+      <p className="diagram-demo__eyebrow">Architecture map</p>
+      <h2 id="system-architecture-title">System architecture</h2>
+      <p>Make ownership and the internal policy loop visible before showing implementation detail.</p>
+    </header>
+
+    <div className="diagram-comparison">
+      <section className="diagram-comparison__panel diagram-comparison__panel--old" aria-label="Current system architecture">
+        <header className="diagram-comparison__header">
+          <div><p>Current</p><h3>Default Mermaid output</h3></div>
+          <span>Before</span>
+        </header>
+        <div className="diagram-comparison__old-frame">
+
+```mermaid
+flowchart LR
+    subgraph User Layer
+        U[User / dApp]
+    end
+    subgraph Builder Layer
+        EA[Agent / integrating builder]
+    end
+    subgraph Verification Layer
+        NS[Nava Service - Developer Preview]
+        G[Nava Guardian - Developer Preview]
+        P[Active per-agent policy]
+        DB[(Verdict metadata database)]
+    end
+    subgraph External Venue
+        V[Supported protocol]
+    end
+    U -->|instruction| EA
+    EA -->|structured proposed action| NS
+    NS --> G
+    G -->|resolve| P
+    G -->|store| DB
+    G -->|pending / approved / rejected| NS
+    NS -->|verdict| EA
+    EA -->|submit only after approval| V
+```
+
+        </div>
+        <footer className="diagram-comparison__diagnosis" aria-label="Current system architecture issues">
+          <span>Four anonymous subgraphs</span><span>Policy loop is buried</span><span>Ownership is subtle</span>
+        </footer>
+      </section>
+
+      <section className="diagram-comparison__panel diagram-comparison__panel--new" aria-label="Branded system architecture">
+        <BrandedSystemArchitectureDiagram kicker="New proposal" />
+      </section>
+    </div>
+  </section>
+
+  <section className="diagram-demo__case" aria-labelledby="transaction-lifecycle-title">
+    <header className="diagram-demo__case-intro">
+      <p className="diagram-demo__eyebrow">Sequence</p>
+      <h2 id="transaction-lifecycle-title">Transaction lifecycle</h2>
+      <p>Preserve the order of operations while separating the decision from the execution handoff.</p>
+    </header>
+
+    <div className="diagram-comparison">
+      <section className="diagram-comparison__panel diagram-comparison__panel--old" aria-label="Current transaction lifecycle">
+        <header className="diagram-comparison__header">
+          <div><p>Current</p><h3>Default Mermaid output</h3></div>
+          <span>Before</span>
+        </header>
+        <div className="diagram-comparison__old-frame">
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Builder as Agent / builder
+    participant Service as Nava Service
+    participant Guardian as Nava Guardian
+    participant Store as Verdict metadata database
+    participant Venue
+    User->>Builder: Instruct agent
+    Builder->>Builder: Build structured action
+    Builder->>Service: Submit proposed action
+    Service->>Guardian: Request policy verdict
+    Guardian->>Guardian: Decode action and evaluate deterministic checks
+    Guardian->>Store: Store verdict metadata
+    Guardian-->>Service: pending / approved / rejected
+    Service-->>Builder: Return verdict
+    alt Approved
+        Builder->>Venue: Sign and submit approved action
+    else Pending or rejected
+        Builder->>Builder: Keep action paused
+    end
+```
+
+        </div>
+        <footer className="diagram-comparison__diagnosis" aria-label="Current transaction lifecycle issues">
+          <span>Six dense columns</span><span>Labels shrink to fit</span><span>Outcome branch is buried</span>
+        </footer>
+      </section>
+
+      <section className="diagram-comparison__panel diagram-comparison__panel--new" aria-label="Branded transaction lifecycle">
+        <BrandedTransactionLifecycleDiagram kicker="New proposal" />
+      </section>
+    </div>
+  </section>
+
+  <section className="diagram-demo__case" aria-labelledby="verdict-lifecycle-title">
+    <header className="diagram-demo__case-intro">
+      <p className="diagram-demo__eyebrow">State flow</p>
+      <h2 id="verdict-lifecycle-title">Compact verdict lifecycle</h2>
+      <p>Keep processing stages calm and reserve semantic color for the terminal decision.</p>
+    </header>
+
+    <div className="diagram-comparison">
+      <section className="diagram-comparison__panel diagram-comparison__panel--old" aria-label="Current verdict lifecycle">
+        <header className="diagram-comparison__header">
+          <div><p>Current</p><h3>Default Mermaid output</h3></div>
+          <span>Before</span>
+        </header>
+        <div className="diagram-comparison__old-frame">
+
+```mermaid
+flowchart LR
+  A[Submit proposed action] --> B[Resolve active per-agent policy]
+  B --> C[Evaluate deterministic checks]
+  C --> D[pending verdict]
+  D --> E[approved or rejected]
+```
+
+        </div>
+        <footer className="diagram-comparison__diagnosis" aria-label="Current verdict lifecycle issues">
+          <span>Status semantics absent</span><span>Evidence is invisible</span><span>Outcomes are merged</span>
+        </footer>
+      </section>
+
+      <section className="diagram-comparison__panel diagram-comparison__panel--new" aria-label="Branded verdict lifecycle">
+        <BrandedVerdictLifecycleDiagram kicker="New proposal" />
+      </section>
+    </div>
+  </section>
+
+  <section className="diagram-demo__case" aria-labelledby="payment-lifecycle-title">
+    <header className="diagram-demo__case-intro">
+      <p className="diagram-demo__eyebrow">Payment sequence</p>
+      <h2 id="payment-lifecycle-title">Gateway payment lifecycle</h2>
+      <p>Separate quote, verification, and settlement so the fee and merchant payments cannot be mistaken for one another.</p>
+    </header>
+
+    <div className="diagram-comparison">
+      <section className="diagram-comparison__panel diagram-comparison__panel--old" aria-label="Current payment lifecycle">
+        <header className="diagram-comparison__header">
+          <div><p>Current</p><h3>Default Mermaid output</h3></div>
+          <span>Before</span>
+        </header>
+        <div className="diagram-comparison__old-frame">
+
+```mermaid
+sequenceDiagram
+  participant Payer
+  participant Resource
+  participant Facilitator
+  participant Guardian
+  participant Base
+  Payer->>Resource: Request without payment
+  Resource-->>Payer: 402 merchant requirement + optional fee requirement
+  Payer->>Resource: X-PAYMENT with signed authorization(s)
+  Resource->>Facilitator: POST /verify
+  Facilitator->>Facilitator: Verify exact x402 payment and quote binding
+  Facilitator->>Guardian: Submit and poll payment action
+  Guardian-->>Facilitator: Terminal outcome or unavailable
+  opt terminal outcome and fee quoted
+    Facilitator->>Base: Settle verification fee
+  end
+  alt approved and required fee settled
+    Resource->>Facilitator: POST /settle
+    Facilitator->>Base: Settle merchant payment once
+    Resource-->>Payer: 200 + X-PAYMENT-RESPONSE
+  else rejected, timeout, or error
+    Resource-->>Payer: 402 or fail-closed error
+  end
+```
+
+        </div>
+        <footer className="diagram-comparison__diagnosis" aria-label="Current payment lifecycle issues">
+          <span>Five dense participants</span><span>Two settlements look alike</span><span>Failure path is buried</span>
+        </footer>
+      </section>
+
+      <section className="diagram-comparison__panel diagram-comparison__panel--new" aria-label="Branded payment lifecycle">
+        <BrandedPaymentLifecycleDiagram kicker="New proposal" />
+      </section>
+    </div>
+  </section>
+
+  <section className="diagram-demo__principles" aria-labelledby="diagram-principles-title">
+    <div>
+      <p className="diagram-demo__eyebrow">System decisions</p>
+      <h2 id="diagram-principles-title">Brand comes from structure, not decoration.</h2>
+    </div>
+    <ul>
+      <li><strong>Readable first</strong><span>16px labels, shorter copy, generous node spacing.</span></li>
+      <li><strong>Ownership is visible</strong><span>Builder and Guardian steps live in explicit lanes.</span></li>
+      <li><strong>One accent</strong><span>Nava red identifies product-owned steps; status colors remain semantic.</span></li>
+      <li><strong>Responsive by design</strong><span>The numbered flow stacks in order on narrow screens.</span></li>
+    </ul>
+  </section>
+</div>

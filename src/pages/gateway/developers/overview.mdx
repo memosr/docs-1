@@ -1,0 +1,61 @@
+import { Card, Cards, Prompt } from 'vocs'
+
+# Nava Gateway developer overview [Developer Preview]
+
+:::warning[Developer Preview]
+
+Nava Gateway is a **Developer Preview**. The real Nava Guardian payments venue,
+checks, and final payment field contract
+remain incomplete. These interfaces are not a production commitment.
+
+:::
+
+The preview places a Nava Guardian policy verdict between normal x402 verification
+and merchant settlement for EIP-3009 USDC on Base or Base Sepolia. The
+facilitator submits the transfer and sponsors its ETH gas only after the payment
+has passed the applicable gates.
+
+<Prompt value="Integrate the Nava Gateway Developer Preview into this x402 payment flow. Preserve the existing verifier, require an approved Nava Guardian result before settlement, keep payer credentials out of logs, and fail closed on timeout, malformed response, or missing verdict." />
+
+## Choose a path
+
+<Cards>
+  <Card title="Resource server + Nava facilitator" description="Use paymentGate or createResourceGate to protect a Fastify resource through the facilitator preview." to="/gateway/developers/protect-a-resource-server" />
+  <Card title="Existing facilitator + Guardian" description="Use withGuardian(theirVerify, config) around your existing x402 verifier." to="/gateway/developers/integrate-a-facilitator" />
+</Cards>
+
+## Shared primitive
+
+Both integration paths use `verifyPayment({ paymentPayload,
+paymentRequirements }, config)`. It maps signed authorization fields into a
+preview `PaymentAction`, submits that action to Guardian, polls within a bounded
+attempt count, and returns a normalized `GuardianResult`. It does not settle a
+payment.
+
+Use the verdict's `outcome` as the policy decision. Do not create a local
+allowlist of `reasonCode` values; surface unknown codes and the accompanying
+human reason so newer Guardian responses remain diagnosable.
+
+## Security-first checklist
+
+- Treat the payer-scoped Guardian key as a bearer secret.
+- Keep it out of URLs, logs, errors, analytics, and stored payment transcripts.
+- Use the verdict's `outcome`, not a local `reasonCode` allowlist, as the policy
+  decision.
+- Read the [payment lifecycle](/gateway/developers/payment-lifecycle) and
+  [security and limitations](/gateway/developers/security-and-limitations)
+  before experimenting.
+
+:::warning[Unsigned key limitation]
+
+The payer-scoped Guardian key can be supplied as `paymentPayload.navaApiKey`,
+with `GuardianConfig.apiKey` as a fallback. Treat either value as a bearer
+secret: keep it out of URLs, logs, errors, analytics, and stored payment
+transcripts.
+
+In this preview, `navaApiKey` travels in the unsigned x402 envelope. An
+intermediary able to observe or rewrite that envelope may replay the key or
+force fallback behavior. Authenticated binding of Guardian authority to the
+payer is unresolved; do not treat this channel as a final security contract.
+
+:::

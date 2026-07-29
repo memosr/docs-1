@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  title: Nava Gateway API
+  version: 0.1.0-preview
+  description: >-
+    Developer Preview facilitator endpoints for structurally verifying an x402
+    payment, applying Nava Guardian, and settling only an approved merchant payment.
+servers:
+  - url: https://gateway.example.navalabs.ai
+    description: Replace with the facilitator URL supplied for your preview environment.
+tags:
+  - name: Verification
+    description: Quote and verify x402 payments.
+  - name: Settlement
+    description: Settle an exactly approved payment.
+  - name: Service
+    description: Minimal service health.
+paths:
+  /verify:
+    post:
+      tags: [Verification]
+      summary: Verify a payment and apply Nava Guardian
+      description: >-
+        Validates the x402 payment and, when configured, evaluates it with Nava
+        Guardian. This operation never settles the merchant payment.
+      operationId: verifyPayment
+      security:
+        - FacilitatorApiKey: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [paymentPayload, paymentRequirements]
+              properties:
+                paymentPayload: { $ref: '#/components/schemas/PaymentPayload' }
+                paymentRequirements: { $ref: '#/components/schemas/PaymentRequirements' }
+                verificationRequirements:
+                  oneOf:
+                    - $ref: '#/components/schemas/PaymentRequirements'
+                    - type: 'null'
+      responses:
+        '200':
+          description: Verification completed. Read `isValid`; HTTP success alone is not approval.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /settle:
+    post:
+      tags: [Settlement]
+      summary: Settle an approved merchant payment
+      description: >-
+        Requires and consumes an unexpired approval bound to the exact payment
+        before broadcast when Nava Guardian applies. Reconcile uncertain results
+        instead of blindly retrying.
+      operationId: settlePayment
+      security:
+        - FacilitatorApiKey: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [paymentPayload, paymentRequirements]
+              properties:
+                paymentPayload: { $ref: '#/components/schemas/PaymentPayload' }
+                paymentRequirements: { $ref: '#/components/schemas/PaymentRequirements' }
+      responses:
+        '200':
+          description: Logical success or failure. Read `success`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SettlementResult' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /verification/quote:
+    post:
+      tags: [Verification]
+      summary: Fetch verification-fee requirements
+      description: >-
+        Passes the merchant requirement to the configured pricing service. Nava
+        Gateway does not calculate the verification fee.
+      operationId: quoteVerification
+      security:
+        - FacilitatorApiKey: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [resource]
+              properties:
+                resource: { $ref: '#/components/schemas/PaymentRequirements' }
+      responses:
+        '200':
+          description: Fee requirement, or null when pricing is disabled or no fee applies.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [requirements]
+                properties:
+                  requirements:
+                    oneOf:
+                      - $ref: '#/components/schemas/PaymentRequirements'
+                      - type: 'null'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '502':
+          description: Pricing service unavailable.
+  /health:
+    get:
+      tags: [Service]
+      summary: Read minimal service health
+      operationId: getGatewayHealth
+      security: []
+      responses:
+        '200':
+          description: Service is accepting requests.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                additionalProperties: true
+                properties:
+                  status: { type: string, const: ok }
+components:
+  securitySchemes:
+    FacilitatorApiKey:
+      type: apiKey
+      in: header
+      name: x-facilitator-key
+      description: Optional in local development; configure it for a shared preview.
+  schemas:
+    PaymentPayload:
+      type: object
+      additionalProperties: true
+      description: Raw x402 payment payload, including the signed authorization.
+    PaymentRequirements:
+      type: object
+      additionalProperties: true
+      required: [scheme, network, asset, payTo]
+      properties:
+        scheme: { type: string, const: exact }
+        network: { type: string, enum: [base, base-sepolia] }
+        asset: { type: string }
+        payTo: { type: string }
+        price:
+          description: Amount in token base units.
+          oneOf:
+            - type: string
+            - type: object
+              additionalProperties: true
+        resource: { type: string }
+    VerifyResult:
+      type: object
+      required: [isValid]
+      additionalProperties: false
+      properties:
+        isValid: { type: boolean }
+        invalidReason: { type: string }
+        payer: { type: string }
+        guardianStatus: { type: string, enum: [approved, rejected, timeout, error] }
+        guardianReason: { type: string }
+        feeTxHash: { type: string }
+        feeError: { type: string }
+    SettlementResult:
+      type: object
+      required: [success, network]
+      additionalProperties: false
+      properties:
+        success: { type: boolean }
+        txHash: { type: string }
+        errorReason: { type: string }
+        network: { type: string, enum: [base, base-sepolia] }
+        payer: { type: string }
+    Error:
+      type: object
+      additionalProperties: true
+      properties:
+        error: { type: string }
+        message: { type: string }
+  responses:
+    BadRequest:
+      description: Malformed or incomplete payment input.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: The configured facilitator key is absent or invalid.
+    ServerError:
+      description: A required Developer Preview dependency failed; do not grant access.
