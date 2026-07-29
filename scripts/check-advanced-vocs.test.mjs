@@ -16,9 +16,12 @@ test('mounts separate interactive OpenAPI references for Nava Guardian and Nava 
     read('openapi/gateway.yaml'),
   ]);
 
-  assert.match(config, /const siteUrl = 'https:\/\/docs\.navalabs\.ai'/);
-  assert.doesNotMatch(config, /DEPLOY_PRIME_URL/);
-  assert.match(config, /baseUrl:\s*siteUrl/);
+  assert.match(
+    config,
+    /import\s*{\s*docsSiteUrl,\s*resolveDocsBaseUrl\s*}\s*from\s*['"]\.\/scripts\/site-url\.mjs['"]/,
+  );
+  assert.match(config, /const siteUrl = docsSiteUrl/);
+  assert.match(config, /baseUrl:\s*resolveDocsBaseUrl\(process\.env\)/);
   assert.match(config, /titleTemplate:/);
   assert.match(config, /openapi:\s*\[/);
   assert.match(config, /spec:\s*'\.\/openapi\/guardian\.yaml'/);

@@ -7,6 +7,7 @@ import {
 import { sidebar, topNav } from './src/navigation';
 import { docsChangelog } from './src/changelog';
 import { preloadCompatibilityScript } from './src/preload-compatibility';
+import { docsSiteUrl, resolveDocsBaseUrl } from './scripts/site-url.mjs';
 
 const mdxWrapperPath = decodeFileUrlPathname(
   new URL('./src/pages/_mdx-wrapper.tsx', import.meta.url).pathname,
@@ -24,7 +25,7 @@ const ai = process.env.DOCS_ENABLE_AI_SEARCH === 'true' && process.env.OPENAI_AP
     }
   : undefined;
 
-const siteUrl = 'https://docs.navalabs.ai';
+const siteUrl = docsSiteUrl;
 const fontPreloads = [
   {
     rel: 'preload' as const,
@@ -60,7 +61,7 @@ export default defineConfig({
   title: 'Nava Docs',
   titleTemplate: '%s · Nava Docs',
   description: 'Documentation for Nava Guardian and Nava Gateway.',
-  baseUrl: siteUrl,
+  baseUrl: resolveDocsBaseUrl(process.env),
   ogImageUrl: `${siteUrl}/api/og?title=%title&description=%description`,
   basePath: '/',
   outDir: 'build',
