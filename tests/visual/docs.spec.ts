@@ -247,6 +247,15 @@ async function openSettledPage(
   await page.goto(path, { waitUntil: 'networkidle' });
   await expect(page.getByRole('main')).toBeVisible();
   await page.evaluate(async () => {
+    const loadedFaces = await Promise.all([
+      document.fonts.load('400 16px Muoto', 'Nava documentation'),
+      document.fonts.load('700 16px Muoto', 'Nava documentation'),
+      document.fonts.load('400 16px "Muoto Mono"', 'Nava documentation'),
+      document.fonts.load('700 16px "Muoto Mono"', 'Nava documentation'),
+    ]);
+    if (loadedFaces.some((faces) => faces.length === 0)) {
+      throw new Error('Expected all Muoto font faces to load before visual capture.');
+    }
     await document.fonts.ready;
   });
   const logo = page.getByRole('img', { name: 'Logo' });
@@ -304,6 +313,61 @@ test('home desktop dark preserves the current product taxonomy', async ({ page }
   expect(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches)).toBe(true);
 
   await expectViewportScreenshot(page, 'home-dark-desktop.png');
+});
+
+test('home uses the Wednesday dragon motion as the hero backdrop', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openSettledPage(page, '/', { minimal: true });
+
+  const hero = page.getByRole('main').locator('.docs-home__hero');
+  const motion = hero.locator(':scope > video[data-brand-motion="dragon-tail"]');
+  await expect(motion).toHaveCount(1);
+  await expect(motion).toHaveAttribute('poster', '/brand/dragon-tail-3-poster.webp');
+  await expect(motion).toHaveAttribute('src', /\/brand\/dragon-tail-3\.mp4$/);
+  await expect(hero.locator('.docs-home__visual video')).toHaveCount(0);
+
+  const coverage = await hero.evaluate((element) => {
+    const heroRect = element.getBoundingClientRect();
+    const video = element.querySelector(':scope > video[data-brand-motion="dragon-tail"]');
+    const videoRect = video?.getBoundingClientRect();
+    return videoRect
+      ? {
+          height: videoRect.height / heroRect.height,
+          width: videoRect.width / heroRect.width,
+        }
+      : null;
+  });
+
+  expect(coverage).not.toBeNull();
+  expect(coverage?.height).toBeGreaterThanOrEqual(0.99);
+  expect(coverage?.width).toBeGreaterThanOrEqual(0.99);
+});
+
+test('home vertically centers the policy verdict in the motion-backed hero', async ({ page }) => {
+  await openSettledPage(page, '/', { minimal: true });
+
+  const visual = page.getByRole('main').locator('.docs-home__visual');
+  const verdict = visual.locator('.docs-home__verdict-card');
+  const centerOffset = await visual.evaluate((element) => {
+    const visualRect = element.getBoundingClientRect();
+    const verdictRect = element.querySelector('.docs-home__verdict-card')?.getBoundingClientRect();
+    if (!verdictRect) return null;
+
+    return Math.abs(
+      visualRect.top + visualRect.height / 2 - (verdictRect.top + verdictRect.height / 2),
+    );
+  });
+
+  expect(centerOffset).not.toBeNull();
+  expect(centerOffset).toBeLessThanOrEqual(1);
+});
+
+test('home policy verdict uses the Nava success icon for passed checks', async ({ page }) => {
+  await openSettledPage(page, '/', { minimal: true });
+
+  const checks = page.getByRole('main').locator('.docs-home__check-list');
+  await expect(checks.locator('img[src="/img/nava-success.svg"]')).toHaveCount(3);
+  await expect(checks.locator('i')).toHaveCount(0);
 });
 
 test('home mobile exposes usable navigation without horizontal overflow', async ({ page }) => {

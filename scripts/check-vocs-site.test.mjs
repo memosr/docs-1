@@ -147,7 +147,7 @@ test('uses the documented Vocs project contract', async () => {
   assert.equal(pkg.scripts.dev, 'vite');
   assert.equal(
     pkg.scripts.build,
-    'vocs build && pnpm prepare:server-runtime && pnpm check:deploy-output',
+    'vocs build && pnpm prepare:server-runtime && pnpm prepare:deploy-html && pnpm check:deploy-output',
   );
   assert.equal(pkg.scripts.preview, 'node build/preview.js');
   assert.ok(pkg.dependencies.vocs);

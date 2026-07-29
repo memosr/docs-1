@@ -7,6 +7,7 @@ import {
 import { sidebar, topNav } from './src/navigation';
 import { docsChangelog } from './src/changelog';
 import { preloadCompatibilityScript } from './src/preload-compatibility';
+import { docsSiteUrl, resolveDocsBaseUrl } from './scripts/site-url.mjs';
 
 const mdxWrapperPath = decodeFileUrlPathname(
   new URL('./src/pages/_mdx-wrapper.tsx', import.meta.url).pathname,
@@ -24,13 +25,43 @@ const ai = process.env.DOCS_ENABLE_AI_SEARCH === 'true' && process.env.OPENAI_AP
     }
   : undefined;
 
-const siteUrl = process.env.DEPLOY_PRIME_URL ?? 'https://docs.navalabs.ai';
+const siteUrl = docsSiteUrl;
+const fontPreloads = [
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/Muoto-Regular.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/Muoto-Bold.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/MuotoMono-Regular.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/MuotoMono-Bold.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+];
 
 export default defineConfig({
   title: 'Nava Docs',
   titleTemplate: '%s · Nava Docs',
   description: 'Documentation for Nava Guardian and Nava Gateway.',
-  baseUrl: siteUrl,
+  baseUrl: resolveDocsBaseUrl(process.env),
   ogImageUrl: `${siteUrl}/api/og?title=%title&description=%description`,
   basePath: '/',
   outDir: 'build',
@@ -39,10 +70,13 @@ export default defineConfig({
   accentColor: '#FE0600',
   colorScheme: 'light dark',
   iconUrl: '/img/favicon.ico',
-  head:
-    process.env.NODE_ENV === 'production'
-      ? undefined
-      : { script: [{ innerHTML: preloadCompatibilityScript }] },
+  head: {
+    link: fontPreloads,
+    script:
+      process.env.NODE_ENV === 'production'
+        ? undefined
+        : [{ innerHTML: preloadCompatibilityScript }],
+  },
   logoUrl: {
     light: '/img/nava-lockup-light.svg',
     dark: '/img/nava-lockup.svg',

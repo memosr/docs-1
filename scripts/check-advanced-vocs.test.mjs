@@ -18,9 +18,10 @@ test('mounts separate interactive OpenAPI references for Nava Guardian and Nava 
 
   assert.match(
     config,
-    /const siteUrl = process\.env\.DEPLOY_PRIME_URL \?\? 'https:\/\/docs\.navalabs\.ai'/,
+    /import\s*{\s*docsSiteUrl,\s*resolveDocsBaseUrl\s*}\s*from\s*['"]\.\/scripts\/site-url\.mjs['"]/,
   );
-  assert.match(config, /baseUrl:\s*siteUrl/);
+  assert.match(config, /const siteUrl = docsSiteUrl/);
+  assert.match(config, /baseUrl:\s*resolveDocsBaseUrl\(process\.env\)/);
   assert.match(config, /titleTemplate:/);
   assert.match(config, /openapi:\s*\[/);
   assert.match(config, /spec:\s*'\.\/openapi\/guardian\.yaml'/);
@@ -138,8 +139,9 @@ test('uses Vocs prompts and rich code presentation for developer workflows', asy
 });
 
 test('uses the branded Vocs homepage, changelog, layout slots, and dynamic social cards', async () => {
-  const [home, config, navigation, changelogPage, changelogSource, slots, og] = await Promise.all([
+  const [home, styles, config, navigation, changelogPage, changelogSource, slots, og] = await Promise.all([
     read('src/pages/index.mdx'),
+    read('src/styles.css'),
     read('vocs.config.ts'),
     read('src/navigation.ts'),
     read('src/pages/changelog.mdx'),
@@ -153,6 +155,25 @@ test('uses the branded Vocs homepage, changelog, layout slots, and dynamic socia
   assert.match(home, /className="docs-home__hero"/);
   assert.match(home, /className="docs-home__product-grid"/);
   assert.match(home, /href="\/guardian\/execution-ownership"/);
+  assert.match(
+    home,
+    /className="docs-home__product-mark"[\s\S]*?src="\/img\/nava-logomark\.svg"/,
+  );
+  assert.doesNotMatch(home, /guardian-icon\.svg/);
+  assert.match(
+    styles,
+    /\.docs-home__product-mark\s*{[\s\S]*?background:\s*transparent;[\s\S]*?}/,
+  );
+  for (const fontFile of [
+    'Muoto-Regular.woff2',
+    'Muoto-Bold.woff2',
+    'MuotoMono-Regular.woff2',
+    'MuotoMono-Bold.woff2',
+  ]) {
+    assert.match(config, new RegExp(`href:\\s*'/fonts/muoto/${fontFile}'`));
+  }
+  assert.match(config, /as:\s*'font'/);
+  assert.match(config, /type:\s*'font\/woff2'/);
   assert.match(config, /changelog:\s*docsChangelog/);
   assert.match(config, /ogImageUrl:\s*`\$\{siteUrl\}\/api\/og\?/);
   assert.match(changelogSource, /Changelog\.from/);

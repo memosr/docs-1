@@ -18,7 +18,7 @@ export function BrandMotion() {
       return
     }
 
-    video.src = '/brand/diamond-side-moving.mp4'
+    video.src = '/brand/dragon-tail-3.mp4'
     video.load()
 
     const observer = new IntersectionObserver(
@@ -37,6 +37,15 @@ export function BrandMotion() {
   }, [])
 
   return (
-    <video ref={videoRef} loop muted playsInline preload="none" aria-hidden="true" />
+    <video
+      ref={videoRef}
+      loop
+      muted
+      playsInline
+      preload="none"
+      poster="/brand/dragon-tail-3-poster.webp"
+      data-brand-motion="dragon-tail"
+      aria-hidden="true"
+    />
   )
 }

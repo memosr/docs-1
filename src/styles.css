@@ -155,23 +155,23 @@ body {
 }
 
 @media (width < 1400px) {
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav {
     display: none !important;
   }
 
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) + div {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav + div {
     display: flex !important;
   }
 }
 
 @media (width >= 1400px) {
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) > ul {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav > ul {
     width: max-content;
     flex-wrap: nowrap;
   }
 
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) li,
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) a {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav li,
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav a {
     flex: none;
     white-space: nowrap;
   }
@@ -453,16 +453,72 @@ body:has(.docs-home) .nava-outline-footer {
 }
 
 .docs-home__hero {
+  position: relative;
   display: grid;
   min-height: 27rem;
   grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.84fr);
   align-items: center;
   gap: 4rem;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: var(--nava-radius-feature);
+  background: #120000;
+  isolation: isolate;
+}
+
+.docs-home__hero::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgb(12 0 0 / 34%);
+  content: "";
+  pointer-events: none;
+}
+
+.docs-home__hero > video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.94;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.docs-home__hero-copy,
+.docs-home__visual {
+  position: relative;
+  z-index: 2;
 }
 
 .docs-home__hero-copy {
   display: grid;
   justify-items: start;
+}
+
+.docs-home__hero .docs-home__eyebrow {
+  color: #d1ccca;
+}
+
+.docs-home__hero .docs-home__lede {
+  color: #eeeae8;
+}
+
+.docs-home__hero .docs-home__preview-note {
+  color: #b7b0ad;
+}
+
+.docs-home__hero .docs-home__button--secondary {
+  border-color: rgb(255 255 255 / 32%);
+  background: rgb(0 0 0 / 22%);
+  color: #ffffff;
+}
+
+.docs-home__hero .docs-home__button--secondary:hover {
+  border-color: rgb(255 255 255 / 58%);
+  background: rgb(0 0 0 / 38%);
+  color: #ffffff;
 }
 
 .docs-home__eyebrow {
@@ -549,30 +605,16 @@ body:has(.docs-home) .nava-outline-footer {
 .docs-home__visual {
   position: relative;
   min-height: 27rem;
-  overflow: hidden;
-  border-radius: var(--nava-radius-feature);
-  background: var(--nava-black-10);
-  box-shadow: var(--nava-shadow-card);
-  isolation: isolate;
-}
-
-.docs-home__visual video {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.72;
-  object-fit: cover;
-  object-position: 50% 50%;
 }
 
 .docs-home__verdict-card {
   position: absolute;
   z-index: 1;
+  top: 50%;
   right: 1.5rem;
-  bottom: 1.5rem;
+  bottom: auto;
   left: 1.5rem;
+  transform: translateY(-50%);
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 15%);
   border-radius: 1rem;
@@ -594,13 +636,12 @@ body:has(.docs-home) .nava-outline-footer {
   width: 2.25rem;
   height: 2.25rem;
   place-items: center;
-  border-radius: 0.65rem;
-  background: #292929;
+  background: transparent;
 }
 
 .docs-home__product-mark img {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.55rem;
+  height: 1.55rem;
 }
 
 .docs-home__verdict-header > span:nth-child(2) {
@@ -667,16 +708,10 @@ body:has(.docs-home) .nava-outline-footer {
   border-top: 1px solid rgb(255 255 255 / 8%);
 }
 
-.docs-home__check-list i {
-  display: grid;
+.docs-home__check-list img {
+  display: block;
   width: 1.2rem;
   height: 1.2rem;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 0.35rem;
-  color: var(--nava-green);
-  font-size: 0.62rem;
-  font-style: normal;
 }
 
 .docs-home__check-list strong {
@@ -978,6 +1013,7 @@ body:has(.docs-home) .nava-outline-footer {
     min-height: 0;
     grid-template-columns: 1fr;
     gap: 3rem;
+    padding: 3rem;
   }
 
   .docs-home__visual {
@@ -1006,6 +1042,11 @@ body:has(.docs-home) .nava-outline-footer {
 
   .docs-home__hero {
     gap: 2.5rem;
+    padding: 2rem 1.25rem 1.25rem;
+  }
+
+  .docs-home__hero > video {
+    object-position: 58% 50%;
   }
 
   .docs-home__lede {
@@ -1029,7 +1070,7 @@ body:has(.docs-home) .nava-outline-footer {
 
   .docs-home__verdict-card {
     right: 1rem;
-    bottom: 1rem;
+    bottom: auto;
     left: 1rem;
   }
 
