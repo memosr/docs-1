@@ -155,23 +155,23 @@ body {
 }
 
 @media (width < 1400px) {
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav {
     display: none !important;
   }
 
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) + div {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav + div {
     display: flex !important;
   }
 }
 
 @media (width >= 1400px) {
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) > ul {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav > ul {
     width: max-content;
     flex-wrap: nowrap;
   }
 
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) li,
-  nav:not([aria-label]):not(aside nav):has(a[href="/changelog"]) a {
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav li,
+  [data-layout] > div:has(> nav a[href="/changelog"]) > nav a {
     flex: none;
     white-space: nowrap;
   }

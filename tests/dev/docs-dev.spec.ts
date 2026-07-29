@@ -47,6 +47,20 @@ test('landing page keeps local routes and loads Nava brand assets', async ({ pag
   expect(fontResponses.every(({ status }) => status === 200 || status === 304)).toBe(true);
 });
 
+test('responsive menu keeps the document navigation visible below the custom top-nav breakpoint', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1_380, height: 900 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await expect(
+    menu.getByRole('link', { name: 'Nava Guardian overview', exact: true }),
+  ).toBeVisible();
+});
+
 test('architecture diagrams render without invalid preload hints', async ({ page }) => {
   const unexpectedConsoleMessages: string[] = [];
   const pageErrors: string[] = [];
