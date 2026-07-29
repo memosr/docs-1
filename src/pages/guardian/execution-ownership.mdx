@@ -24,9 +24,10 @@ returns `pending`, `approved`, or `rejected`.
 | Evaluate applicable deterministic checks | Block a `rejected` action |
 | Store and return versioned verdict metadata | Sign and submit only the exact `approved` action |
 
-An approval authorizes the builder to continue its own execution flow. It is not
-an execution event. Preserve the approved action bytes or structured fields so
-the submitted action cannot drift from the action Nava Guardian evaluated.
+An `approved` verdict permits the builder to continue its own execution flow.
+It is not an execution event and does not itself sign or submit the action.
+Preserve the approved action bytes or structured fields so the submitted action
+cannot drift from the action Nava Guardian evaluated.
 
 Next, follow the [Nava Guardian developer overview](/guardian/developers/overview)
 or review the complete [Nava Guardian API](/api-reference/guardian).

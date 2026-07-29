@@ -13,11 +13,13 @@ test('policy explorer approves a conforming Uniswap action', () => {
     venue: 'uniswap',
     networkAllowed: true,
     assetAllowed: true,
+    sideAllowed: true,
     sanctionsClear: true,
     contractAllowed: true,
     recipientAllowed: true,
     slippageProtected: true,
     safeRecipient: true,
+    perTxCapOk: true,
   });
 
   assert.equal(result.illustrative, true);
@@ -26,11 +28,13 @@ test('policy explorer approves a conforming Uniswap action', () => {
     'Venue',
     'Network',
     'Asset',
+    'Trade side',
     'Sanctions',
     'Contract and function',
     'Recipient',
     'Slippage protection',
     'Sink recipient',
+    'Per-transaction USD cap',
   ]);
   assert.ok(result.checks.every((check) => check.status === 'passed'));
 });
@@ -54,12 +58,7 @@ test('policy explorer rejects a failed Hyperliquid execution-price check', () =>
 });
 
 test('in-review policy checks are separated from preview checks', () => {
-  assert.deepEqual(policyChecksInReview, [
-    {
-      name: 'Per-transaction USD cap',
-      availability: 'in-review',
-    },
-  ]);
+  assert.deepEqual(policyChecksInReview, []);
 });
 
 test('verdict explorer fails closed for missing, pending, rejected, and unavailable results', () => {

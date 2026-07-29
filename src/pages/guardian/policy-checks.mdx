@@ -3,8 +3,8 @@ import { PolicyExplorer } from '../../components/PolicyExplorer'
 # Policy checks [Developer Preview]
 
 Nava Guardian applies deterministic checks to the decoded action and the
-agent's active policy. This catalogue includes only checks available in the
-Developer Preview or backed by an implementation currently in review.
+agent's active policy. This catalogue lists the checks available in the
+Developer Preview.
 
 <PolicyExplorer />
 
@@ -30,22 +30,14 @@ These checks apply to Uniswap and Hyperliquid actions.
 | Recipient | The effective recipient is allowed by the policy or is one of the agent's registered wallets. |
 | Slippage protection | The decoded swap contains a non-zero minimum output or a finite maximum input. |
 | Sink recipient | The effective recipient is not a known zero, burn, or dead address. |
+| Per-transaction USD cap | The Uniswap action's summed input notional does not exceed `perTxCapUsd`; missing price data fails closed. |
 
 ### Hyperliquid checks
 
 | Check | What it verifies |
 | --- | --- |
 | Execution price bound | A Hyperliquid order carries a finite, positive limit price. |
-| Leverage | A Hyperliquid leverage update does not exceed the configured cap. |
-
-## In review
-
-The following check has an executable implementation in review. It is not
-part of the available preview check registry until that review is complete.
-
-| Check | What it verifies |
-| --- | --- |
-| Per-transaction USD cap | The Uniswap action's summed input notional does not exceed `perTxCapUsd`; missing price data fails closed. |
+| Leverage | A Hyperliquid `updateLeverage` action does not set leverage above `maxPortfolioLeverage`. This preview check does not evaluate total portfolio leverage across open positions. |
 
 ## Reading check results
 

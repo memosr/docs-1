@@ -47,8 +47,8 @@ All values above are placeholders, not a recommended policy.
 | --- | --- | --- |
 | `presetId` | string | Required. Identifies the preset used to fill the policy. |
 | `sanctionsList` | address[] | Required in the concrete document. Addresses pass the policy address validator. |
-| `perTxCapUsd` | number | Required and non-negative. |
-| `max24hOutflowUsd` | number | Required and non-negative; must be greater than or equal to `perTxCapUsd`. |
+| `perTxCapUsd` | number | Required and non-negative. Enforced by the published per-transaction USD cap check when price data is available; missing price data fails closed. |
+| `max24hOutflowUsd` | number | Required and non-negative; must be greater than or equal to `perTxCapUsd`. Present in the concrete document schema for preset completeness; not enforced by a published preview check in this catalogue. |
 | `venues` | object | Required, strict, and must contain at least one supported venue block. A venue is allowed only when its block is present. |
 
 The root object, venue map, venue blocks, chain-scoped address objects, and
@@ -77,8 +77,8 @@ Function selectors must match a four-byte `0x`-prefixed hexadecimal value.
 | `network` | `mainnet` or `testnet` | Yes | Pins the policy to one Hyperliquid environment. |
 | `assetUniverse` | string[] | Yes | Venue-native market symbols, not asset indexes. |
 | `allowedSides` | record of side arrays | No | Values use `BUY`, `SELL`, `LONG`, or `SHORT`. |
-| `maxPortfolioLeverage` | number | Yes | Required and non-negative. |
-| `maxExposurePerProtocol` | record of numbers | No | Optional venue exposure caps. |
+| `maxPortfolioLeverage` | number | Yes | Required and non-negative. Used by the published leverage check when evaluating a Hyperliquid `updateLeverage` action. |
+| `maxExposurePerProtocol` | record of numbers | No | Optional venue exposure caps accepted in the document schema; not enforced by a published preview check in this catalogue. |
 
 The entire Hyperliquid policy and evaluation path is Developer Preview.
 

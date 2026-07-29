@@ -5,15 +5,15 @@ A glossary of the terms used across the Nava API, SDK, and dashboard.
 ## Lifecycle Overview
 
 A proposed action can move through four distinct phases. Guardian participates
-in verification only: it does not authorize, sign, or submit an action. The
-integrating builder owns the later authorization and execution phases.
+in verification only: it does not sign, submit, or grant execution authority.
+The integrating builder owns the later authorization and execution phases.
 
 1. **Proposal**: the agent constructs a structured action and submits it for
    review.
 2. **Verification**: Guardian evaluates the action against the active policy and
    returns a verdict.
-3. **Authorization**: a user or service authorizes execution, if the builder's
-   workflow requires it.
+3. **Authorization**: a user or service grants execution permission in the
+   builder's workflow, if that workflow requires a separate approval step.
 4. **Execution**: the builder signs and submits an approved action to the target
    chain or protocol.
 
