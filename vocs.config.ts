@@ -24,7 +24,37 @@ const ai = process.env.DOCS_ENABLE_AI_SEARCH === 'true' && process.env.OPENAI_AP
     }
   : undefined;
 
-const siteUrl = process.env.DEPLOY_PRIME_URL ?? 'https://docs.navalabs.ai';
+const siteUrl = 'https://docs.navalabs.ai';
+const fontPreloads = [
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/Muoto-Regular.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/Muoto-Bold.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/MuotoMono-Regular.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+  {
+    rel: 'preload' as const,
+    href: '/fonts/muoto/MuotoMono-Bold.woff2',
+    as: 'font' as const,
+    type: 'font/woff2',
+    crossorigin: 'anonymous' as const,
+  },
+];
 
 export default defineConfig({
   title: 'Nava Docs',
@@ -39,10 +69,13 @@ export default defineConfig({
   accentColor: '#FE0600',
   colorScheme: 'light dark',
   iconUrl: '/img/favicon.ico',
-  head:
-    process.env.NODE_ENV === 'production'
-      ? undefined
-      : { script: [{ innerHTML: preloadCompatibilityScript }] },
+  head: {
+    link: fontPreloads,
+    script:
+      process.env.NODE_ENV === 'production'
+        ? undefined
+        : [{ innerHTML: preloadCompatibilityScript }],
+  },
   logoUrl: {
     light: '/img/nava-lockup-light.svg',
     dark: '/img/nava-lockup.svg',

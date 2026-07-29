@@ -1,5 +1,52 @@
 import { expect, test } from '@playwright/test';
 
+test('landing page keeps local routes and loads Nava brand assets', async ({ page }) => {
+  const fontResponses: Array<{ status: number; url: string }> = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/fonts/muoto/')) {
+      fontResponses.push({ status: response.status(), url: response.url() });
+    }
+  });
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  const main = page.getByRole('main');
+  const productMark = main.locator('.docs-home__product-mark');
+  await expect(productMark.locator('img')).toHaveAttribute('src', '/img/nava-logomark.svg');
+  await expect(productMark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+  const internalOrigins = await main.locator('a[href^="/"]').evaluateAll((links) =>
+    [...new Set(links.map((link) => new URL(link.getAttribute('href') ?? '', document.baseURI).origin))],
+  );
+  expect(internalOrigins).toEqual([new URL(page.url()).origin]);
+  expect(await main.locator('a[href*="main--nava-docs.netlify.app"]').count()).toBe(0);
+
+  const loadedFonts = await page.evaluate(async () => {
+    const declarations = [
+      '400 16px Muoto',
+      '700 16px Muoto',
+      '400 16px "Muoto Mono"',
+      '700 16px "Muoto Mono"',
+    ];
+    const faces = await Promise.all(
+      declarations.map(async (declaration) => ({
+        declaration,
+        count: (await document.fonts.load(declaration, 'Nava documentation')).length,
+      })),
+    );
+    await document.fonts.ready;
+    return {
+      bodyFamily: getComputedStyle(document.body).fontFamily,
+      faces,
+    };
+  });
+
+  expect(loadedFonts.bodyFamily).toContain('Muoto');
+  expect(loadedFonts.faces.every(({ count }) => count > 0)).toBe(true);
+  expect(new Set(fontResponses.map(({ url }) => new URL(url).pathname)).size).toBe(4);
+  expect(fontResponses.every(({ status }) => status === 200 || status === 304)).toBe(true);
+});
+
 test('architecture diagrams render without invalid preload hints', async ({ page }) => {
   const unexpectedConsoleMessages: string[] = [];
   const pageErrors: string[] = [];
