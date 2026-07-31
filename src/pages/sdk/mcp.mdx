@@ -215,13 +215,16 @@ produces a plausible-looking wrong answer rather than an obvious failure.
 
 `isError` tracks transport and operation kind, not outcome:
 
-- **Verified write and operational** tools — the three Hyperliquid writes and the
-  four base tools — derive `isError` from the payload's `success`.
+- **Verified write** tools — the three Hyperliquid writes — derive `isError`
+  from the payload's `success`.
 - **Read and build** tools — all six Uniswap operations and the five Hyperliquid
   reads — always return `isError: false` unless the call threw.
-- `await-verification` returns any terminal verdict, **including REJECTED**, as
-  `isError: false`, with `success: false` and `canExecute: false`. Only a
-  timeout, a transport failure, or a missing verdict sets `isError: true`.
+- **The four base tools set `isError` by hand, and it does not always track
+  `success`.** Most failure paths set both. The exception is the one that
+  matters most: `await-verification` returns any terminal verdict, **including
+  REJECTED**, as `isError: false` with `success: false` and `canExecute: false`.
+  Only a timeout, a transport failure, or a missing verdict sets
+  `isError: true`.
 
 So a REJECTED Guardian verdict and a failed `uniswap.execute-swap` build both
 look non-error at the protocol level. An agent that keys its next step off

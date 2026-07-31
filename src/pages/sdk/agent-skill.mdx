@@ -17,6 +17,8 @@ express.
 
 ## What is in it
 
+`SKILL.md` plus the five references it routes to:
+
 ```
 skills/nava/
   SKILL.md
@@ -27,6 +29,10 @@ skills/nava/
     uniswap.md
     sdk-privy.md
 ```
+
+The shipped `references/` directory also contains a file for a protocol that is
+not part of the supported surface. `SKILL.md` does not route to it, and it
+documents no operation the CLI or MCP server exposes.
 
 `SKILL.md` is the entrypoint and is deliberately short. It carries only what
 applies to every request:
@@ -89,10 +95,18 @@ skill available to an agent.
 
 ## It is hand-maintained, not generated
 
-There is no generator. The references are prose, and they are kept aligned with
-the `ProtocolSurface` descriptors by drift tests in the SDK repository that read
-both the reference and the code — an operation rename or a changed requirement
-turns those tests red rather than leaving the reference quietly wrong.
+There is no generator. The references are prose.
+
+`hyperliquid.md` and `uniswap.md` are held to the code by drift tests in the SDK
+repository that derive each operation's options and requiredness from the CLI
+parser and the tool schemas, so a rename or a changed requirement turns those
+tests red rather than leaving the reference quietly wrong. The operation **names**
+in every reference are additionally pinned by the SDK's shipping-interface
+contract test, which records them from a real MCP server run.
+
+`base.md`, `guardian.md`, and `sdk-privy.md` have **no** drift test. Their prose
+is maintained by review alone. Treat a change in that area as unguarded, and
+verify it against the source rather than against a green suite.
 
 Two consequences for anyone extending an adapter:
 
