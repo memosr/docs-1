@@ -55,20 +55,25 @@ Neither transport is a superset of the other. The full list is under
 
 ## Exit code 0 does not mean approved
 
-Every command prints one JSON object. The exit code tracks whether the command
-*ran*, not what the verdict *was*:
+Every command that runs an operation prints one JSON object (`--help` prints
+help text instead). The exit code tracks whether the command *ran*, not what the
+verdict *was*:
 
 | Outcome | Exit | Stream |
 | --- | --- | --- |
-| Operation ran — **including a rejected verdict** | **0** | stdout |
-| Usage error: missing or invalid option | 2 | stderr |
-| Unknown protocol or command | 1 | stderr |
-| Thrown error: transport, credential, adapter load | 1 | stderr |
+| Operation ran — **including a rejected verdict** | **0** | stdout, JSON |
+| `--help` / no command | 0 | stdout, help text |
+| Usage error: missing or invalid option | 2 | stderr, JSON |
+| Unknown protocol or command | 1 | stderr, JSON |
+| Thrown error: transport, credential, adapter load, **verification timeout** | 1 | stderr, JSON |
 
 A rejected Guardian verdict is a completed operation. The Hyperliquid writes
 return `success: false` with the message under `error` and the `requestHash` and
-`decision` under `verification` — and the CLI exits **0**, because nothing
-threw. A timeout is the same shape, returning `status: "PENDING"`.
+`decision` under `verification` — and the CLI exits **0**, because nothing threw.
+
+A **timeout is different**: `await-verification` throws `NavaTimeoutError` and
+exits 1. Do not expect a `PENDING` payload on stdout — that shape is the MCP
+server's, not the CLI's.
 
 **Branch on the payload, not the exit code.** Read `success`, `canExecute`, and
 `verdict`. A shell script that keys off `$?` alone will read a rejection as a

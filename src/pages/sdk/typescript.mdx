@@ -48,8 +48,9 @@ terminal approving verdict.
 
 `NavaClient.waitForVerification` polls for you, with the same `2000` ms interval
 and `30` attempt defaults the CLI uses — a ceiling of 58 seconds of waiting,
-since the loop sleeps only between polls. Exhausting the attempts is not a
-rejection and not an approval.
+since the loop sleeps only between polls. Exhausting the attempts **throws**
+`NavaTimeoutError`; it does not return a `PENDING` status. Catch it and treat it
+as neither a rejection nor an approval.
 
 ## Manage agents and policies
 

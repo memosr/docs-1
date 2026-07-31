@@ -30,9 +30,11 @@ can reach a venue.
 **`execute-swap` does not broadcast a swap.** Despite the name, every Uniswap
 write is a `build` operation returning unsigned calldata and nothing else.
 
-Neither adapter signs on the strength of a verdict on your behalf. An approving
-verdict permits the exact evaluated action under the returned policy version; it
-does not execute anything.
+An approving verdict permits the exact evaluated action under the returned policy
+version — it is not itself an instruction to execute. What follows differs by
+adapter: **Hyperliquid's three writes do sign and send on an approving verdict**
+when the mode is `direct`, which is the point of a `verified-write`. Uniswap
+never does, so signing and submission stay with your application.
 
 ## Base verification
 
@@ -75,9 +77,15 @@ takes, plus:
 29 × 2000 ms. The timeout message multiplies interval by attempts and so reports
 60 s.
 
-Exhausting the attempts is neither a rejection nor an approval. It fails closed
-with `status: "PENDING"`. Poll again with `check-verification-status`, or raise
-the attempt count. **A timeout is never permission.**
+Exhausting the attempts is neither a rejection nor an approval, and the two
+transports fail closed differently:
+
+- **MCP** returns `status: "PENDING"` with `success: false` and `isError: true`.
+- **The CLI and the TypeScript client throw** `NavaTimeoutError`. On the CLI that
+  is exit 1 with the error on stderr — there is no `PENDING` payload on stdout.
+
+Either way, poll again with `check-verification-status` or raise the attempt
+count. **A timeout is never permission.**
 
 ### `check-verification-status`
 
@@ -151,7 +159,7 @@ All three share these:
 | --- | --- | --- | --- |
 | `--reason` | `reason` | **yes** | The audit prompt recorded against the verdict. Sent as `prompt`. State the intent of the action. |
 | `--mode` | `mode` | no | `direct` (default) or `dry-run`. `dry-run` verifies and stops, returning the verdict and `status: "dry-run"` without signing or reaching the exchange. |
-| `--allow-undecided` | `allowUndecidedExecution` | no | Default `false`. Lets a non-terminal or undecided verdict through to execution. Leave it off on `direct` — it is exactly the fail-open behaviour Guardian exists to prevent. |
+| `--allow-undecided` | `allowUndecidedExecution` | no | Default `false`. Lets a **terminal `UNDECIDED`** verdict through to execution — and only that. `REJECTED` and any non-terminal status still fail regardless. Leave it off on `direct`; it is exactly the fail-open behaviour Guardian exists to prevent. |
 
 A rejected verdict returns `success: false`, the message under `error`, and the
 `requestHash` and `decision` under `verification`. Nothing is signed. Explain the
@@ -320,9 +328,9 @@ plausible-looking wrong answer rather than an obvious failure:
 
 ## What no operation does
 
-- Nothing signs or broadcasts on the strength of a verdict. The Uniswap
-  operations return unsigned calldata; the Hyperliquid writes reach the exchange
-  only in `direct` mode and only after an approving verdict.
+- No Uniswap operation signs or broadcasts anything — every one returns unsigned
+  calldata. The Hyperliquid writes do reach the exchange, but only in `direct`
+  mode and only after an approving verdict.
 - A verdict permits the exact evaluated action under the returned policy
   version. A materially changed action needs its own verification.
 - Never retry a rejected action unchanged, and never reshape one to get around a
