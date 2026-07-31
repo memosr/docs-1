@@ -190,7 +190,7 @@ Four operation kinds exist, and the kind decides how a result is reported:
 | `read` | Fetches state. No signing. | Always `false` unless the call threw. |
 | `build` | Returns unsigned calldata. No signing, no broadcast. | Always `false` unless the call threw. |
 | `verified-write` | Submits the venue-native action for verification, then may sign and send. | Derived from the payload's `success`. |
-| `operational` | The base verification operations. | Derived from the payload's `success`. |
+| `operational` | The base verification operations. | **Set by hand, and it does not always track `success`.** A REJECTED `await-verification` verdict is `isError: false` with `success: false`. |
 
 That `isError` split matters when you call these over MCP; the consequences are
 spelled out on [the MCP page](/sdk/mcp#iserror-does-not-mean-rejected).

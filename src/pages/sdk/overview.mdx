@@ -7,10 +7,15 @@ the supported venues. One binary, one MCP server, one bundled agent skill, and a
 TypeScript API — all over the same operation names.
 
 Guardian verifies an exact proposed action against the active policy for its
-registered agent and returns a structured verdict. Nothing in this SDK signs or
-broadcasts on the strength of that verdict. Verification and execution stay
-separate: an approved verdict permits the evaluated action under the returned
-policy version, and it does not execute anything.
+registered agent and returns a structured verdict. An approved verdict permits
+the evaluated action under the returned policy version — it is not itself an
+instruction to execute.
+
+What happens next depends on the operation. Every Uniswap operation and all four
+base operations stop at unsigned calldata or a verdict, and your application owns
+signing and submission. **Hyperliquid's three `verified-write` operations are the
+exception**: they sign and send to the exchange once the verdict approves and the
+mode is `direct`. See [the safety boundary](/sdk/operations#the-safety-boundary-is-not-the-same-for-both-adapters).
 
 ## What ships
 

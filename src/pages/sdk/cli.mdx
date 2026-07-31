@@ -62,7 +62,8 @@ verdict *was*:
 | Outcome | Exit | Stream |
 | --- | --- | --- |
 | Operation ran — **including a rejected verdict** | **0** | stdout, JSON |
-| `--help` / no command | 0 | stdout, help text |
+| `nava --help` or `nava <protocol> --help` | 0 | stdout, help text |
+| `nava <protocol> <command> --help` | 2 | stderr — there is no per-command help; see above |
 | Usage error: missing or invalid option | 2 | stderr, JSON |
 | Unknown protocol or command | 1 | stderr, JSON |
 | Thrown error: transport, credential, adapter load, **verification timeout** | 1 | stderr, JSON |
