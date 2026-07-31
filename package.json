@@ -13,13 +13,14 @@
     "typecheck": "tsc",
     "test:claims": "node --test scripts/check-doc-claims.test.mjs",
     "check:claims": "node scripts/check-doc-claims.mjs",
-    "test:vocs": "node --test scripts/check-vocs-site.test.mjs scripts/check-deploy-output.test.mjs scripts/check-advanced-vocs.test.mjs scripts/prepare-server-runtime.test.mjs scripts/site-url.test.mjs",
+    "test:vocs": "node --test scripts/check-vocs-site.test.mjs scripts/check-deploy-output.test.mjs scripts/check-advanced-vocs.test.mjs scripts/prepare-server-runtime.test.mjs scripts/site-url.test.mjs scripts/check-sdk-operations.test.mjs",
     "test:examples": "node --test examples/guardian-node/index.test.mjs",
     "test:interactive": "node --test scripts/interactive-models.test.mjs",
     "check:deploy-output": "node scripts/check-deploy-output.mjs",
     "test:dev": "playwright test --config playwright.dev.config.ts",
     "test:visual": "playwright test",
-    "serve:visual": "pnpm build && node scripts/serve-visual.mjs"
+    "serve:visual": "pnpm build && node scripts/serve-visual.mjs",
+    "check:sdk-operations": "node scripts/check-sdk-operations.mjs"
   },
   "dependencies": {
     "esast-util-from-js": "^2.0.1",

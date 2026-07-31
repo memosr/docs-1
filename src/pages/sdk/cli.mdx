@@ -1,0 +1,315 @@
+# Nava CLI [Developer Preview]
+
+`@navalabs/sdk` ships a single binary, `nava`. It carries **18 commands**: the
+4 base verification commands, plus the **14 protocol operations** contributed by
+the two adapters — 8 Hyperliquid and 6 Uniswap.
+
+Protocol commands are spelled `nava <protocol> <operation>`. There are no
+per-protocol binaries. One kebab-case token names each operation, and it is the
+same token the [MCP server](/sdk/mcp) uses.
+
+A protocol command needs the adapter package installed alongside
+`@navalabs/sdk`; see [the two-package rule](/sdk/overview#the-two-package-rule).
+
+## No per-command help output
+
+`nava --help` lists the protocols the dispatcher knows about. Nothing below that
+has usage output. A command invoked with `--help` reports its **first missing
+required option** and exits 2:
+
+```
+$ nava hyperliquid place-order --help
+--order-type is required.
+
+$ nava get-user-address --help
+get-user-address takes no options.
+```
+
+That is not a bug to work around — the option tables on this page are the
+parameter documentation, and the same tables ship inside the
+[bundled agent skill](/sdk/agent-skill) for agents to read at run time.
+
+`nava --help` also does **not** list the four base commands. It lists protocols.
+
+## Base verification commands
+
+Only `@navalabs/sdk` is required. None of these sign or broadcast anything.
+
+| Operation | Command | What it does |
+| --- | --- | --- |
+| `request-verification` | `nava request-verification` | Submit one proposed transaction to Guardian. Returns a `requestHash` and does **not** wait. |
+| `await-verification` | `nava await-verification` | Submit, then poll until a terminal verdict. |
+| `check-verification-status` | `nava check-verification-status` | Re-read the status and structured verdict for a `requestHash`. |
+| `get-user-address` | `nava get-user-address` | Return the authenticated session wallet address. |
+
+### `--reason` is `prompt` on the wire
+
+The CLI flag is `--reason`. The API field is `prompt`, and so is the MCP field.
+One value, three spellings. It is an audit label, not a policy input — and it is
+an input name only. A verdict comes back carrying `humanReason` and
+`reasonCode`, never `prompt`.
+
+### `request-verification`
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--proposed-tx-json` | **yes** | A JSON **object**, not an array or a scalar. The CLI checks only that it parses as an object — unlike MCP, which additionally requires `protocol` and `chainId`. |
+| `--reason` | **yes** | Short audit label. Sent as `prompt`. |
+| `--metadata-json` | no | JSON object of free-form audit context. Stored with the request; not evaluated by policy. |
+
+### `await-verification`
+
+Everything `request-verification` takes, plus:
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--interval-ms` | no | Poll interval, default `2000`. Any positive integer; the CLI applies no upper bound, where MCP bounds it to 250–30000. |
+| `--max-attempts` | no | Poll count, default `30`. Any positive integer; MCP bounds it to 1–120. |
+
+**The default ceiling is 58 seconds of waiting, not 60.** The loop polls
+`maxAttempts` times and sleeps only between polls — 30 polls, 29 sleeps,
+29 × 2000 ms. The timeout message multiplies interval by attempts and so reports
+60 s.
+
+Exhausting the attempts is neither a rejection nor an approval. It fails closed
+with `status: "PENDING"`. Poll again with `check-verification-status`, or raise
+`--max-attempts`. A timeout is never permission.
+
+### `check-verification-status`
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--request-hash` | **yes** | The hash returned by a verification request. **The CLI does not validate its shape**, where MCP requires `^0x[a-fA-F0-9]{64}$` — so a malformed hash reaches the API and comes back as an HTTP error rather than a usage error. |
+
+An unknown hash is not an error. It returns `status: "NONE"` with
+`canExecute: false`. A status carrying no structured `verdict` is not approval.
+
+### `get-user-address`
+
+Takes no options at all, and hard-errors on any argument.
+
+## Hyperliquid
+
+8 operations. Requires `@navalabs/hyperliquid-adapter`.
+
+| Operation | Kind | Command | Description |
+| --- | --- | --- | --- |
+| `get-markets` | read | `nava hyperliquid get-markets` | Search or fetch perpetual markets. |
+| `get-account-summary` | read | `nava hyperliquid get-account-summary` | Account summary for an address. |
+| `get-positions` | read | `nava hyperliquid get-positions` | List open perpetual positions. |
+| `get-open-orders` | read | `nava hyperliquid get-open-orders` | List currently-open orders. |
+| `get-price` | read | `nava hyperliquid get-price` | Mid price for an asset. |
+| `place-order` | verified write | `nava hyperliquid place-order` | Place a Nava-verified perpetual order. |
+| `cancel-order` | verified write | `nava hyperliquid cancel-order` | Cancel a Nava-verified order. |
+| `update-leverage` | verified write | `nava hyperliquid update-leverage` | Update leverage for an asset, Nava-verified. |
+
+Assets are **perp symbols** — `BTC`, `ETH`, `DYDX` — matched
+case-insensitively. Never a contract address and never the numeric asset index;
+the adapter resolves the index itself. An unknown symbol fails with
+`unknown asset "<symbol>" on <network>` and the first ten available names. Use
+`get-markets` to list what the configured network carries.
+
+Sizes and prices are positive decimal strings in whole units — `"0.01"`,
+`"64250.5"` — never base units and never scientific notation. Size is truncated
+to the asset's `szDecimals` and price to the venue's tick rules; a value that
+truncates to zero is rejected rather than rounded up.
+
+### The CLI rejects `--network` outright
+
+Every Hyperliquid **MCP** tool takes an optional `network` field. The CLI has no
+such flag and refuses it:
+
+```
+--network is not supported. Set HYPERLIQUID_NETWORK or HL_NETWORK instead.
+```
+
+Over the CLI the network is environment-only, defaulting to `mainnet`. This is
+the one place where the two transports genuinely differ in what they accept.
+
+### The verified writes call Guardian themselves
+
+`place-order`, `cancel-order`, and `update-leverage` build the venue-native
+action, submit it to Guardian, and wait for a terminal verdict before signing or
+sending anything to the exchange. Do not call `nava request-verification`
+separately for a Hyperliquid action: these commands take no
+`--proposed-tx-json`, the EIP-712 payload is constructed internally, and a
+hand-rolled proposal would not be the action that gets signed.
+
+- `--reason` is **required** on all three. It becomes the audit prompt recorded
+  against the verdict, so state the intent of the action.
+- `--mode dry-run` verifies and stops, returning the verdict and
+  `status: "dry-run"` without signing or reaching the exchange. `direct`, the
+  default, signs and submits — but only after an approving verdict.
+- A rejected verdict returns `success: false`, the message under `error`, and
+  the `requestHash` and `decision` under `verification`. Nothing is signed.
+  Explain the verdict; do not resubmit unchanged.
+- `--allow-undecided` lets a non-terminal or undecided verdict through to
+  execution. Leave it off on `direct` — it is exactly the fail-open behaviour
+  Guardian exists to prevent.
+
+### Hyperliquid write defaults are env-overridable
+
+`--mode` and `--allow-undecided` are defaulted **only when the flag is absent
+and the environment variable is unset**. A deploy-time variable silently changes
+the default:
+
+| Flag | Environment override | Effect when set |
+| --- | --- | --- |
+| `--mode` | `HYPERLIQUID_MODE`, else `HL_MODE` | Replaces `direct`. `HYPERLIQUID_MODE=dry-run` makes every unflagged write verify-only. |
+| `--allow-undecided` | `HYPERLIQUID_ALLOW_UNDECIDED_EXECUTION`, else `HL_ALLOW_UNDECIDED_EXECUTION` | Replaces `false`. **Fail-open**: `=true` lets an undecided verdict reach execution even though no flag was passed. |
+
+Booleans must be exactly `true` or `false`; any other value errors naming the
+variable. An explicit flag always wins over the environment. Do not describe an
+action as verified-before-execution on the strength of the documented default
+alone — pass `--mode` and `--allow-undecided` explicitly when the answer matters.
+
+### Read options
+
+| Operation | Option | Required | Notes |
+| --- | --- | --- | --- |
+| `get-markets` | `--filter` | no | Case-insensitive substring match on the symbol. Omit to list the whole universe. |
+| `get-account-summary` | `--address` | no | Defaults to the configured wallet address; fails if none is set. |
+| `get-positions` | `--address`, `--asset` | no | Omit `--asset` to list every open position. |
+| `get-open-orders` | `--address`, `--asset` | no | Omit `--asset` to list every open order. |
+| `get-price` | `--asset` | **yes** | Symbol, e.g. `BTC`. |
+
+### `nava hyperliquid place-order`
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--asset` | **yes** | Symbol, e.g. `BTC`. |
+| `--side` | **yes** | `buy` or `sell` — not `long` or `short`. |
+| `--size` | **yes** | Positive decimal string in whole contracts, e.g. `0.01`. |
+| `--order-type` | **yes** | `market` or `limit`. |
+| `--limit-price` | conditional | **Required for `limit`.** On `market` it is optional; omitted, the adapter derives a 2%-slippage-bounded price from the current mid. |
+| `--tif` | no | `Gtc` (default), `Ioc`, or `Alo`, capitalized exactly. Ignored on `market`, which is always `Ioc`. |
+| `--reduce-only` | no | Bare flag, or an explicit `true` or `false`. Defaults to false. |
+| `--mode` | no | `direct` (default) or `dry-run`. |
+| `--allow-undecided` | no | Defaults to false. Read the section above first. |
+| `--reason` | **yes** | The audit prompt recorded with the verdict. |
+
+Verify a small BTC short without reaching the exchange:
+
+```bash
+nava hyperliquid get-markets --filter BTC
+nava hyperliquid place-order --asset BTC --side sell --size 0.01 \
+  --order-type limit --limit-price 64000 --tif Gtc \
+  --mode dry-run --reason 'Trim BTC exposure per momentum signal'
+```
+
+### `nava hyperliquid cancel-order`
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--asset` | **yes** | Symbol the order is on. |
+| `--order-id` | **yes** | Positive **integer** venue order id, from `get-open-orders`. |
+| `--mode` | no | `direct` (default) or `dry-run`. |
+| `--allow-undecided` | no | Defaults to false. |
+| `--reason` | **yes** | The audit prompt recorded with the verdict. |
+
+### `nava hyperliquid update-leverage`
+
+| Option | Required | Notes |
+| --- | --- | --- |
+| `--asset` | **yes** | Symbol to update leverage for. |
+| `--leverage` | **yes** | Positive integer, e.g. `3`. Not a decimal. |
+| `--margin-mode` | **yes** | `cross` or `isolated`. |
+| `--mode` | no | `direct` (default) or `dry-run`. |
+| `--allow-undecided` | no | Defaults to false. |
+| `--reason` | **yes** | The audit prompt recorded with the verdict. |
+
+## Uniswap
+
+6 operations. Requires `@navalabs/uniswap-adapter`.
+
+| Operation | Kind | Command | Description |
+| --- | --- | --- | --- |
+| `get-balance` | read | `nava uniswap get-balance` | Read native and ERC-20 balances for the configured wallet. |
+| `get-quote` | read | `nava uniswap get-quote` | Quote an explicitly selected V3 or V4 swap. |
+| `find-all-pools` | read | `nava uniswap find-all-pools` | List configured pools and their current state. |
+| `execute-swap` | build | `nava uniswap execute-swap` | Build ordered Universal Router calldata for an explicitly selected V3 or V4 swap. |
+| `wrap-eth` | build | `nava uniswap wrap-eth` | Build one separately authorized transaction wrapping native ETH into WETH. |
+| `mint-test-tokens` | build | `nava uniswap mint-test-tokens` | Build calldata to mint test tokens on faucet chains. |
+
+**Despite the name, `execute-swap` does not broadcast a swap.** All three build
+operations return unsigned calldata and nothing more.
+
+Each currency takes either a **symbol or a contract address** — both resolve, so
+use whichever `find-all-pools` hands you; it returns both for every token.
+Amounts are decimal strings in whole token units (`"1.5"`), never base units.
+
+A symbol resolves only if it is configured on the chain in use. An unknown
+symbol, an unknown address, or a token with no configured decimals is an error
+naming the token — never a guess. Recover with `find-all-pools`.
+
+The chain comes from `UNISWAP_CHAIN_ID`, else `CHAIN_ID`. It is required, and
+there is no per-command override on either transport.
+
+### Options
+
+| Operation | Option | Required | Notes |
+| --- | --- | --- | --- |
+| `get-balance` | `--wallet-address` | no | Defaults to `UNISWAP_WALLET_ADDRESS`, then `WALLET_ADDRESS`. |
+| | `--token-symbols` | no | Comma-separated, e.g. `TKA,TKB`. |
+| `find-all-pools` | `--protocol` | no | `v3` or `v4`. Omit to list both. The excluded version is not queried. |
+| `get-quote` | `--protocol` | **yes** | `v3` or `v4`. |
+| | `--currency-in` | **yes** | Symbol or contract address of the token being sold. |
+| | `--currency-out` | **yes** | Symbol or contract address of the token being bought. |
+| | `--amount-in` | **yes** | Decimal string in whole units, e.g. `1`. |
+| `execute-swap` | `--protocol` | **yes** | `v3` or `v4`. |
+| | `--currency-in` | **yes** | Symbol or contract address of the token being sold. |
+| | `--currency-out` | **yes** | Symbol or contract address of the token being bought. |
+| | `--amount-in` | **yes** | Decimal string in whole units. |
+| | `--slippage-percent` | no | Percent, e.g. `0.5`. Defaults to `0.5`; must be greater than 0 and at most 50. Both bounds are enforced on the CLI and over MCP. |
+| `wrap-eth` | `--amount` | **yes** | Decimal string of ETH to wrap, e.g. `0.1`. |
+| `mint-test-tokens` | `--token-symbol` | **yes** | One of `TKA`, `TKB`, `TestTokenA`, `TestTokenB`. Any other value is rejected. |
+| | `--amount` | no | Decimal string in whole units. Defaults to `1000`. |
+
+### Building and then verifying a swap
+
+The two currency forms are interchangeable. Addresses are shown first because
+`find-all-pools` reports them alongside each symbol.
+
+```bash
+nava uniswap find-all-pools --protocol v3
+
+nava uniswap execute-swap --protocol v3 \
+  --currency-in 0x36b687FB3495D2CBB026DEeDAF480713c7554624 \
+  --currency-out 0xB256fD3f0B6d95a3bA308c3259F1Cc31C547d071 \
+  --amount-in 1 --slippage-percent 0.5
+
+# identical, using symbols:
+nava uniswap execute-swap --protocol v3 \
+  --currency-in TKA --currency-out TKB \
+  --amount-in 1 --slippage-percent 0.5
+```
+
+The result carries `data.approvals[]` and `data.swap`, each an unsigned
+`{to, data, value}` descriptor with an `order` field. Verify each descriptor
+separately, in `order`:
+
+```bash
+nava request-verification \
+  --proposed-tx-json '{"protocol":"uniswap","chainId":11155111,"to":"0x…","data":"0x…","value":"0"}' \
+  --reason 'Approve TKA spend for the router before the swap'
+```
+
+Signing and submission stay with your application. `wrap-eth` is always an
+explicitly requested, separate transaction; it is never folded into a swap.
+
+## Where the CLI is looser than MCP
+
+Same operation, two transports, different guarantees. The CLI accepts values MCP
+rejects:
+
+| Input | MCP validates | The CLI does not |
+| --- | --- | --- |
+| `--request-hash` | `^0x[a-fA-F0-9]{64}$` | Sends any string to the API. |
+| `--proposed-tx-json` | Requires `protocol` and `chainId` | Accepts `'{}'`. |
+| `--interval-ms`, `--max-attempts` | 250–30000 and 1–120 | Any positive integer. |
+| `--wallet-address` (Uniswap) | Address regex | No shape check. |
+
+The reverse also holds: MCP has none of the **cross-field** rules the CLI
+enforces, such as `--limit-price` being required for a `limit` order, or
+`get-user-address` refusing arguments. Neither transport is a superset of the
+other — validate in your own code if it matters.

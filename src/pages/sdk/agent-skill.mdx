@@ -1,0 +1,119 @@
+# The bundled agent skill [Developer Preview]
+
+`@navalabs/sdk` ships an agent skill inside the package, at
+
+```
+node_modules/@navalabs/sdk/skills/nava/
+```
+
+It is the hand-maintained description of the whole surface written for an agent
+to read at run time: which operation to call, what its parameters are, which
+credential it needs, and which mistakes look like success. It is the same
+material this section renders, in the form an agent consumes.
+
+An agent needs it because [there is no per-command `--help`](/sdk/cli#no-per-command-help-output)
+and because the operations that reach a venue have safety rules no schema can
+express.
+
+## What is in it
+
+```
+skills/nava/
+  SKILL.md
+  references/
+    base.md
+    guardian.md
+    hyperliquid.md
+    uniswap.md
+    sdk-privy.md
+```
+
+`SKILL.md` is the entrypoint and is deliberately short. It carries only what
+applies to every request:
+
+- how to run the CLI with nothing installed, and the two-package rule;
+- the four base operations under both their CLI and MCP spellings;
+- the four authentication states and what each one permits;
+- the universal rules — keep credentials out of prompts and logs, get explicit
+  authorization for material parameters before a write, treat the runtime verdict
+  as authoritative, and keep verification and execution distinct;
+- the cross-surface traps that produce a plausible wrong answer rather than an
+  error;
+- a routing table that says which reference to read for which request.
+
+## Progressive disclosure
+
+The references are not loaded up front. `SKILL.md` routes to them, and the agent
+reads only what the request needs:
+
+| Request | Reference |
+| --- | --- |
+| Policy verification, agent or policy management, verdict inspection, explaining a rejection | `references/guardian.md` |
+| Submitting, polling, or re-reading a verification directly — the four base operations | `references/base.md` |
+| Hyperliquid perps | `references/hyperliquid.md` |
+| Uniswap V3 and V4 | `references/uniswap.md` |
+| Privy device-auth wallet workflow | `references/sdk-privy.md` |
+
+For a protocol **write**, the routing rule is to read both the protocol reference
+and `guardian.md` — never the protocol reference alone.
+
+Each protocol reference holds the operation table, one option table per
+operation, the required environment, and the safety boundary for that venue.
+That keeps `SKILL.md` small enough to load on every request while the parameter
+detail stays one hop away.
+
+## Install it
+
+Copy or symlink the directory into wherever your agent reads skills from disk:
+
+```bash
+mkdir -p .claude/skills
+cp -R node_modules/@navalabs/sdk/skills/nava .claude/skills/nava
+
+# or symlink, so upgrading the package upgrades the skill:
+ln -s ../../node_modules/@navalabs/sdk/skills/nava .claude/skills/nava
+```
+
+For any other agent runtime, point it at
+
+```
+node_modules/@navalabs/sdk/skills/nava/SKILL.md
+```
+
+as the entrypoint. The references are relative links from that file and load on
+demand, so a runtime that follows Markdown links needs no further configuration.
+
+The skill is shipped inside the package tarball, so a zero-install `dlx` run does
+not leave it on disk. Install `@navalabs/sdk` as a dependency when you want the
+skill available to an agent.
+
+## It is hand-maintained, not generated
+
+There is no generator. The references are prose, and they are kept aligned with
+the `ProtocolSurface` descriptors by drift tests in the SDK repository that read
+both the reference and the code — an operation rename or a changed requirement
+turns those tests red rather than leaving the reference quietly wrong.
+
+Two consequences for anyone extending an adapter:
+
+- Update the reference in the **same commit** as the descriptor change.
+- The skill references are the source of truth for operations. The pages in this
+  section are derived from them; where they ever disagree, the shipped reference
+  and the SDK contract test win.
+
+## What the skill will not do
+
+The universal rules in `SKILL.md` are constraints on the agent, not suggestions.
+An agent following the skill will not:
+
+- put an API key, a private key, or a wallet credential into a prompt, a log, or
+  command output;
+- act on a write without explicit authorization for the exact material
+  parameters — network, protocol version, amount, price bound, slippage;
+- report verification as final before a terminal verdict, or execution as
+  complete before the relevant tool returns terminal execution success;
+- retry a rejected action unchanged, or reshape one to get around a policy
+  boundary;
+- treat an approving verdict as proof that anything was broadcast, filled, or
+  confirmed. It permits the evaluated action under the returned policy version
+  and does not execute it.

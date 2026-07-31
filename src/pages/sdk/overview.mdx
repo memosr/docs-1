@@ -1,0 +1,157 @@
+import { Card, Cards } from 'vocs'
+
+# Nava SDK [Developer Preview]
+
+The Nava SDK is how an agent, a script, or a service reaches Nava Guardian and
+the supported venues. One binary, one MCP server, one bundled agent skill, and a
+TypeScript API — all over the same operation names.
+
+Guardian verifies an exact proposed action against the active policy for its
+registered agent and returns a structured verdict. Nothing in this SDK signs or
+broadcasts on the strength of that verdict. Verification and execution stay
+separate: an approved verdict permits the evaluated action under the returned
+policy version, and it does not execute anything.
+
+## What ships
+
+| Package | Install when | Contents |
+| --- | --- | --- |
+| `@navalabs/sdk` | Always | The `nava` binary, the `nava-mcp` server, `NavaClient`, `bootstrapGuardian`, the four base verification operations, and the bundled agent skill. |
+| `@navalabs/hyperliquid-adapter` | Hyperliquid perps | 8 operations: 5 reads and 3 policy-gated writes. |
+| `@navalabs/uniswap-adapter` | Uniswap V3 and V4 | 6 operations: 3 reads and 3 calldata builders. |
+| `@navalabs/sdk-core` | You need the lower-level client directly | The Guardian and Nava API clients that `@navalabs/sdk` re-exports. |
+| `@navalabs/sdk-privy` | Privy device-auth wallets | Helpers for provisioning a Privy-backed agent wallet. |
+
+Those five are the whole published set. Hyperliquid and Uniswap are the only
+protocol adapters — see [Protocol adapters](/sdk/protocol-adapters).
+
+**The surface is 14 protocol operations** — 8 Hyperliquid plus 6 Uniswap.
+Adding the 4 base verification operations gives **18 MCP tools** and
+**18 CLI commands**. The same 18 names serve both transports.
+
+## The two-package rule
+
+`@navalabs/sdk` is protocol-neutral. A protocol operation always needs **two**
+packages: `@navalabs/sdk` for the runtime and the binaries, plus the protocol
+adapter, which is imported by name at dispatch time. Adapters are optional peer
+dependencies and are never bundled.
+
+```bash
+npm install @navalabs/sdk @navalabs/uniswap-adapter
+```
+
+Install only `@navalabs/sdk` and run a protocol command, and the CLI fails with
+the adapter name in the message:
+
+```
+The uniswap adapter is not installed or could not be loaded: <import error>
+```
+
+Over MCP the same gap is a warning rather than a failure. `nava-mcp` logs
+
+```
+[nava-mcp] @navalabs/uniswap-adapter/mcp is not installed; uniswap.* tools will
+not register. Install @navalabs/uniswap-adapter to enable this protocol.
+```
+
+and starts with the four base tools only.
+
+Two consequences worth planning around:
+
+- `nava --help` lists every protocol the dispatcher knows about, installed or
+  not. It does not report which adapters are present. A missing adapter surfaces
+  only when an operation runs.
+- Do not pin `@navalabs/sdk` and an adapter to one shared version. They version
+  independently.
+
+## Zero-install
+
+Nothing has to be installed first. Both packages can be fetched per run; the
+only requirement is Node.js 18 or newer.
+
+```bash
+# Base verification only — one package.
+pnpm --package=@navalabs/sdk dlx nava check-verification-status --request-hash 0x…
+
+# A protocol operation — both packages.
+pnpm --package=@navalabs/sdk --package=@navalabs/uniswap-adapter \
+  dlx nava uniswap find-all-pools --protocol v3
+```
+
+Other package managers take the same package pair:
+
+- npm: `npx -p @navalabs/sdk -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
+- yarn: `yarn dlx -p @navalabs/sdk -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
+- bun: `bun add @navalabs/sdk @navalabs/uniswap-adapter`, then `bunx nava uniswap find-all-pools`
+
+When both packages are already project dependencies, drop the wrapper and run
+`nava uniswap find-all-pools` or `pnpm exec nava …` directly.
+
+## Environment variables
+
+Every variable the shipping surface reads, in one place. Each protocol falls
+back to an unprefixed alias so a shared environment can serve several protocols.
+
+### Base verification — read by both the CLI and `nava-mcp`
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NAVA_API_KEY` | yes | Guardian agent API key. |
+| `NAVA_WALLET_ADDRESS`, else `WALLET_ADDRESS` | yes | The agent's registered verification wallet. `get-user-address` returns this value. |
+| `NAVA_BASE_URL` | no | Nava API base URL. Defaults to the packaged deployment. |
+| `CHAIN_ID` | no | Default chain id. Must be a positive integer, or the command fails naming it. |
+
+`NAVA_WALLET_ADDRESS` is a CLI-side alias only — `nava-mcp` reads
+`WALLET_ADDRESS`. Set both when one environment serves both transports.
+
+### Hyperliquid
+
+Every `HYPERLIQUID_*` name has an `HL_*` alias. Aliases are tried in the order
+listed, left to right, which is not always the prefixed name first.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `HYPERLIQUID_PRIVATE_KEY`, `HL_AGENT_PRIVATE_KEY`, `PRIVATE_KEY` | writes only | Exchange signing key. Reads never touch it. |
+| `HL_NAVA_API_KEY`, `NAVA_API_KEY` | writes only | Guardian agent credential. `HL_NAVA_API_KEY` wins when both are set. |
+| `HYPERLIQUID_WALLET_ADDRESS`, `HL_WALLET_ADDRESS`, `WALLET_ADDRESS` | reads, unless `--address` is passed | Default read address. `NAVA_WALLET_ADDRESS` is **not** consulted here. |
+| `NAVA_WALLET_ADDRESS`, `HYPERLIQUID_WALLET_ADDRESS`, `HL_WALLET_ADDRESS`, `WALLET_ADDRESS` | writes only | Registered verification wallet. Setting only `NAVA_WALLET_ADDRESS` gives working writes and address-less reads that fail. |
+| `HYPERLIQUID_NETWORK`, `HL_NETWORK` | no | `mainnet` (the default) or `testnet`. The CLI's only way to select a network. |
+| `HYPERLIQUID_MODE`, `HL_MODE` | no | Replaces the `direct` default of `--mode`. |
+| `HYPERLIQUID_ALLOW_UNDECIDED_EXECUTION`, `HL_ALLOW_UNDECIDED_EXECUTION` | no | Replaces the `false` default of `--allow-undecided`. **Fail-open** — see [the CLI reference](/sdk/cli#hyperliquid-write-defaults-are-env-overridable). |
+| `HYPERLIQUID_API_URL`, `HL_API_URL` | no | Base venue URL. The info and exchange endpoints are derived from it. |
+| `HYPERLIQUID_INFO_URL`, `HL_INFO_URL` | no | Overrides the info endpoint alone; wins over the derived value. |
+| `HYPERLIQUID_EXCHANGE_URL`, `HL_EXCHANGE_URL` | no | Overrides the exchange endpoint alone; wins over the derived value. |
+
+The three endpoint overrides change which venue a command actually reaches, and
+they are **CLI only**. The MCP registrar does not read them, so `nava-mcp`
+always reaches the public Hyperliquid endpoints for the selected network.
+
+### Uniswap
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `UNISWAP_RPC_URL`, else `RPC_URL` | yes | JSON-RPC endpoint. |
+| `UNISWAP_CHAIN_ID`, else `CHAIN_ID` | yes | Chain id. There is no default and no per-call override. |
+| `UNISWAP_WALLET_ADDRESS`, else `WALLET_ADDRESS` | yes | Default wallet for `get-balance`. |
+
+All three are required; the CLI fails naming the missing variable.
+
+### MCP server
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NAVA_PROTOCOLS` | no | Comma-separated protocols to register, e.g. `uniswap,hyperliquid`. Only the four base tools register when it is unset. |
+
+## Pick a surface
+
+<Cards>
+  <Card title="Command line" description="The unified nava binary: 4 base commands and 14 protocol operations, with every option, default, and requirement." to="/sdk/cli" />
+  <Card title="MCP server" description="Run nava-mcp over stdio, register protocols, and read the 18 tools with their parameter shapes." to="/sdk/mcp" />
+  <Card title="Agent skill" description="Install the bundled skills/nava skill so an agent loads the operation reference it needs on demand." to="/sdk/agent-skill" />
+  <Card title="TypeScript API" description="NavaClient, bootstrapGuardian, and every subpath export with an import example." to="/sdk/typescript" />
+  <Card title="Protocol adapters" description="Hyperliquid and Uniswap: what each one registers, its chain defaults, and its safety boundary." to="/sdk/protocol-adapters" />
+</Cards>
+
+The four base verification operations need only `@navalabs/sdk`. If you are
+integrating over HTTP rather than through this SDK, use the
+[Guardian developer overview](/guardian/developers/overview) instead.

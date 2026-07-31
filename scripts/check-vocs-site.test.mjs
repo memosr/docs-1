@@ -243,6 +243,7 @@ test('orders Developer Preview products before API', async () => {
   assert.deepEqual(groupNames, [
     'Start here',
     'Nava Guardian',
+    'Nava SDK',
     'Nava Gateway',
     'NavaClaw',
     'API',
@@ -250,9 +251,23 @@ test('orders Developer Preview products before API', async () => {
   const previewBadge = { text: 'Developer Preview', variant: 'warning' };
   assert.deepEqual(findGroup(sidebar, 'Nava Guardian').badge, previewBadge);
   assert.equal(findGroup(sidebar, 'Agent Operator Guide'), undefined);
+  assert.deepEqual(findGroup(sidebar, 'Nava SDK').badge, previewBadge);
   assert.deepEqual(findGroup(sidebar, 'Nava Gateway').badge, previewBadge);
   assert.deepEqual(findGroup(sidebar, 'NavaClaw').badge, previewBadge);
   assert.equal(findGroup(sidebar, 'Legacy & historical'), undefined);
+});
+
+test('lists the six Nava SDK pages in reading order', async () => {
+  const { sidebar } = await loadNavigation();
+
+  assert.deepEqual(flattenNavigation([findGroup(sidebar, 'Nava SDK')]).map((item) => item.link), [
+    '/sdk/overview',
+    '/sdk/cli',
+    '/sdk/mcp',
+    '/sdk/agent-skill',
+    '/sdk/typescript',
+    '/sdk/protocol-adapters',
+  ]);
 });
 
 test('does not retain obsolete or compatibility material', async () => {
@@ -352,6 +367,7 @@ test('keeps Nava Gateway developer-only and exports the required product top nav
     { text: 'Nava Guardian', link: '/guardian/overview' },
     { text: 'Agent Operator Guide', link: '/operators' },
     { text: 'Developers', link: '/guardian/developers/overview' },
+    { text: 'Nava SDK', link: '/sdk/overview' },
     { text: 'Nava Gateway', link: '/gateway/overview' },
     { text: 'NavaClaw', link: '/guides/nava-claw' },
     { text: 'API', link: '/api/guardian' },

@@ -50,6 +50,12 @@ const currentPages: Page[] = [
   { text: 'Submit a proposed action', link: '/guardian/developers/submit-an-action' },
   { text: 'Handle Nava Guardian verdicts', link: '/guardian/developers/handle-verdicts' },
   { text: 'Nava Guardian policy model', link: '/guardian/developers/policy-model' },
+  { text: 'Nava SDK', link: '/sdk/overview' },
+  { text: 'Nava CLI', link: '/sdk/cli' },
+  { text: 'Nava MCP server', link: '/sdk/mcp' },
+  { text: 'The bundled agent skill', link: '/sdk/agent-skill' },
+  { text: 'TypeScript API', link: '/sdk/typescript' },
+  { text: 'Protocol adapters', link: '/sdk/protocol-adapters' },
   { text: 'Nava Gateway', link: '/gateway/overview' },
   { text: 'Nava Gateway developer overview', link: '/gateway/developers/overview' },
   { text: 'Protect a resource server', link: '/gateway/developers/protect-a-resource-server' },
@@ -80,6 +86,11 @@ const pageOrder = new Map([
   ['investigate-verdicts', 40],
   ['change-policy', 50],
   ['troubleshooting', 60],
+  ['cli', 10],
+  ['mcp', 20],
+  ['agent-skill', 30],
+  ['typescript', 40],
+  ['protocol-adapters', 50],
   ['submit-an-action', 10],
   ['handle-verdicts', 20],
   ['policy-model', 30],
@@ -167,6 +178,7 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
     page.link === '/operators' || page.link.startsWith('/operators/')
   ));
   const gateway = pagesUnder(navigablePages, '/gateway/');
+  const sdk = pagesUnder(navigablePages, '/sdk/');
   const navaClaw = navigablePages.filter((page) => page.link === '/guides/nava-claw');
   const currentApi = sortPages(navigablePages.filter((page) => currentApiRoutes.has(page.link)));
 
@@ -179,6 +191,7 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
     ...guardian,
     ...operators,
     ...gateway,
+    ...sdk,
     ...navaClaw,
     ...currentApi,
   ].map((page) => page.link));
@@ -208,6 +221,10 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
       badge: developerPreviewBadge,
     },
     {
+      ...group('Nava SDK', sdk),
+      badge: developerPreviewBadge,
+    },
+    {
       ...group('Nava Gateway', [
         ...gatewayDirect,
         group('Developers', pagesUnder(gateway, '/gateway/developers/')),
@@ -233,6 +250,7 @@ export const topNav: TopNavigationItem[] = [
   { text: 'Nava Guardian', link: '/guardian/overview' },
   { text: 'Agent Operator Guide', link: '/operators' },
   { text: 'Developers', link: '/guardian/developers/overview' },
+  { text: 'Nava SDK', link: '/sdk/overview' },
   { text: 'Nava Gateway', link: '/gateway/overview' },
   { text: 'NavaClaw', link: '/guides/nava-claw' },
   { text: 'API', link: '/api/guardian' },
