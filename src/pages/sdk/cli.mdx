@@ -14,8 +14,9 @@ per-protocol binaries. Every option, default, and requirement is on the
 [operations reference](/sdk/operations) — this page covers only what is specific
 to running the CLI.
 
-A protocol command needs the adapter package installed alongside
-`@navalabs/sdk`; see [the two-package rule](/sdk/overview#the-two-package-rule).
+A protocol command needs that protocol's adapter installed. The adapter ships
+`nava` and depends on `@navalabs/sdk`, so installing it alone is enough — see
+[installing](/sdk/overview#installing).
 Credentials and chain selection come from the environment — see
 [environment variables](/sdk/overview#environment-variables).
 

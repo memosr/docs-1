@@ -25,21 +25,32 @@ covers running the server.
 NAVA_PROTOCOLS=uniswap,hyperliquid nava-mcp
 ```
 
-`NAVA_PROTOCOLS` is a comma-separated list. Unset, the server starts with the
-four base tools only. An unrecognized name is reported as unknown and ignored;
-the server still starts.
+`NAVA_PROTOCOLS` is a comma-separated list. An unrecognized name is reported as
+unknown and ignored; the server still starts.
 
-A protocol also needs its adapter package installed. When one is missing,
-`nava-mcp` logs a warning and starts without those tools rather than failing:
+| `NAVA_PROTOCOLS` | Tools registered |
+| --- | --- |
+| unset | The base four, plus every protocol whose adapter is installed. |
+| an explicit list | The base four, plus exactly the protocols listed that are installed. |
+| empty string | The base four only. |
+
+Leaving it unset is the usual choice: it matches what you installed, so a
+single-adapter install exposes 10 tools and both adapters expose 18, with no
+configuration. Set it explicitly to *narrow* the surface — to expose only
+Uniswap tools from a project that has both adapters, for instance.
+
+A protocol still needs its adapter installed. When the list was unset, a
+protocol you never installed is simply absent and nothing is logged, because
+you never asked for it. When you name a protocol explicitly and its adapter is
+missing, `nava-mcp` says so and starts without those tools rather than failing:
 
 ```
 [nava-mcp] @navalabs/uniswap-adapter/mcp is not installed; uniswap.* tools will
 not register. Install @navalabs/uniswap-adapter to enable this protocol.
 ```
 
-That is the quiet failure mode to plan for — the server comes up healthy with 4
-tools instead of 18. See
-[the two-package rule](/sdk/overview#the-two-package-rule).
+An adapter that is installed but *broken* is always reported, whether or not
+you named it — absence is expected, failure is not.
 
 ## Host configuration
 
@@ -51,13 +62,11 @@ Most hosts take a command, arguments, and an environment block. Zero-install:
     "nava": {
       "command": "pnpm",
       "args": [
-        "--package=@navalabs/sdk",
         "--package=@navalabs/uniswap-adapter",
         "dlx",
         "nava-mcp"
       ],
       "env": {
-        "NAVA_PROTOCOLS": "uniswap",
         "NAVA_API_KEY": "…",
         "WALLET_ADDRESS": "0x…",
         "UNISWAP_RPC_URL": "https://…",
@@ -69,8 +78,11 @@ Most hosts take a command, arguments, and an environment block. Zero-install:
 }
 ```
 
-With both packages already installed in the project, `"command": "nava-mcp"` is
+With the adapter already installed in the project, `"command": "nava-mcp"` is
 enough.
+
+`NAVA_PROTOCOLS` is omitted above on purpose — unset, the server registers
+whatever adapters are installed.
 
 `nava-mcp` reads `WALLET_ADDRESS`. `NAVA_WALLET_ADDRESS` is a CLI-side alias
 that the MCP server does not consult — set both when one configuration serves

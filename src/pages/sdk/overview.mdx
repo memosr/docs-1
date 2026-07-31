@@ -21,9 +21,9 @@ mode is `direct`. See [the safety boundary](/sdk/operations#the-safety-boundary-
 
 | Package | Install when | Contents |
 | --- | --- | --- |
-| `@navalabs/sdk` | Always | The `nava` binary, the `nava-mcp` server, `NavaClient`, `bootstrapGuardian`, the four base verification operations, and the bundled agent skill. |
-| `@navalabs/hyperliquid-adapter` | Hyperliquid perps | 8 operations: 5 reads and 3 policy-gated writes. |
-| `@navalabs/uniswap-adapter` | Uniswap V3 and V4 | 6 operations: 3 reads and 3 calldata builders. |
+| `@navalabs/hyperliquid-adapter` | Hyperliquid perps | 8 operations: 5 reads and 3 policy-gated writes. Brings `@navalabs/sdk` with it. |
+| `@navalabs/uniswap-adapter` | Uniswap V3 and V4 | 6 operations: 3 reads and 3 calldata builders. Brings `@navalabs/sdk` with it. |
+| `@navalabs/sdk` | Base verification only, with no protocol | The `nava` binary, the `nava-mcp` server, `NavaClient`, `bootstrapGuardian`, the four base verification operations, and the bundled agent skill. Every adapter depends on it. |
 | `@navalabs/sdk-core` | You need the lower-level client directly | The Guardian and Nava API clients that `@navalabs/sdk` re-exports. |
 | `@navalabs/sdk-privy` | Privy device-auth wallets | Helpers for provisioning a Privy-backed agent wallet. |
 
@@ -34,62 +34,76 @@ protocol adapters.
 Adding the 4 base verification operations gives **18 MCP tools** and
 **18 CLI commands**. The same 18 names serve both transports.
 
-## The two-package rule
+## Installing
 
-`@navalabs/sdk` is protocol-neutral. A protocol operation always needs **two**
-packages: `@navalabs/sdk` for the runtime and the binaries, plus the protocol
-adapter, which is imported by name at dispatch time. Adapters are optional peer
-dependencies and are never bundled.
+Install the adapter for the protocol you need. It brings `@navalabs/sdk` with
+it, and ships its own `nava` and `nava-mcp` binaries, so one package is enough.
 
 ```bash
-npm install @navalabs/sdk @navalabs/uniswap-adapter
+npm install @navalabs/uniswap-adapter
 ```
 
-Install only `@navalabs/sdk` and run a protocol command, and the CLI fails with
-the adapter name in the message:
+That gives you the `nava` CLI, the `nava-mcp` server, and the TypeScript API.
+Install `@navalabs/sdk` on its own only when you need the four base
+verification operations and no protocol.
+
+Installing several adapters works the same way — add each one. They share a
+single `nava` and a single `nava-mcp`, and every protocol you have installed is
+reachable from them.
+
+```bash
+npm install @navalabs/uniswap-adapter @navalabs/hyperliquid-adapter
+```
+
+:::note
+Earlier releases required `@navalabs/sdk` **and** the adapter, and told you not
+to pin the two together. Installing both still works and needs no change. It is
+simply no longer necessary.
+:::
+
+### When a protocol is not installed
+
+Running an operation for a protocol whose adapter is absent fails with the
+package name in the message:
 
 ```
 The uniswap adapter is not installed or could not be loaded: <import error>
 ```
 
-Over MCP the same gap is a warning rather than a failure. `nava-mcp` logs
+Over MCP the same gap is quieter by design. `nava-mcp` starts with the tools it
+does have — the four base tools, plus every installed protocol — and does not
+warn about protocols you never asked for. Set `NAVA_PROTOCOLS` explicitly and it
+*will* warn about any protocol in that list whose adapter is missing, because
+then you did ask for it.
 
-```
-[nava-mcp] @navalabs/uniswap-adapter/mcp is not installed; uniswap.* tools will
-not register. Install @navalabs/uniswap-adapter to enable this protocol.
-```
-
-and starts with the four base tools only.
-
-Two consequences worth planning around:
+Two things worth planning around:
 
 - `nava --help` lists every protocol the dispatcher knows about, installed or
-  not. It does not report which adapters are present. A missing adapter surfaces
-  only when an operation runs.
-- Do not pin `@navalabs/sdk` and an adapter to one shared version. They version
-  independently.
+  not. It does not report which adapters are present; a missing one surfaces
+  when an operation runs.
+- Adapters and `@navalabs/sdk` version independently. Do not pin them to one
+  shared version.
 
 ## Zero-install
 
-Nothing has to be installed first. Both packages can be fetched per run; the
-only requirement is Node.js 18 or newer.
+Nothing has to be installed first. The only requirement is Node.js 18 or newer.
 
 ```bash
-# Base verification only — one package.
-pnpm --package=@navalabs/sdk dlx nava check-verification-status --request-hash 0x…
-
-# A protocol operation — both packages.
-pnpm --package=@navalabs/sdk --package=@navalabs/uniswap-adapter \
+# A protocol operation — the adapter alone.
+pnpm --package=@navalabs/uniswap-adapter \
   dlx nava uniswap find-all-pools --protocol v3
+
+# Base verification with no protocol — @navalabs/sdk alone.
+pnpm --package=@navalabs/sdk dlx nava check-verification-status --request-hash 0x…
 ```
 
-Other package managers take the same package pair:
+Other package managers:
 
-- npm: `npx -p @navalabs/sdk -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
-- yarn: `yarn dlx -p @navalabs/sdk -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
-- bun: `bun add @navalabs/sdk @navalabs/uniswap-adapter`, then `bunx nava uniswap find-all-pools`
+- npm: `npx -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
+- yarn: `yarn dlx -p @navalabs/uniswap-adapter nava uniswap find-all-pools`
+- bun: `bun add @navalabs/uniswap-adapter`, then `bunx nava uniswap find-all-pools`
 
-When both packages are already project dependencies, drop the wrapper and run
+When the adapter is already a project dependency, drop the wrapper and run
 `nava uniswap find-all-pools` or `pnpm exec nava …` directly.
 
 ## Environment variables
