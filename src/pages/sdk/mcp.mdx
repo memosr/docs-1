@@ -5,10 +5,19 @@ Protocol server speaking **stdio** — an MCP host launches it as a subprocess a
 injects credentials as environment variables. There is no HTTP transport and no
 listening port.
 
-It registers **18 tools**: the 4 base verification tools, plus the
-**14 protocol operations** the enabled adapters contribute — 8 Hyperliquid and
-6 Uniswap. Every tool name matches its
-[CLI command](/sdk/cli) token exactly.
+It registers the same **18 operations** as the CLI: 4 base verification tools
+plus 14 from the enabled adapters. Every tool name matches its CLI command token
+exactly, and every field carries a description in the live tool listing. The
+parameter tables are on the [operations reference](/sdk/operations) — this page
+covers running the server.
+
+## Tool naming
+
+- A protocol tool is `<protocol>.<token>` — one dot, kebab-case token.
+- The four base verification tools are **unprefixed**. They are not
+  `nava.request-verification`.
+- There are no camelCase aliases. Naming is enforced when the surface descriptor
+  loads, so an alias cannot exist.
 
 ## Select protocols with `NAVA_PROTOCOLS`
 
@@ -70,144 +79,6 @@ both transports. The full list is on
 host's environment or secret store; never place a key in a page, a prompt, or
 command output.
 
-## Tool naming
-
-- A protocol tool is `<protocol>.<token>` — one dot, kebab-case token.
-- The four base verification tools are **unprefixed**. They are not
-  `nava.request-verification`.
-- There are no camelCase aliases. Naming is enforced when the surface descriptor
-  loads, so an alias cannot exist.
-
-## The 18 tools
-
-### Base verification — no adapter required
-
-| Operation | MCP tool | Kind | What it does |
-| --- | --- | --- | --- |
-| `request-verification` | `request-verification` | operational | Submit one proposed transaction to Guardian; returns a `requestHash` without waiting. |
-| `await-verification` | `await-verification` | operational | Submit, then poll until a terminal verdict. |
-| `check-verification-status` | `check-verification-status` | operational | Re-read the status and structured verdict for a `requestHash`. |
-| `get-user-address` | `get-user-address` | operational | Return the authenticated session wallet address. |
-
-### Hyperliquid — requires `@navalabs/hyperliquid-adapter`
-
-| Operation | MCP tool | Kind | What it does |
-| --- | --- | --- | --- |
-| `get-markets` | `hyperliquid.get-markets` | read | Search or fetch perpetual markets. |
-| `get-account-summary` | `hyperliquid.get-account-summary` | read | Account summary for an address. |
-| `get-positions` | `hyperliquid.get-positions` | read | List open perpetual positions. |
-| `get-open-orders` | `hyperliquid.get-open-orders` | read | List currently-open orders. |
-| `get-price` | `hyperliquid.get-price` | read | Mid price for an asset. |
-| `place-order` | `hyperliquid.place-order` | verified write | Place a Nava-verified perpetual order. |
-| `cancel-order` | `hyperliquid.cancel-order` | verified write | Cancel a Nava-verified order. |
-| `update-leverage` | `hyperliquid.update-leverage` | verified write | Update leverage for an asset, Nava-verified. |
-
-### Uniswap — requires `@navalabs/uniswap-adapter`
-
-| Operation | MCP tool | Kind | What it does |
-| --- | --- | --- | --- |
-| `get-balance` | `uniswap.get-balance` | read | Read native and ERC-20 balances. |
-| `get-quote` | `uniswap.get-quote` | read | Quote an explicitly selected V3 or V4 swap. |
-| `find-all-pools` | `uniswap.find-all-pools` | read | List configured pools and their current state. |
-| `execute-swap` | `uniswap.execute-swap` | build | Build ordered Universal Router calldata. |
-| `wrap-eth` | `uniswap.wrap-eth` | build | Build one separately authorized ETH-to-WETH transaction. |
-| `mint-test-tokens` | `uniswap.mint-test-tokens` | build | Build calldata to mint test tokens on faucet chains. |
-
-The two protocol surfaces are not equivalent. Hyperliquid registers verified
-write tools that can reach the exchange. Every Uniswap tool prepares calldata
-only — **`uniswap.execute-swap` does not broadcast a swap**, despite the name.
-
-## Parameter shapes
-
-Tool names are not enough to call a tool. These are the input schemas the host
-validates against, field by field. Every field carries a description in the
-live tool listing.
-
-### Base verification
-
-| Tool | Field | Shape | Required |
-| --- | --- | --- | --- |
-| `request-verification` | `prompt` | non-empty string | **yes** |
-| | `proposedTx` | object, passthrough; requires `protocol` (non-empty string) and `chainId` (positive integer); extra venue-native keys pass through | **yes** |
-| | `metadata` | record of free-form audit context | no |
-| `await-verification` | the three above, plus | | |
-| | `intervalMs` | integer, 250–30000; defaults to `2000` | no |
-| | `maxAttempts` | integer, 1–120; defaults to `30` | no |
-| `check-verification-status` | `requestHash` | string matching `^0x[a-fA-F0-9]{64}$` | **yes** |
-| `get-user-address` | — | no fields at all | — |
-
-The CLI flag is `--reason`; the MCP field is `prompt`. Both are sent to the API
-as `prompt`, and it is an input name only — a verdict carries `humanReason` and
-`reasonCode`.
-
-The `await-verification` default ceiling is **58 seconds**, not 60: 30 polls with
-29 sleeps of 2000 ms between them. A timeout returns `status: "PENDING"` — never
-treat it as permission.
-
-### Hyperliquid
-
-Every Hyperliquid tool additionally takes an optional `network` field, either
-`mainnet` or `testnet`, defaulting to `mainnet`. **This is a per-call MCP field
-with no CLI equivalent** — the CLI refuses `--network` outright and reads
-`HYPERLIQUID_NETWORK` or `HL_NETWORK` instead. `network` is omitted from the
-rows below because it applies uniformly to all eight tools.
-
-| Tool | Field | Shape | Required |
-| --- | --- | --- | --- |
-| `hyperliquid.get-markets` | `filter` | string | no |
-| `hyperliquid.get-account-summary` | `address` | string | no |
-| `hyperliquid.get-positions` | `address`, `asset` | string | no |
-| `hyperliquid.get-open-orders` | `address`, `asset` | string | no |
-| `hyperliquid.get-price` | `asset` | non-empty string | **yes** |
-| `hyperliquid.place-order` | `asset` | non-empty string | **yes** |
-| | `side` | enum: `buy`, `sell` | **yes** |
-| | `size` | decimal string, `^\d+(\.\d+)?$` | **yes** |
-| | `orderType` | enum: `market`, `limit` | **yes** |
-| | `limitPrice` | decimal string | no over MCP — but required for `limit` on the CLI |
-| | `tif` | enum: `Gtc`, `Ioc`, `Alo` | no |
-| | `reduceOnly` | boolean; defaults to `false` | no |
-| | `mode` | enum: `direct`, `dry-run`; defaults to `direct` | no |
-| | `allowUndecidedExecution` | boolean; defaults to `false` | no |
-| | `reason` | non-empty string, sent as `prompt` | **yes** |
-| `hyperliquid.cancel-order` | `asset` | non-empty string | **yes** |
-| | `orderId` | positive **integer** | **yes** |
-| | `mode`, `allowUndecidedExecution` | as above | no |
-| | `reason` | non-empty string | **yes** |
-| `hyperliquid.update-leverage` | `asset` | non-empty string | **yes** |
-| | `leverage` | positive integer, not a decimal | **yes** |
-| | `marginMode` | enum: `cross`, `isolated` | **yes** |
-| | `mode`, `allowUndecidedExecution` | as above | no |
-| | `reason` | non-empty string | **yes** |
-
-`mode` and `allowUndecidedExecution` are defaulted only when the field is absent
-**and** the environment variable is unset. `HYPERLIQUID_MODE` and
-`HYPERLIQUID_ALLOW_UNDECIDED_EXECUTION` replace those defaults, and the second
-is fail-open. Pass both fields explicitly when the answer matters — details on
-[the CLI page](/sdk/cli#hyperliquid-write-defaults-are-env-overridable).
-
-Note that MCP carries **no** cross-field rule requiring `limitPrice` on a
-`limit` order. The CLI does. Supply it yourself.
-
-### Uniswap
-
-There is no per-call chain field. The chain comes from `UNISWAP_CHAIN_ID`, else
-`CHAIN_ID`.
-
-| Tool | Field | Shape | Required |
-| --- | --- | --- | --- |
-| `uniswap.get-balance` | `walletAddress` | string matching `^0x[a-fA-F0-9]{40}$` | no |
-| | `tokenSymbols` | array of strings | no |
-| `uniswap.get-quote` | `protocol` | enum: `v3`, `v4` | **yes** |
-| | `currencyIn`, `currencyOut` | non-empty string: symbol **or** contract address | **yes** |
-| | `amountIn` | non-empty string, whole token units | **yes** |
-| `uniswap.find-all-pools` | `protocol` | enum: `v3`, `v4`. Omit to list both | no |
-| `uniswap.execute-swap` | `protocol` | enum: `v3`, `v4` | **yes** |
-| | `currencyIn`, `currencyOut`, `amountIn` | as for `get-quote` | **yes** |
-| | `slippagePercent` | number greater than 0 and at most 50; defaults to `0.5` | no |
-| `uniswap.wrap-eth` | `amount` | non-empty string of ETH to wrap | **yes** |
-| `uniswap.mint-test-tokens` | `tokenSymbol` | enum: `TKA`, `TKB`, `TestTokenA`, `TestTokenB` | **yes** |
-| | `amount` | string, whole token units; defaults to `1000` | no |
-
 ## isError does not mean rejected
 
 This is the single most consequential asymmetry on the MCP surface, because it
@@ -234,12 +105,13 @@ look non-error at the protocol level. An agent that keys its next step off
 Report verification as final only after a terminal verdict, and report execution
 as complete only after the relevant tool returns terminal execution success.
 
-## What the MCP surface never does
+The CLI has the same trap in a different spelling — see
+[exit code 0 does not mean approved](/sdk/cli#exit-code-0-does-not-mean-approved).
 
-- No tool signs or broadcasts on the strength of a verdict. The Uniswap tools
-  return unsigned calldata; the Hyperliquid writes reach the exchange only in
-  `direct` mode and only after an approving verdict.
-- A verdict permits the exact evaluated action under the returned policy version.
-  It does not execute anything, and a materially changed action needs its own
-  verification.
-- Never retry a rejected action unchanged. Explain the returned verdict.
+## Other transport differences
+
+MCP validates shapes and bounds the CLI does not, and has **no** cross-field
+rules the CLI enforces — notably, MCP will accept a `limit` order with no
+`limitPrice`. Hyperliquid's network is a per-call field here and
+environment-only on the CLI. The full list is under
+[transport asymmetries](/sdk/operations#transport-asymmetries).

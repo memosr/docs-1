@@ -111,16 +111,33 @@ Consumers still on `moduleResolution: "node"` reach the subpath types through
 
 ## Adapter subpaths
 
-Adapters are ESM packages too, and each exposes its own operation surface. The
-tables on [Protocol adapters](/sdk/protocol-adapters) list every subpath,
-including one on `@navalabs/uniswap-adapter` that is advertised in the manifest
-but exports nothing — do not import it.
+Adapters are ESM packages too, and each exposes its own operation surface.
 
 ```ts
 import { createUniswapTools } from '@navalabs/uniswap-adapter';
 import { registerUniswapTools } from '@navalabs/uniswap-adapter/mcp';
 import { uniswapCliModule } from '@navalabs/uniswap-adapter/cli';
 ```
+
+| `@navalabs/hyperliquid-adapter` | Exports |
+| --- | --- |
+| package root | The full surface: clients, tools, error types, the asset resolver. |
+| `/adapter` | `createHyperliquidTools`, `createHyperliquidReadTools`, `createHyperliquidWriteTools`, and the verification-mode helpers. |
+| `/actions` | Action builders and `hyperliquidActionHash` — build and hash an action without executing it. |
+| `/mcp` | `createProtocolRegistrarFactory` and the shared field enums. |
+| `/cli` | `hyperliquidCliModule` and the per-command parsers. |
+
+| `@navalabs/uniswap-adapter` | Exports |
+| --- | --- |
+| package root | The full surface: tool factories, pool and token registries, approval helpers. |
+| `/tools` | The six tool factories plus `createUniswapTools`. |
+| `/mcp` | `createProtocolRegistrarFactory` and the advertised field schemas. |
+| `/cli` | `uniswapCliModule` and the per-command parsers. |
+| `/adapter` | **Advertised but empty — exports nothing. Do not import it.** |
+
+Uniswap's `/adapter` resolves and builds, so nothing warns you; it simply has no
+members. Its Hyperliquid namesake is a real module, which makes the asymmetry
+easy to trip over. Import from the package root or `/tools` instead.
 
 ## The `ProtocolSurface` descriptor
 

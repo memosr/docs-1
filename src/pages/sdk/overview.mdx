@@ -23,7 +23,7 @@ policy version, and it does not execute anything.
 | `@navalabs/sdk-privy` | Privy device-auth wallets | Helpers for provisioning a Privy-backed agent wallet. |
 
 Those five are the whole published set. Hyperliquid and Uniswap are the only
-protocol adapters — see [Protocol adapters](/sdk/protocol-adapters).
+protocol adapters.
 
 **The surface is 14 protocol operations** — 8 Hyperliquid plus 6 Uniswap.
 Adding the 4 base verification operations gives **18 MCP tools** and
@@ -117,7 +117,7 @@ listed, left to right, which is not always the prefixed name first.
 | `NAVA_WALLET_ADDRESS`, `HYPERLIQUID_WALLET_ADDRESS`, `HL_WALLET_ADDRESS`, `WALLET_ADDRESS` | writes only | Registered verification wallet. Setting only `NAVA_WALLET_ADDRESS` gives working writes and address-less reads that fail. |
 | `HYPERLIQUID_NETWORK`, `HL_NETWORK` | no | `mainnet` (the default) or `testnet`. The CLI's only way to select a network. |
 | `HYPERLIQUID_MODE`, `HL_MODE` | no | Replaces the `direct` default of `--mode`. |
-| `HYPERLIQUID_ALLOW_UNDECIDED_EXECUTION`, `HL_ALLOW_UNDECIDED_EXECUTION` | no | Replaces the `false` default of `--allow-undecided`. **Fail-open** — see [the CLI reference](/sdk/cli#hyperliquid-write-defaults-are-env-overridable). |
+| `HYPERLIQUID_ALLOW_UNDECIDED_EXECUTION`, `HL_ALLOW_UNDECIDED_EXECUTION` | no | Replaces the `false` default of `--allow-undecided`. **Fail-open** — see [the Hyperliquid writes](/sdk/operations#the-writes-call-guardian-themselves). |
 | `HYPERLIQUID_API_URL`, `HL_API_URL` | no | Base venue URL. The info and exchange endpoints are derived from it. |
 | `HYPERLIQUID_INFO_URL`, `HL_INFO_URL` | no | Overrides the info endpoint alone; wins over the derived value. |
 | `HYPERLIQUID_EXCHANGE_URL`, `HL_EXCHANGE_URL` | no | Overrides the exchange endpoint alone; wins over the derived value. |
@@ -145,11 +145,11 @@ All three are required; the CLI fails naming the missing variable.
 ## Pick a surface
 
 <Cards>
-  <Card title="Command line" description="The unified nava binary: 4 base commands and 14 protocol operations, with every option, default, and requirement." to="/sdk/cli" />
-  <Card title="MCP server" description="Run nava-mcp over stdio, register protocols, and read the 18 tools with their parameter shapes." to="/sdk/mcp" />
+  <Card title="Operations reference" description="All 18 operations with every option and field, for both transports, plus each adapter's safety boundary." to="/sdk/operations" />
+  <Card title="Command line" description="Run the unified nava binary, and why exit code 0 does not mean approved." to="/sdk/cli" />
+  <Card title="MCP server" description="Run nava-mcp over stdio, register protocols, and why isError does not mean rejected." to="/sdk/mcp" />
   <Card title="Agent skill" description="Install the bundled skills/nava skill so an agent loads the operation reference it needs on demand." to="/sdk/agent-skill" />
   <Card title="TypeScript API" description="NavaClient, bootstrapGuardian, and every subpath export with an import example." to="/sdk/typescript" />
-  <Card title="Protocol adapters" description="Hyperliquid and Uniswap: what each one registers, its chain defaults, and its safety boundary." to="/sdk/protocol-adapters" />
 </Cards>
 
 The four base verification operations need only `@navalabs/sdk`. If you are

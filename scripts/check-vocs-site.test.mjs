@@ -257,16 +257,16 @@ test('orders Developer Preview products before API', async () => {
   assert.equal(findGroup(sidebar, 'Legacy & historical'), undefined);
 });
 
-test('lists the six Nava SDK pages in reading order', async () => {
+test('lists the Nava SDK pages in reading order', async () => {
   const { sidebar } = await loadNavigation();
 
   assert.deepEqual(flattenNavigation([findGroup(sidebar, 'Nava SDK')]).map((item) => item.link), [
     '/sdk/overview',
+    '/sdk/operations',
     '/sdk/cli',
     '/sdk/mcp',
     '/sdk/agent-skill',
     '/sdk/typescript',
-    '/sdk/protocol-adapters',
   ]);
 });
 
