@@ -159,7 +159,7 @@ All three are required; the CLI fails naming the missing variable.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NAVA_PROTOCOLS` | no | Comma-separated protocols to register, e.g. `uniswap,hyperliquid`. Only the four base tools register when it is unset. |
+| `NAVA_PROTOCOLS` | no | Comma-separated protocols to register, e.g. `uniswap,hyperliquid`. Unset, every installed adapter registers; set it to *narrow* that. An empty string registers the four base tools only. See [selecting protocols](/sdk/mcp#select-protocols-with-nava_protocols). |
 
 ## Pick a surface
 
