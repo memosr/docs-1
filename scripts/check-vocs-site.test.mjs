@@ -21,6 +21,7 @@ const requiredRoutes = [
   ['/guardian/overview', 'src/pages/guardian/overview.mdx'],
   ['/guardian/policy-checks', 'src/pages/guardian/policy-checks.mdx'],
   ['/guardian/execution-ownership', 'src/pages/guardian/execution-ownership.mdx'],
+  ['/intent-guardian/overview', 'src/pages/intent-guardian/overview.mdx'],
   ['/operators', 'src/pages/operators/index.mdx'],
   ['/operators/register-and-connect', 'src/pages/operators/register-and-connect.mdx'],
   ['/operators/configure-and-review', 'src/pages/operators/configure-and-review.mdx'],
@@ -243,16 +244,38 @@ test('orders Developer Preview products before API', async () => {
   assert.deepEqual(groupNames, [
     'Start here',
     'Nava Guardian',
+    'Nava Intent Guardian',
     'Nava Gateway',
     'NavaClaw',
     'API',
   ]);
   const previewBadge = { text: 'Developer Preview', variant: 'warning' };
   assert.deepEqual(findGroup(sidebar, 'Nava Guardian').badge, previewBadge);
+  assert.deepEqual(findGroup(sidebar, 'Nava Intent Guardian').badge, previewBadge);
   assert.equal(findGroup(sidebar, 'Agent Operator Guide'), undefined);
   assert.deepEqual(findGroup(sidebar, 'Nava Gateway').badge, previewBadge);
   assert.deepEqual(findGroup(sidebar, 'NavaClaw').badge, previewBadge);
   assert.equal(findGroup(sidebar, 'Legacy & historical'), undefined);
+});
+
+test('adds Intent Guardian as a sidebar-only Developer Preview product', async () => {
+  const { sidebar } = await loadNavigation();
+  const intentGuardian = findGroup(sidebar, 'Nava Intent Guardian');
+
+  assert.ok(intentGuardian);
+  assert.deepEqual(intentGuardian.badge, {
+    text: 'Developer Preview',
+    variant: 'warning',
+  });
+  assert.deepEqual(
+    flattenNavigation([intentGuardian]).map((item) => item.link),
+    ['/intent-guardian/overview'],
+  );
+  const page = await readFile(
+    new URL('src/pages/intent-guardian/overview.mdx', root),
+    'utf8',
+  );
+  assert.match(page, /^# Nava Intent Guardian overview \[Developer Preview\]$/m);
 });
 
 test('does not retain obsolete or compatibility material', async () => {

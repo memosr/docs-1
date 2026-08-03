@@ -39,6 +39,7 @@ const currentPages: Page[] = [
   { text: 'Policy checks', link: '/guardian/policy-checks' },
   { text: 'Execution safety', link: '/guardian/execution-ownership' },
   { text: 'Extending Nava Guardian', link: '/guardian/extending-the-guardian' },
+  { text: 'Nava Intent Guardian overview', link: '/intent-guardian/overview' },
   { text: 'Agent Operator Guide', link: '/operators' },
   { text: 'Register and connect', link: '/operators/register-and-connect' },
   { text: 'Configure and review', link: '/operators/configure-and-review' },
@@ -163,6 +164,7 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
       || /^\/introduction\/(?:architecture-overview|guardian|key-terms)$/.test(page.link)
   ));
   const guardian = pagesUnder(navigablePages, '/guardian/');
+  const intentGuardian = pagesUnder(navigablePages, '/intent-guardian/');
   const operators = navigablePages.filter((page) => (
     page.link === '/operators' || page.link.startsWith('/operators/')
   ));
@@ -177,6 +179,7 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
   const classified = new Set([
     ...startHere,
     ...guardian,
+    ...intentGuardian,
     ...operators,
     ...gateway,
     ...navaClaw,
@@ -205,6 +208,10 @@ function buildSidebarFromPages(pages: Page[]): NavigationItem[] {
         group('Developers', pagesUnder(guardian, '/guardian/developers/')),
         ...guardianOther,
       ]),
+      badge: developerPreviewBadge,
+    },
+    {
+      ...group('Nava Intent Guardian', intentGuardian),
       badge: developerPreviewBadge,
     },
     {

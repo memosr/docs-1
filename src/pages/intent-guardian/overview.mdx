@@ -1,0 +1,173 @@
+# Nava Intent Guardian overview [Developer Preview]
+
+Nava Intent Guardian checks whether an agent's proposed transaction matches
+what the user asked for.
+
+:::info[Works alongside Nava Guardian]
+
+Nava Guardian checks a proposed transaction against configured policy. Intent
+Guardian checks the same transaction against the user's captured intent. Use
+either product on its own, or run both when you need both checks. Each product
+returns its own result.
+
+:::
+
+## Pair transactions with the user's captured intent
+
+Your application captures the user's instruction before the agent receives the
+task. Intent Guardian returns an immutable `intent_id`. The agent or execution
+harness includes that reference when it submits a transaction for checking.
+
+One intent can cover a single transaction or a sequence of related
+transactions.
+
+1. **Capture the intent.** Your application records the instruction and any
+   trusted context at the user-to-agent boundary.
+2. **Pass the reference.** Your application passes the immutable `intent_id`
+   with the task. The agent can carry the reference, but cannot amend or
+   replace the captured intent.
+3. **Check the transaction.** Before execution, Intent Guardian compares the
+   complete proposed transaction with the captured instruction and returns
+   `Aligned`, `Misaligned`, or `Unclear`.
+4. **Use the result.** Your application decides whether to continue, stop the
+   transaction, or ask the user to clarify.
+
+The captured record is the authority for what the user asked for. An agent
+summary or a field inferred later cannot replace it.
+
+## Choose who attests to the intent
+
+The intent source records who attested to the original instruction. Intent
+Guardian stores that source with the immutable intent.
+
+| Source | How it works | Use it when |
+| --- | --- | --- |
+| `application_attested` | Your backend captures the instruction at the interface it controls, before invoking the agent. | Your application already owns the user-to-agent boundary. |
+| `user_signed` | The user signs the instruction or its canonical representation before your application registers it. | You need portable cryptographic proof of origin. |
+
+### Example capture payload
+
+This payload illustrates the Developer Preview flow. Endpoint names and payload
+shapes are not final.
+
+```json
+{
+  "source": "application_attested",
+  "instruction": "Swap 1,500 USDC to WETH on Base",
+  "trusted_context": {
+    "account": "0x4f2a...91c0",
+    "interface": "swap_composer"
+  }
+}
+```
+
+```json
+{
+  "intent_id": "int_7f3a9d1e91c2",
+  "captured_at": "2026-08-03T15:04:11Z"
+}
+```
+
+Include structured context only when your application already has it, such as
+values submitted through a form. Your backend must capture those values
+directly, or the user must sign them. Do not reconstruct trusted context from
+an agent summary.
+
+## Keep capture authority separate from transaction checking
+
+Intent Guardian uses separate capture and check credentials. The execution
+harness can submit a transaction for checking without gaining permission to
+create or change the captured intent.
+
+| Credential | Typical holder | Authority |
+| --- | --- | --- |
+| Capture key | Application backend | Registers an intent before the agent is invoked. It cannot submit transaction checks. |
+| Check key | Execution harness or trusted transaction gateway | Checks a transaction against an `intent_id`. It cannot create, amend, or replace the intent. |
+
+Store the capture credential in your application backend. The execution
+harness may hold the check credential and pass the immutable `intent_id`.
+
+## Compare a transaction with the captured intent
+
+Before execution, submit the complete proposed transaction with its
+`intent_id`. Intent Guardian uses the full captured intent and complete
+transaction rather than a preconfigured list of fields.
+
+### Example check payload
+
+This payload illustrates the Developer Preview flow. It is not a final API
+contract.
+
+```json
+{
+  "intent_id": "int_7f3a9d1e91c2",
+  "proposed_transaction": {
+    "kind": "swap",
+    "chain": "base",
+    "sell_asset": "USDC",
+    "buy_asset": "WETH",
+    "sell_amount": "15000"
+  }
+}
+```
+
+```json
+{
+  "result": "Misaligned",
+  "reason_code": "amount_mismatch",
+  "evidence": {
+    "captured": "1,500 USDC",
+    "proposed": "15,000 USDC"
+  }
+}
+```
+
+## Use the Intent Guardian result
+
+| Result | Meaning | Typical response |
+| --- | --- | --- |
+| `Aligned` | The proposed transaction matches the captured intent. | Continue according to your application's execution logic. |
+| `Misaligned` | A material part of the transaction conflicts with the captured intent. | Stop the transaction and show the user what differs. |
+| `Unclear` | The intent is ambiguous or there is not enough evidence to decide. | Ask the user to clarify or send the transaction for review. |
+
+Intent Guardian returns evidence with each result. Your application decides
+what happens next. Intent Guardian does not sign, broadcast, or execute the
+transaction.
+
+## Capture intent where the user commits it
+
+### Chat
+
+When the user sends a message, the chat backend captures the exact text before
+invoking the agent. It passes the task and new `intent_id` to the agent. The
+captured message remains the authoritative source.
+
+### Form or transaction composer
+
+The backend captures the submitted values and rendered instruction before it
+invokes the agent. Include fields such as amount, asset, and chain only when
+they come from the trusted form, not an agent summary.
+
+### Scheduled job
+
+The backend captures the user-approved job when the schedule is created. Each
+run carries the same immutable `intent_id` into the execution harness, so one
+intent can cover a sequence of transactions. If the user changes the schedule,
+capture a new intent and keep the original record intact.
+
+## Use Nava Guardian and Intent Guardian together
+
+Nava Guardian checks each proposed transaction against clear policy boundaries.
+Intent Guardian works alongside it by checking the same transaction against
+the user's instruction. Together, they tell your application whether the
+transaction fits its policy and whether it matches what the user asked for.
+
+Keep the results separate so your application can handle policy and intent
+outcomes explicitly.
+
+:::warning[Developer Preview]
+
+Intent Guardian interfaces and payload shapes may change during the Developer
+Preview.
+
+:::
